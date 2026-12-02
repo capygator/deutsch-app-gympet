@@ -10,6 +10,7 @@ import { exercisesForTopic } from "@/content/bank";
 import { TOPICS_IN_ORDER } from "@/content/topics";
 import { masteryProgress } from "@/progress/mastery";
 import { personalBest, totalPoints } from "@/progress/leaderboard";
+import { bossAvailable } from "@/progress/boss";
 import { useGame } from "@/progress/gameContext";
 import { HeroRail } from "@/ui/components/HeroRail";
 
@@ -39,7 +40,7 @@ export function MapScreen() {
           </Link>
         </div>
 
-        <ol className="space-y-3">
+        <ol className="space-y-5">
           {TOPICS_IN_ORDER.map((topic) => {
             const region = save.regions[topic.id];
             const count = exercisesForTopic(topic.id).length;
@@ -54,15 +55,16 @@ export function MapScreen() {
                   subtitle={topic.subtitle}
                   progress={progress}
                   record={personalBest(save, topic.id)}
+                  bossOffen={bossAvailable(save, topic.id)}
+                  bossTopicId={topic.id}
+                  bossBesiegt={region.bossCleared}
                   playable={playable}
                   status={
                     !region.unlocked
                       ? "Noch verschlossen"
                       : count === 0
                         ? "Aufgaben folgen"
-                        : region.bossCleared
-                          ? "Boss besiegt"
-                          : `${count} Aufgaben`
+                        : `${count} Aufgaben`
                   }
                   to={playable ? `/quest/${topic.id}` : undefined}
                 />
@@ -81,6 +83,9 @@ type RegionCardProps = {
   subtitle: string;
   progress: number;
   record: number;
+  bossOffen: boolean;
+  bossTopicId: string;
+  bossBesiegt: boolean;
   playable: boolean;
   status: string;
   to?: string | undefined;
@@ -92,6 +97,9 @@ function RegionCard({
   subtitle,
   progress,
   record,
+  bossOffen,
+  bossBesiegt,
+  bossTopicId,
   playable,
   status,
   to,
@@ -119,7 +127,7 @@ function RegionCard({
 
       <span className="shrink-0 text-right">
         <span className="font-display block text-sm tracking-[0.12em] text-messing">
-          {record > 0 ? `Rekord ${record}/8` : `${Math.round(progress * 100)}% beherrscht`}
+          {bossBesiegt ? "★ GEMEISTERT" : record > 0 ? `Rekord ${record}/8` : `${Math.round(progress * 100)}% beherrscht`}
         </span>
         <span className="block text-xs text-pergament-matt">
           {record > 0 ? `${Math.round(progress * 100)}% beherrscht · ${status}` : status}
@@ -128,11 +136,30 @@ function RegionCard({
     </div>
   );
 
-  return to ? (
-    <Link to={to} className="block">
-      {body}
-    </Link>
-  ) : (
-    <div aria-disabled="true">{body}</div>
+  return (
+    <div className="relative">
+      {to ? (
+        <Link to={to} className="block">
+          {body}
+        </Link>
+      ) : (
+        <div aria-disabled="true">{body}</div>
+      )}
+
+      {/* Außerhalb des Karten-Links: ein Link im Link wäre ungültiges HTML. */}
+      {bossOffen && (
+        <Link
+          to={`/boss/${bossTopicId}`}
+          className={[
+            "platte-klein absolute right-4 -bottom-3 px-3 py-1.5 font-display text-xs tracking-[0.16em] transition",
+            bossBesiegt
+              ? "bg-nacht-tief/90 text-messing ring-1 ring-messing/50 hover:bg-stein-hell"
+              : "bg-daneben text-nacht hover:bg-daneben/80",
+          ].join(" ")}
+        >
+          {bossBesiegt ? "BOSS ERNEUT" : "BOSS"}
+        </Link>
+      )}
+    </div>
   );
 }

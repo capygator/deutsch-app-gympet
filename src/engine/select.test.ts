@@ -3,7 +3,8 @@ import { exercisesForTopic } from "@/content/bank";
 import { recordAnswer } from "@/progress/mastery";
 import type { MasteryMap } from "@/progress/mastery";
 import { mulberry32 } from "./random";
-import { DUE_SHARE, selectExercises } from "./select";
+import { TOPICS } from "@/content/topics";
+import { DUE_SHARE, selectBossExercises, selectExercises } from "./select";
 
 const WORTARTEN = exercisesForTopic("wortarten");
 const NOW = new Date(2026, 0, 20);
@@ -129,5 +130,50 @@ describe("selectExercises mit Lernstand", () => {
         random: mulberry32(seed),
       }).map((exercise) => exercise.id);
     expect(ids(1)).not.toEqual(ids(777));
+  });
+});
+
+describe("selectBossExercises", () => {
+  const ALLE = exercisesForTopic("wortarten");
+
+  it("liefert die gewünschte Anzahl", () => {
+    expect(selectBossExercises({ exercises: ALLE, count: 12, random: mulberry32(1) })).toHaveLength(12);
+  });
+
+  it("wiederholt keine Aufgabe", () => {
+    const gewaehlt = selectBossExercises({ exercises: ALLE, count: 12, random: mulberry32(2) });
+    expect(new Set(gewaehlt.map((e) => e.id)).size).toBe(12);
+  });
+
+  it("deckt jeden Skill-Tag der Region ab", () => {
+    const gewaehlt = selectBossExercises({ exercises: ALLE, count: 12, random: mulberry32(3) });
+    const abgedeckt = new Set(gewaehlt.flatMap((e) => e.skillTags));
+    for (const tag of TOPICS.wortarten.skillTags) {
+      expect(abgedeckt).toContain(tag);
+    }
+  });
+
+  it("ist im Schnitt schwerer als eine normale Runde", () => {
+    const schnitt = (liste: readonly { difficulty: number }[]) =>
+      liste.reduce((summe, e) => summe + e.difficulty, 0) / liste.length;
+
+    const boss = selectBossExercises({ exercises: ALLE, count: 12, random: mulberry32(4) });
+    expect(schnitt(boss)).toBeGreaterThan(schnitt(ALLE));
+  });
+
+  it("ist bei gleichem Seed reproduzierbar", () => {
+    const lauf = () =>
+      selectBossExercises({ exercises: ALLE, count: 12, random: mulberry32(9) }).map((e) => e.id);
+    expect(lauf()).toEqual(lauf());
+  });
+
+  it("liefert nie mehr Aufgaben als vorhanden", () => {
+    expect(
+      selectBossExercises({ exercises: ALLE.slice(0, 5), count: 12, random: mulberry32(1) })
+    ).toHaveLength(5);
+  });
+
+  it("kommt mit einer leeren Region klar", () => {
+    expect(selectBossExercises({ exercises: [], count: 12, random: mulberry32(1) })).toEqual([]);
   });
 });

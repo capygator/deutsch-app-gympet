@@ -48,6 +48,14 @@ die Regel eine andere Rundenlänge überlebt. Nur Region 1 ist von Anfang an
 offen. Der Boss-Kampf (Phase 2) kommt als zweiter Weg dazu, ersetzt diese Regel
 aber nicht.
 
+**Der Boss ist kein Tor.** `src/progress/boss.ts`: Die nächste Region öffnet
+weiterhin eine normale Runde ab `UNLOCK_SCORE`. Der Boss ist der freiwillige
+Härtetest — 12 Aufgaben quer durch alle Skill-Tags der Region, keine Tipps,
+drei Leben — und das Einzige, was garantiert episch belohnt. Er erscheint erst,
+wenn die Region schon einmal sauber gelaufen ist (`bossAvailable`), und
+Boss-Kämpfe landen **nicht** in `save.runs`: Die Bestenliste misst Runden zu
+acht Aufgaben, ein Kampf zu zwölf würde sie verfälschen.
+
 **Beute ist rein kosmetisch und hängt nicht an Leistung.** `rollLoot()` in
 `src/game/rewards.ts`: Jede beendete Runde öffnet eine Truhe, auch eine
 verlorene – sonst bekäme ausgerechnet das Kind nichts, das gerade übt. Gezogen

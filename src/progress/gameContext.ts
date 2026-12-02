@@ -9,6 +9,7 @@
 import { createContext, useContext } from "react";
 import type { PaletteId, Slot } from "@/game/items";
 import type { AnswerEffect, AnswerInput, RoundEffect, RoundResult } from "./actions";
+import type { BossEffect, BossResult } from "./boss";
 import type { MigrationOutcome, Save } from "./save";
 import type { LevelProgress } from "./xp";
 
@@ -21,6 +22,8 @@ export type GameContextValue = {
   answer(input: Omit<AnswerInput, "now">): AnswerEffect;
   /** Schließt eine Runde ab und meldet, ob sie eine Region geöffnet hat. */
   finishRound(result: Omit<RoundResult, "now" | "random">): RoundEffect;
+  /** Schließt einen Boss-Kampf ab und meldet Sieg und Beute. */
+  finishBoss(result: Omit<BossResult, "now" | "random">): BossEffect;
   equip(slot: Slot, itemId: string | null): void;
   choosePalette(paletteId: PaletteId): void;
   renameHero(name: string): void;
