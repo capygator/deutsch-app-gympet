@@ -1,0 +1,467 @@
+[
+  {
+    "id": "kasus-001",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.nominativ"],
+    "difficulty": 1,
+    "prompt": "Klicke das Nomen im Nominativ an.",
+    "hint": "Frage: Wer oder was bellt?",
+    "explanation": "Wer bellt? Der Hund. Das Subjekt steht immer im Nominativ. „dem Zaun“ steht dagegen im Dativ.",
+    "tokens": ["Der", "Hund", "bellt", "hinter", "dem", "Zaun", "."],
+    "categories": [{ "id": "nominativ", "label": "Nominativ" }],
+    "solution": [{ "tokenIndex": 1, "categoryId": "nominativ" }]
+  },
+  {
+    "id": "kasus-002",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.akkusativ"],
+    "difficulty": 1,
+    "prompt": "Klicke das Nomen im Akkusativ an.",
+    "hint": "Frage: Wen oder was liest Lara?",
+    "explanation": "Wen oder was liest Lara? Den Brief. Am Artikel „den“ erkennst du den Akkusativ.",
+    "tokens": ["Lara", "liest", "den", "Brief", "."],
+    "categories": [{ "id": "akkusativ", "label": "Akkusativ" }],
+    "solution": [{ "tokenIndex": 3, "categoryId": "akkusativ" }]
+  },
+  {
+    "id": "kasus-003",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.dativ"],
+    "difficulty": 1,
+    "prompt": "Klicke das Nomen im Dativ an.",
+    "hint": "Frage: Wem dankt der Ritter?",
+    "explanation": "Wem dankt der Ritter? Dem König. Der Artikel „dem“ zeigt den Dativ an.",
+    "tokens": ["Der", "Ritter", "dankt", "dem", "König", "."],
+    "categories": [{ "id": "dativ", "label": "Dativ" }],
+    "solution": [{ "tokenIndex": 4, "categoryId": "dativ" }]
+  },
+  {
+    "id": "kasus-004",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.genitiv"],
+    "difficulty": 1,
+    "prompt": "Klicke das Nomen im Genitiv an.",
+    "hint": "Frage: Wessen Schwert glänzt?",
+    "explanation": "Wessen Schwert? Des Kriegers. Der Artikel „des“ und die Endung „-s“ zeigen den Genitiv.",
+    "tokens": ["Das", "Schwert", "des", "Kriegers", "glänzt", "."],
+    "categories": [{ "id": "genitiv", "label": "Genitiv" }],
+    "solution": [{ "tokenIndex": 3, "categoryId": "genitiv" }]
+  },
+  {
+    "id": "kasus-005",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.fragewort", "kasus.dativ"],
+    "difficulty": 1,
+    "prompt": "Mit welchem Fragewort findest du den Dativ?",
+    "explanation": "Der Dativ antwortet auf „Wem?“. „Wen oder was?“ fragt nach dem Akkusativ, „Wessen?“ nach dem Genitiv.",
+    "options": [
+      { "id": "a", "text": "Wen oder was?" },
+      { "id": "b", "text": "Wem?" },
+      { "id": "c", "text": "Wessen?" }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "kasus-006",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.fragewort", "kasus.genitiv"],
+    "difficulty": 1,
+    "prompt": "Mit welchem Fragewort findest du den Genitiv?",
+    "explanation": "Der Genitiv antwortet auf „Wessen?“: Wessen Buch ist das? Das Buch des Lehrers.",
+    "options": [
+      { "id": "a", "text": "Wessen?" },
+      { "id": "b", "text": "Wem?" },
+      { "id": "c", "text": "Wer oder was?" }
+    ],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "kasus-007",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.fragewort", "kasus.akkusativ"],
+    "difficulty": 1,
+    "prompt": "In „Tim öffnet die Tür.“ – mit welcher Frage findest du „die Tür“?",
+    "explanation": "„die Tür“ steht im Akkusativ. Danach fragst du mit „Wen oder was?“.",
+    "options": [
+      { "id": "a", "text": "Wem öffnet Tim?" },
+      { "id": "b", "text": "Wen oder was öffnet Tim?" },
+      { "id": "c", "text": "Wessen Tür ist das?" }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "kasus-008",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.dativ", "kasus.akkusativ"],
+    "difficulty": 1,
+    "prompt": "In welchem Fall steht „dem Hund“ in „Ich gebe dem Hund einen Knochen.“?",
+    "explanation": "„dem Hund“ steht im Dativ (Wem gebe ich etwas?). „einen Knochen“ steht im Akkusativ (Wen oder was gebe ich?).",
+    "options": [
+      { "id": "a", "text": "Dativ" },
+      { "id": "b", "text": "Akkusativ" },
+      { "id": "c", "text": "Genitiv" }
+    ],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "kasus-009",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.nominativ", "kasus.akkusativ"],
+    "difficulty": 2,
+    "prompt": "Ordne Nominativ und Akkusativ zu.",
+    "hint": "Wer braut? Und wen oder was braut er?",
+    "explanation": "Wer braut? Der Zauberer – Nominativ. Wen oder was braut er? Einen Trank – Akkusativ.",
+    "tokens": ["Der", "Zauberer", "braut", "einen", "Trank", "."],
+    "categories": [
+      { "id": "nominativ", "label": "Nominativ" },
+      { "id": "akkusativ", "label": "Akkusativ" }
+    ],
+    "solution": [
+      { "tokenIndex": 1, "categoryId": "nominativ" },
+      { "tokenIndex": 4, "categoryId": "akkusativ" }
+    ]
+  },
+  {
+    "id": "kasus-010",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.dativ", "kasus.akkusativ"],
+    "difficulty": 2,
+    "prompt": "Ordne Dativ und Akkusativ zu.",
+    "hint": "Wem schenkt sie etwas? Und wen oder was schenkt sie?",
+    "explanation": "Wem schenkt sie etwas? Dem Boten – Dativ. Wen oder was schenkt sie? Ein Pferd – Akkusativ. „Bote“ bekommt dabei die Endung „-n“.",
+    "tokens": ["Die", "Königin", "schenkt", "dem", "Boten", "ein", "Pferd", "."],
+    "categories": [
+      { "id": "dativ", "label": "Dativ" },
+      { "id": "akkusativ", "label": "Akkusativ" }
+    ],
+    "solution": [
+      { "tokenIndex": 4, "categoryId": "dativ" },
+      { "tokenIndex": 6, "categoryId": "akkusativ" }
+    ]
+  },
+  {
+    "id": "kasus-011",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.nominativ", "kasus.genitiv"],
+    "difficulty": 2,
+    "prompt": "Ordne Nominativ und Genitiv zu.",
+    "hint": "Achtung: „der“ ist nicht immer Nominativ.",
+    "explanation": "Was ist hoch? Der Turm – Nominativ. Wessen Turm? Der Burg – Genitiv. Bei weiblichen Nomen heißt der Genitivartikel ebenfalls „der“.",
+    "tokens": ["Der", "Turm", "der", "Burg", "ist", "hoch", "."],
+    "categories": [
+      { "id": "nominativ", "label": "Nominativ" },
+      { "id": "genitiv", "label": "Genitiv" }
+    ],
+    "solution": [
+      { "tokenIndex": 1, "categoryId": "nominativ" },
+      { "tokenIndex": 3, "categoryId": "genitiv" }
+    ]
+  },
+  {
+    "id": "kasus-012",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.praeposition-fest", "kasus.genitiv"],
+    "difficulty": 2,
+    "prompt": "Welchen Fall fordert die Präposition „wegen“?",
+    "explanation": "„wegen“ fordert den Genitiv: wegen des Regens. Umgangssprachlich hört man oft „wegen dem Regen“ – in der Schule gilt der Genitiv.",
+    "options": [
+      { "id": "a", "text": "Dativ" },
+      { "id": "b", "text": "Genitiv" },
+      { "id": "c", "text": "Akkusativ" }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "kasus-013",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.praeposition-fest", "kasus.dativ"],
+    "difficulty": 2,
+    "prompt": "Welchen Fall fordert die Präposition „mit“?",
+    "explanation": "„mit“ fordert immer den Dativ: mit dem Freund, mit den Kindern. Ebenso: aus, bei, nach, von, zu, seit.",
+    "options": [
+      { "id": "a", "text": "Akkusativ" },
+      { "id": "b", "text": "Genitiv" },
+      { "id": "c", "text": "Dativ" }
+    ],
+    "correctOptionId": "c"
+  },
+  {
+    "id": "kasus-014",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.praeposition-fest", "kasus.akkusativ"],
+    "difficulty": 2,
+    "prompt": "Welchen Fall fordert die Präposition „ohne“?",
+    "explanation": "„ohne“ fordert immer den Akkusativ: ohne den Helm. Ebenso: für, gegen, um, durch.",
+    "options": [
+      { "id": "a", "text": "Akkusativ" },
+      { "id": "b", "text": "Dativ" },
+      { "id": "c", "text": "Genitiv" }
+    ],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "kasus-015",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.dativ"],
+    "difficulty": 2,
+    "prompt": "Klicke alle Nomen im Dativ an.",
+    "hint": "Zwei Präpositionen stehen hier mit dem Dativ.",
+    "explanation": "„nach dem Kampf“ und „neben dem Feuer“ stehen im Dativ. „der Krieger“ ist das Subjekt und steht im Nominativ.",
+    "tokens": ["Nach", "dem", "Kampf", "ruht", "der", "Krieger", "neben", "dem", "Feuer", "."],
+    "categories": [{ "id": "dativ", "label": "Dativ" }],
+    "solution": [
+      { "tokenIndex": 2, "categoryId": "dativ" },
+      { "tokenIndex": 8, "categoryId": "dativ" }
+    ]
+  },
+  {
+    "id": "kasus-016",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.wechselpraeposition", "kasus.akkusativ"],
+    "difficulty": 2,
+    "prompt": "„Er legt das Buch auf den Tisch.“ – In welchem Fall steht „den Tisch“?",
+    "explanation": "Frage: Wohin legt er das Buch? Auf den Tisch. Wechselpräpositionen stehen bei der Frage „Wohin?“ mit dem Akkusativ.",
+    "options": [
+      { "id": "a", "text": "Dativ" },
+      { "id": "b", "text": "Akkusativ" },
+      { "id": "c", "text": "Genitiv" }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "kasus-017",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.wechselpraeposition", "kasus.dativ"],
+    "difficulty": 2,
+    "prompt": "„Das Buch liegt auf dem Tisch.“ – In welchem Fall steht „dem Tisch“?",
+    "explanation": "Frage: Wo liegt das Buch? Auf dem Tisch. Bei der Frage „Wo?“ stehen Wechselpräpositionen mit dem Dativ.",
+    "options": [
+      { "id": "a", "text": "Dativ" },
+      { "id": "b", "text": "Akkusativ" },
+      { "id": "c", "text": "Nominativ" }
+    ],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "kasus-018",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.wechselpraeposition", "kasus.fragewort"],
+    "difficulty": 2,
+    "prompt": "Welche Frage zeigt dir, dass nach einer Wechselpräposition der Akkusativ steht?",
+    "explanation": "„Wohin?“ bedeutet eine Bewegung mit Ziel – dann folgt der Akkusativ. „Wo?“ bedeutet einen Ort ohne Richtungswechsel – dann folgt der Dativ.",
+    "options": [
+      { "id": "a", "text": "Wo?" },
+      { "id": "b", "text": "Wohin?" },
+      { "id": "c", "text": "Wessen?" }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "kasus-019",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.akkusativ", "kasus.praeposition-fest"],
+    "difficulty": 2,
+    "prompt": "Klicke alle Nomen im Akkusativ an.",
+    "hint": "Auch nach „durch“ steht der Akkusativ.",
+    "explanation": "„den Brief“ ist das Akkusativobjekt. „durch den Wald“ steht ebenfalls im Akkusativ, weil „durch“ diesen Fall fordert. „Der Bote“ ist das Subjekt im Nominativ.",
+    "tokens": ["Der", "Bote", "bringt", "den", "Brief", "durch", "den", "Wald", "."],
+    "categories": [{ "id": "akkusativ", "label": "Akkusativ" }],
+    "solution": [
+      { "tokenIndex": 4, "categoryId": "akkusativ" },
+      { "tokenIndex": 7, "categoryId": "akkusativ" }
+    ]
+  },
+  {
+    "id": "kasus-020",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.genitiv", "kasus.praeposition-fest"],
+    "difficulty": 2,
+    "prompt": "Klicke das Nomen im Genitiv an.",
+    "hint": "„trotz“ fordert einen bestimmten Fall.",
+    "explanation": "„trotz“ fordert den Genitiv: trotz des Regens. Männliche und sächliche Nomen bekommen im Genitiv Singular die Endung „-s“ oder „-es“.",
+    "tokens": ["Trotz", "des", "Regens", "beginnt", "das", "Turnier", "."],
+    "categories": [{ "id": "genitiv", "label": "Genitiv" }],
+    "solution": [{ "tokenIndex": 2, "categoryId": "genitiv" }]
+  },
+  {
+    "id": "kasus-021",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.nominativ", "kasus.genitiv", "kasus.dativ", "kasus.akkusativ"],
+    "difficulty": 3,
+    "prompt": "Ordne alle vier Fälle zu.",
+    "hint": "Wer? Wem? Wen oder was? Wessen?",
+    "explanation": "Wer gibt? Der Schmied – Nominativ. Wem gibt er? Dem Lehrling – Dativ. Wen oder was gibt er? Das Werkzeug – Akkusativ. Wessen Werkzeug? Des Meisters – Genitiv.",
+    "tokens": ["Der", "Schmied", "gibt", "dem", "Lehrling", "das", "Werkzeug", "des", "Meisters", "."],
+    "categories": [
+      { "id": "nominativ", "label": "Nominativ" },
+      { "id": "genitiv", "label": "Genitiv" },
+      { "id": "dativ", "label": "Dativ" },
+      { "id": "akkusativ", "label": "Akkusativ" }
+    ],
+    "solution": [
+      { "tokenIndex": 1, "categoryId": "nominativ" },
+      { "tokenIndex": 4, "categoryId": "dativ" },
+      { "tokenIndex": 6, "categoryId": "akkusativ" },
+      { "tokenIndex": 8, "categoryId": "genitiv" }
+    ]
+  },
+  {
+    "id": "kasus-022",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.wechselpraeposition", "kasus.akkusativ"],
+    "difficulty": 3,
+    "prompt": "„Die Katze springt auf ihn.“ – Woran erkennst du den Akkusativ?",
+    "explanation": "„ihn“ ist die Akkusativform von „er“; im Dativ hieße es „ihm“. Dazu passt die Frage „Wohin springt die Katze?“ – eine Bewegung mit Ziel, also Akkusativ.",
+    "options": [
+      { "id": "a", "text": "Am Pronomen „ihn“ und an der Frage „Wohin?“" },
+      { "id": "b", "text": "Am Pronomen „ihn“ und an der Frage „Wo?“" },
+      { "id": "c", "text": "Am Verb „springt“" }
+    ],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "kasus-023",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.wechselpraeposition", "kasus.dativ"],
+    "difficulty": 3,
+    "prompt": "„Die Katze sitzt auf ihm.“ – In welchem Fall steht „ihm“?",
+    "explanation": "„ihm“ ist die Dativform von „er“. Die Frage lautet „Wo sitzt die Katze?“ – ein Ort ohne Richtungswechsel, also Dativ.",
+    "options": [
+      { "id": "a", "text": "Akkusativ" },
+      { "id": "b", "text": "Dativ" },
+      { "id": "c", "text": "Genitiv" }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "kasus-024",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.dativ", "kasus.praeposition-fest"],
+    "difficulty": 3,
+    "prompt": "Klicke das Nomen im Dativ an.",
+    "hint": "Achte auf die Endung des Nomens.",
+    "explanation": "„mit“ fordert den Dativ. Im Dativ Plural bekommt fast jedes Nomen zusätzlich ein „-n“: die Kinder – mit den Kindern.",
+    "tokens": ["Die", "Lehrerin", "spricht", "mit", "den", "Kindern", "."],
+    "categories": [{ "id": "dativ", "label": "Dativ" }],
+    "solution": [{ "tokenIndex": 5, "categoryId": "dativ" }]
+  },
+  {
+    "id": "kasus-025",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.dativ"],
+    "difficulty": 3,
+    "prompt": "Wie lautet der Dativ Plural von „das Haus“?",
+    "explanation": "Im Dativ Plural kommt ein „-n“ an das Nomen: die Häuser – den Häusern. „der Häuser“ wäre der Genitiv Plural.",
+    "options": [
+      { "id": "a", "text": "den Häuser" },
+      { "id": "b", "text": "den Häusern" },
+      { "id": "c", "text": "der Häuser" }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "kasus-026",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.akkusativ"],
+    "difficulty": 3,
+    "prompt": "Wie heißt „der Junge“ im Akkusativ?",
+    "explanation": "„der Junge“ gehört zur n-Deklination: In allen Fällen außer dem Nominativ bekommt es ein „-n“. Akkusativ: den Jungen. „dem Jungen“ wäre der Dativ.",
+    "options": [
+      { "id": "a", "text": "den Junge" },
+      { "id": "b", "text": "dem Jungen" },
+      { "id": "c", "text": "den Jungen" }
+    ],
+    "correctOptionId": "c"
+  },
+  {
+    "id": "kasus-027",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.nominativ", "kasus.genitiv"],
+    "difficulty": 3,
+    "prompt": "Ordne Nominativ und Genitiv zu.",
+    "hint": "Ein Nomen gehört in keine der beiden Kategorien.",
+    "explanation": "Was steht? Die Hütte – Nominativ. Wessen Hütte? Des Jägers – Genitiv. „hinter dem Wald“ steht im Dativ und gehört in keine der beiden Kategorien.",
+    "tokens": ["Die", "Hütte", "des", "Jägers", "steht", "hinter", "dem", "Wald", "."],
+    "categories": [
+      { "id": "nominativ", "label": "Nominativ" },
+      { "id": "genitiv", "label": "Genitiv" }
+    ],
+    "solution": [
+      { "tokenIndex": 1, "categoryId": "nominativ" },
+      { "tokenIndex": 3, "categoryId": "genitiv" }
+    ]
+  },
+  {
+    "id": "kasus-028",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.dativ", "kasus.genitiv"],
+    "difficulty": 3,
+    "prompt": "In welchem Satz steht „der Frau“ im Dativ?",
+    "explanation": "Bei weiblichen Nomen sehen Dativ und Genitiv gleich aus. Die Frage entscheidet: Wem hilft er? Der Frau – Dativ. Wessen Auto? Der Frau – Genitiv.",
+    "options": [
+      { "id": "a", "text": "Er hilft der Frau." },
+      { "id": "b", "text": "Das Auto der Frau ist neu." },
+      { "id": "c", "text": "Die Frau liest ein Buch." }
+    ],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "kasus-029",
+    "type": "tap-classify",
+    "topicId": "kasus",
+    "skillTags": ["kasus.akkusativ", "kasus.wechselpraeposition"],
+    "difficulty": 3,
+    "prompt": "Klicke alle Nomen im Akkusativ an.",
+    "hint": "Wohin stellt er die Lampe?",
+    "explanation": "Wen oder was stellt er? Die Lampe – Akkusativ. Wohin stellt er sie? Auf den Tisch – „auf“ steht hier mit dem Akkusativ, weil eine Bewegung mit Ziel beschrieben wird.",
+    "tokens": ["Der", "Junge", "stellt", "die", "Lampe", "auf", "den", "Tisch", "."],
+    "categories": [{ "id": "akkusativ", "label": "Akkusativ" }],
+    "solution": [
+      { "tokenIndex": 4, "categoryId": "akkusativ" },
+      { "tokenIndex": 7, "categoryId": "akkusativ" }
+    ]
+  },
+  {
+    "id": "kasus-030",
+    "type": "multiple-choice",
+    "topicId": "kasus",
+    "skillTags": ["kasus.genitiv"],
+    "difficulty": 3,
+    "prompt": "Wie lautet der Genitiv Singular von „der Wald“?",
+    "explanation": "Männliche und sächliche Nomen bekommen im Genitiv Singular „-s“ oder „-es“. Bei einsilbigen Wörtern meist „-es“: des Waldes.",
+    "options": [
+      { "id": "a", "text": "des Wald" },
+      { "id": "b", "text": "dem Wald" },
+      { "id": "c", "text": "des Waldes" }
+    ],
+    "correctOptionId": "c"
+  }
+]

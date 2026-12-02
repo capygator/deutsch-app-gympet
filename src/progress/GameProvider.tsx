@@ -43,8 +43,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   );
 
   const finishRound = useCallback(
-    (result: RoundResult) => {
-      const outcome = completeRound(current.current, result);
+    (result: Omit<RoundResult, "now">) => {
+      const outcome = completeRound(current.current, { ...result, now: new Date() });
       commit(outcome.save);
       return outcome.effect;
     },

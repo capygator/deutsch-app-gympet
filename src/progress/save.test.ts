@@ -3,8 +3,10 @@ import { SLOTS, STARTING_EQUIPMENT } from "@/game/items";
 import { TOPICS, TOPIC_IDS } from "@/content/topics";
 import {
   HISTORY_LIMIT,
+  RUNS_LIMIT,
   SAVE_VERSION,
   appendHistory,
+  appendRun,
   createNewSave,
   heroLevel,
   migrateSave,
@@ -197,5 +199,68 @@ describe("recordStreak", () => {
     let save = recordStreak(createNewSave(), new Date(2026, 11, 31));
     save = recordStreak(save, new Date(2027, 0, 1));
     expect(save.streak.current).toBe(2);
+  });
+});
+
+describe("appendRun", () => {
+  const lauf = {
+    at: "2026-12-02T17:00:00.000Z",
+    topicId: "wortarten" as const,
+    points: 6,
+    total: 8,
+  };
+
+  it("hängt einen Lauf an", () => {
+    const save = appendRun(createNewSave(), lauf);
+    expect(save.runs).toEqual([lauf]);
+  });
+
+  it("lässt den übergebenen Spielstand unverändert", () => {
+    const before = createNewSave();
+    appendRun(before, lauf);
+    expect(before.runs).toHaveLength(0);
+  });
+
+  it("begrenzt die Liste und behält die neuesten Läufe", () => {
+    let save = createNewSave();
+    save = {
+      ...save,
+      runs: Array.from({ length: RUNS_LIMIT }, (_, index) => ({ ...lauf, points: index % 9 })),
+    };
+    save = appendRun(save, { ...lauf, points: 8 });
+
+    expect(save.runs).toHaveLength(RUNS_LIMIT);
+    expect(save.runs.at(-1)?.points).toBe(8);
+    expect(save.runs[0]?.points).toBe(1);
+  });
+});
+
+describe("Spielstand ohne runs", () => {
+  it("wird repariert statt verworfen", () => {
+    const alt: Record<string, unknown> = { ...createNewSave({ heroName: "Finn" }) };
+    alt.hero = { ...createNewSave().hero, name: "Finn", xp: 4711 };
+    delete alt.runs;
+
+    const result = migrateSave(alt);
+
+    expect(result.outcome).toBe("repaired");
+    expect(result.save.runs).toEqual([]);
+    expect(result.save.hero.xp).toBe(4711);
+    expect(result.save.hero.name).toBe("Finn");
+  });
+
+  it("wirft unbrauchbare Laufeinträge weg und behält den Rest", () => {
+    const save = createNewSave();
+    const result = migrateSave({
+      ...save,
+      runs: [
+        { at: "2026-12-02T17:00:00.000Z", topicId: "wortarten", points: 6, total: 8 },
+        { at: "", topicId: "gibt-es-nicht", points: -3, total: 0 },
+      ],
+    });
+
+    expect(result.outcome).toBe("repaired");
+    expect(result.save.runs).toHaveLength(1);
+    expect(result.save.runs[0]?.points).toBe(6);
   });
 });

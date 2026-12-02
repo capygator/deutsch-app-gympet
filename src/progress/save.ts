@@ -19,6 +19,9 @@ export const SAVE_VERSION = 1;
 /** Obergrenze der Lernhistorie, damit der localStorage nicht vollläuft. */
 export const HISTORY_LIMIT = 5000;
 
+/** Obergrenze der gespielten Runden. 200 Läufe sind Monate an Spielzeit. */
+export const RUNS_LIMIT = 200;
+
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 const masteryEntrySchema = z.object({
@@ -31,6 +34,11 @@ const masteryEntrySchema = z.object({
 const regionSchema = z.object({
   unlocked: z.boolean(),
   bossCleared: z.boolean(),
+  /**
+   * Abgeleitet: dieselbe Tatsache steht als Punktzahl in runs. Die Oberfläche
+   * liest ausschließlich runs (siehe leaderboard.ts), damit es nur eine Quelle
+   * gibt. Das Feld bleibt, weil Entfernen eine Schemaänderung wäre.
+   */
   bestScore: z.number().min(0).max(1),
 });
 
@@ -40,6 +48,14 @@ const historyEntrySchema = z.object({
   skillTags: z.array(z.string()),
   correct: z.boolean(),
   ms: z.number().int().nonnegative(),
+});
+
+/** Eine gespielte Runde. Punkte sind die richtigen Antworten dieser Runde. */
+const runSchema = z.object({
+  at: z.string().min(1),
+  topicId: z.enum(TOPIC_IDS),
+  points: z.number().int().nonnegative(),
+  total: z.number().int().positive(),
 });
 
 export const saveSchema = z.object({
@@ -57,6 +73,8 @@ export const saveSchema = z.object({
   /** Partiell: nur geübte Skill-Tags stehen hier. */
   mastery: z.record(z.string(), masteryEntrySchema),
   history: z.array(historyEntrySchema),
+  /** Gespielte Runden für die Bestenliste, chronologisch. */
+  runs: z.array(runSchema),
   streak: z.object({
     current: z.number().int().nonnegative(),
     lastPlayedDay: z.string().regex(ISO_DAY).nullable(),
@@ -67,6 +85,7 @@ export const saveSchema = z.object({
 export type Save = z.infer<typeof saveSchema>;
 export type RegionState = z.infer<typeof regionSchema>;
 export type HistoryEntry = z.infer<typeof historyEntrySchema>;
+export type Run = z.infer<typeof runSchema>;
 
 export const DEFAULT_HERO_NAME = "Held";
 
@@ -96,6 +115,7 @@ export function createNewSave(options: { heroName?: string } = {}): Save {
     regions,
     mastery: {},
     history: [],
+    runs: [],
     streak: { current: 0, lastPlayedDay: null },
     parentPin: null,
   };
@@ -122,7 +142,11 @@ export function migrateSave(raw: unknown): MigrationResult {
   // Ohne einen dieser Teile ist nichts zu retten - dann lieber ehrlich neu
   // anfangen als einen leeren Spielstand als "repariert" ausgeben.
   const hasSalvageablePart =
-    isRecord(raw.hero) || isRecord(raw.regions) || isRecord(raw.mastery) || Array.isArray(raw.history);
+    isRecord(raw.hero) ||
+    isRecord(raw.regions) ||
+    isRecord(raw.mastery) ||
+    Array.isArray(raw.history) ||
+    Array.isArray(raw.runs);
   if (!hasSalvageablePart) return { save: createNewSave(), outcome: "fresh" };
 
   const repaired = saveSchema.safeParse(repair(raw));
@@ -189,6 +213,13 @@ function repair(raw: Record<string, unknown>): Save {
         .slice(-HISTORY_LIMIT)
     : [];
 
+  const runs = Array.isArray(raw.runs)
+    ? raw.runs
+        .map((entry) => runSchema.safeParse(entry))
+        .flatMap((parsed) => (parsed.success ? [parsed.data] : []))
+        .slice(-RUNS_LIMIT)
+    : [];
+
   const streakParsed = saveSchema.shape.streak.safeParse(raw.streak);
   const pinParsed = saveSchema.shape.parentPin.safeParse(raw.parentPin);
 
@@ -199,6 +230,7 @@ function repair(raw: Record<string, unknown>): Save {
     regions,
     mastery,
     history,
+    runs,
     streak: streakParsed.success ? streakParsed.data : fresh.streak,
     parentPin: pinParsed.success ? pinParsed.data : null,
   };
@@ -211,6 +243,12 @@ export function appendHistory(save: Save, entry: HistoryEntry): Save {
     ...save,
     history: history.length > HISTORY_LIMIT ? history.slice(-HISTORY_LIMIT) : history,
   };
+}
+
+/** Hängt eine gespielte Runde an und hält die Ringgröße ein. */
+export function appendRun(save: Save, run: Run): Save {
+  const runs = [...save.runs, run];
+  return { ...save, runs: runs.length > RUNS_LIMIT ? runs.slice(-RUNS_LIMIT) : runs };
 }
 
 /**

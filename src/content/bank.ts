@@ -6,6 +6,7 @@
  * die Laufzeit - deshalb darf die Oberfläche sie als typisiert behandeln.
  */
 
+import kasusRaw from "./exercises/kasus.json";
 import wortartenRaw from "./exercises/wortarten.json";
 import type { Exercise } from "./schema";
 import type { TopicId } from "./topics";
@@ -13,6 +14,7 @@ import type { TopicId } from "./topics";
 /** Rohdaten je Thema. Themen ohne Bank fehlen hier noch (siehe Plan, Phase 3). */
 export const RAW_EXERCISE_BANK: Partial<Record<TopicId, unknown[]>> = {
   wortarten: wortartenRaw,
+  kasus: kasusRaw,
 };
 
 /** Mindestanzahl Aufgaben, damit sich innerhalb einer Sitzung nichts wiederholt. */

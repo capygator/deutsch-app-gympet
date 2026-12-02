@@ -9,6 +9,7 @@ import { Link } from "react-router-dom";
 import { exercisesForTopic } from "@/content/bank";
 import { TOPICS_IN_ORDER } from "@/content/topics";
 import { masteryProgress } from "@/progress/mastery";
+import { personalBest, totalPoints } from "@/progress/leaderboard";
 import { useGame } from "@/progress/gameContext";
 import { HeroRail } from "@/ui/components/HeroRail";
 
@@ -21,9 +22,22 @@ export function MapScreen() {
 
       <main className="min-w-0 flex-1">
         <h1 className="font-display text-4xl tracking-[0.06em] sm:text-5xl">HELDENREISE</h1>
-        <p className="mt-1 mb-6 text-pergament-matt">
-          Sieben Regionen. Jede Region schaltet die nächste frei.
+        <p className="mt-1 text-pergament-matt">
+          Sieben Regionen. Sechs von acht Punkten öffnen die nächste.
         </p>
+
+        <div className="mt-4 mb-6 flex flex-wrap items-center gap-3">
+          <p className="platte-klein bg-stein/70 px-4 py-2">
+            <span className="font-display text-xl text-messing">{totalPoints(save)}</span>{" "}
+            <span className="text-sm text-pergament-matt">Punkte gesamt</span>
+          </p>
+          <Link
+            to="/bestenliste"
+            className="platte-klein bg-nacht-tief/70 px-4 py-2 font-display text-sm tracking-[0.14em] text-pergament transition hover:bg-stein-hell"
+          >
+            BESTENLISTE
+          </Link>
+        </div>
 
         <ol className="space-y-3">
           {TOPICS_IN_ORDER.map((topic) => {
@@ -39,6 +53,7 @@ export function MapScreen() {
                   title={topic.title}
                   subtitle={topic.subtitle}
                   progress={progress}
+                  record={personalBest(save, topic.id)}
                   playable={playable}
                   status={
                     !region.unlocked
@@ -65,12 +80,22 @@ type RegionCardProps = {
   title: string;
   subtitle: string;
   progress: number;
+  record: number;
   playable: boolean;
   status: string;
   to?: string | undefined;
 };
 
-function RegionCard({ order, title, subtitle, progress, playable, status, to }: RegionCardProps) {
+function RegionCard({
+  order,
+  title,
+  subtitle,
+  progress,
+  record,
+  playable,
+  status,
+  to,
+}: RegionCardProps) {
   const body = (
     <div
       className={[
@@ -94,9 +119,11 @@ function RegionCard({ order, title, subtitle, progress, playable, status, to }: 
 
       <span className="shrink-0 text-right">
         <span className="font-display block text-sm tracking-[0.12em] text-messing">
-          {Math.round(progress * 100)}% beherrscht
+          {record > 0 ? `Rekord ${record}/8` : `${Math.round(progress * 100)}% beherrscht`}
         </span>
-        <span className="block text-xs text-pergament-matt">{status}</span>
+        <span className="block text-xs text-pergament-matt">
+          {record > 0 ? `${Math.round(progress * 100)}% beherrscht · ${status}` : status}
+        </span>
       </span>
     </div>
   );

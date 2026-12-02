@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { exerciseById } from "@/content/bank";
 import type { Exercise } from "@/content/schema";
 import { applyAnswer, completeRound, equipItem, setHeroName, setPalette } from "./actions";
+import { bestRuns, personalBest, totalPoints } from "./leaderboard";
 import { createNewSave, heroLevel } from "./save";
 import { MAX_LEVEL, cumulativeXpForLevel, xpForAnswer } from "./xp";
 
@@ -246,28 +247,49 @@ describe("setPalette und setHeroName", () => {
 });
 
 describe("completeRound", () => {
-  it("schaltet nach einer fehlerfreien Runde die nächste Region frei", () => {
+  it("schaltet ab 6 von 8 die nächste Region frei", () => {
     const { save, effect } = completeRound(createNewSave(), {
       topicId: "kasus",
-      correct: 8,
+      correct: 6,
       total: 8,
+      now: NOW,
     });
 
-    expect(effect.perfect).toBe(true);
+    expect(effect.cleared).toBe(true);
+    expect(effect.perfect).toBe(false);
     expect(effect.unlockedTopicId).toBe("zeitformen");
     expect(save.regions.zeitformen.unlocked).toBe(true);
   });
 
-  it("schaltet bei einem Fehler nichts frei", () => {
+  it("schaltet bei 5 von 8 nichts frei", () => {
     const { save, effect } = completeRound(createNewSave(), {
       topicId: "kasus",
-      correct: 7,
+      correct: 5,
       total: 8,
+      now: NOW,
     });
 
-    expect(effect.perfect).toBe(false);
+    expect(effect.cleared).toBe(false);
     expect(effect.unlockedTopicId).toBeNull();
     expect(save.regions.zeitformen.unlocked).toBe(false);
+  });
+
+  it("meldet eine fehlerfreie Runde zusätzlich als perfekt", () => {
+    const { effect } = completeRound(createNewSave(), {
+      topicId: "kasus",
+      correct: 8,
+      total: 8,
+      now: NOW,
+    });
+
+    expect(effect.cleared).toBe(true);
+    expect(effect.perfect).toBe(true);
+  });
+
+  it("hält die Schwelle unabhängig von der Rundenlänge", () => {
+    // 3 von 4 liegt über der Schwelle, 2 von 4 darunter.
+    expect(completeRound(createNewSave(), { topicId: "kasus", correct: 3, total: 4, now: NOW }).effect.cleared).toBe(true);
+    expect(completeRound(createNewSave(), { topicId: "kasus", correct: 2, total: 4, now: NOW }).effect.cleared).toBe(false);
   });
 
   it("merkt sich das beste Rundenergebnis", () => {
@@ -275,10 +297,11 @@ describe("completeRound", () => {
       topicId: "wortarten",
       correct: 6,
       total: 8,
+      now: NOW,
     }).save;
     expect(save.regions.wortarten.bestScore).toBeCloseTo(0.75);
 
-    save = completeRound(save, { topicId: "wortarten", correct: 8, total: 8 }).save;
+    save = completeRound(save, { topicId: "wortarten", correct: 8, total: 8, now: NOW }).save;
     expect(save.regions.wortarten.bestScore).toBe(1);
   });
 
@@ -287,8 +310,9 @@ describe("completeRound", () => {
       topicId: "wortarten",
       correct: 8,
       total: 8,
+      now: NOW,
     }).save;
-    save = completeRound(save, { topicId: "wortarten", correct: 2, total: 8 }).save;
+    save = completeRound(save, { topicId: "wortarten", correct: 2, total: 8, now: NOW }).save;
     expect(save.regions.wortarten.bestScore).toBe(1);
   });
 
@@ -297,11 +321,12 @@ describe("completeRound", () => {
       topicId: "wortarten",
       correct: 8,
       total: 8,
+      now: NOW,
     });
     expect(erste.effect.unlockedTopicId).toBe("kasus");
 
-    const zweite = completeRound(erste.save, { topicId: "wortarten", correct: 8, total: 8 });
-    expect(zweite.effect.perfect).toBe(true);
+    const zweite = completeRound(erste.save, { topicId: "wortarten", correct: 8, total: 8, now: NOW });
+    expect(zweite.effect.cleared).toBe(true);
     expect(zweite.effect.unlockedTopicId).toBeNull();
   });
 
@@ -311,8 +336,9 @@ describe("completeRound", () => {
 
     const { save: danach } = completeRound(save, {
       topicId: "wortarten",
-      correct: 8,
+      correct: 6,
       total: 8,
+      now: NOW,
     });
     expect(danach.regions.kasus.unlocked).toBe(true);
   });
@@ -322,13 +348,14 @@ describe("completeRound", () => {
       topicId: "passiv",
       correct: 8,
       total: 8,
+      now: NOW,
     });
     expect(effect.unlockedTopicId).toBeNull();
   });
 
   it("lässt den übergebenen Spielstand unverändert", () => {
     const before = createNewSave();
-    completeRound(before, { topicId: "kasus", correct: 8, total: 8 });
+    completeRound(before, { topicId: "kasus", correct: 8, total: 8, now: NOW });
     expect(before.regions.zeitformen.unlocked).toBe(false);
     expect(before.regions.kasus.bestScore).toBe(0);
   });
@@ -338,8 +365,119 @@ describe("completeRound", () => {
       topicId: "wortarten",
       correct: 0,
       total: 0,
+      now: NOW,
     });
-    expect(effect.perfect).toBe(false);
+    expect(effect.cleared).toBe(false);
     expect(save.regions.wortarten.bestScore).toBe(0);
+  });
+});
+
+describe("completeRound schreibt die Runde fort", () => {
+  it("hängt genau einen Lauf an", () => {
+    const { save } = completeRound(createNewSave(), {
+      topicId: "wortarten",
+      correct: 6,
+      total: 8,
+      now: NOW,
+    });
+
+    expect(save.runs).toHaveLength(1);
+    expect(save.runs[0]).toEqual({
+      at: NOW.toISOString(),
+      topicId: "wortarten",
+      points: 6,
+      total: 8,
+    });
+  });
+
+  it("meldet die Punkte der Runde", () => {
+    const { effect } = completeRound(createNewSave(), {
+      topicId: "wortarten",
+      correct: 6,
+      total: 8,
+      now: NOW,
+    });
+    expect(effect.points).toBe(6);
+  });
+
+  it("hängt bei einer leeren Runde keinen Lauf an", () => {
+    const { save } = completeRound(createNewSave(), {
+      topicId: "wortarten",
+      correct: 0,
+      total: 0,
+      now: NOW,
+    });
+    expect(save.runs).toEqual([]);
+  });
+
+  it("zählt die Punkte in die Gesamtwertung", () => {
+    let save = completeRound(createNewSave(), {
+      topicId: "wortarten",
+      correct: 6,
+      total: 8,
+      now: NOW,
+    }).save;
+    save = completeRound(save, { topicId: "wortarten", correct: 8, total: 8, now: NOW }).save;
+
+    expect(totalPoints(save)).toBe(14);
+    expect(personalBest(save, "wortarten")).toBe(8);
+    expect(bestRuns(save, "wortarten").map((run) => run.points)).toEqual([8, 6]);
+  });
+});
+
+describe("completeRound und der Rekord", () => {
+  it("feiert den ersten Lauf einer Region nicht als Rekord", () => {
+    const { effect } = completeRound(createNewSave(), {
+      topicId: "wortarten",
+      correct: 3,
+      total: 8,
+      now: NOW,
+    });
+    expect(effect.isRecord).toBe(false);
+  });
+
+  it("meldet einen besseren zweiten Lauf als Rekord", () => {
+    const erste = completeRound(createNewSave(), {
+      topicId: "wortarten",
+      correct: 3,
+      total: 8,
+      now: NOW,
+    });
+    const zweite = completeRound(erste.save, {
+      topicId: "wortarten",
+      correct: 7,
+      total: 8,
+      now: NOW,
+    });
+    expect(zweite.effect.isRecord).toBe(true);
+  });
+
+  it("meldet einen gleich guten Lauf nicht als Rekord", () => {
+    const erste = completeRound(createNewSave(), {
+      topicId: "wortarten",
+      correct: 7,
+      total: 8,
+      now: NOW,
+    });
+    const zweite = completeRound(erste.save, {
+      topicId: "wortarten",
+      correct: 7,
+      total: 8,
+      now: NOW,
+    });
+    expect(zweite.effect.isRecord).toBe(false);
+  });
+
+  it("wertet Rekorde je Region getrennt", () => {
+    const save = completeRound(createNewSave(), {
+      topicId: "wortarten",
+      correct: 8,
+      total: 8,
+      now: NOW,
+    }).save;
+
+    // Erster Lauf in einer anderen Region: kein Rekord, trotz weniger Punkten.
+    const kasus = completeRound(save, { topicId: "kasus", correct: 2, total: 8, now: NOW });
+    expect(kasus.effect.isRecord).toBe(false);
   });
 });

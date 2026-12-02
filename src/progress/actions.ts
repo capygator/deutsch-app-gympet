@@ -13,7 +13,8 @@ import { itemById, isPaletteId } from "@/game/items";
 import type { Item, PaletteId, Slot } from "@/game/items";
 import { unlocksBetween } from "@/game/items";
 import { recordAnswer } from "./mastery";
-import { appendHistory, heroLevel, recordStreak } from "./save";
+import { personalBest, roundsPlayed } from "./leaderboard";
+import { appendHistory, appendRun, heroLevel, recordStreak } from "./save";
 import type { Save } from "./save";
 import { addXp, xpForAnswer } from "./xp";
 
@@ -131,15 +132,22 @@ export function setHeroName(save: Save, name: string): Save {
 
 export type RoundResult = {
   topicId: TopicId;
-  /** Richtige Antworten der Runde. */
+  /** Richtige Antworten der Runde - zugleich die Punkte. */
   correct: number;
   /** Aufgaben der Runde. */
   total: number;
+  now: Date;
 };
 
 export type RoundEffect = {
-  /** Runde ohne einen einzigen Fehler. */
+  /** Schwelle erreicht: Die nächste Region geht auf. */
+  cleared: boolean;
+  /** Kein einziger Fehler. Nur fürs Lob, nicht für die Freischaltung. */
   perfect: boolean;
+  /** Punkte dieser Runde. */
+  points: number;
+  /** Neue persönliche Bestleistung dieser Region. */
+  isRecord: boolean;
   /** Region, die diese Runde geöffnet hat, sonst null. */
   unlockedTopicId: TopicId | null;
   /** Bestes Ergebnis dieser Region nach der Runde, 0 bis 1. */
@@ -147,36 +155,56 @@ export type RoundEffect = {
 };
 
 /**
+ * Anteil richtiger Antworten, ab dem die nächste Region aufgeht: 6 von 8.
+ *
+ * Als Anteil und nicht als absolute 6, damit die Regel auch dann noch stimmt,
+ * wenn die Rundenlänge einmal geändert wird.
+ */
+export const UNLOCK_SCORE = 0.75;
+
+/**
  * Schließt eine Runde ab.
  *
- * Eine fehlerfreie Runde öffnet die nächste Region. Das ist bewusst eine harte
- * Schwelle: Die Freischaltung soll sich verdient anfühlen, und weil jede Region
- * ihre Aufgaben mischt, ist eine saubere Runde ein echter Beleg dafür, dass der
- * Stoff sitzt. Der Boss-Kampf (Phase 2) kommt später als zweiter Weg dazu.
+ * Jede richtige Antwort ist ein Punkt. Ab UNLOCK_SCORE öffnet die Runde die
+ * nächste Region; eine fehlerfreie Runde wird zusätzlich als solche gemeldet,
+ * schaltet aber nichts darüber hinaus frei. Der Boss-Kampf (Phase 2) kommt
+ * später als zweiter Weg dazu und ersetzt diese Regel nicht.
  */
 export function completeRound(save: Save, result: RoundResult): { save: Save; effect: RoundEffect } {
-  const { topicId, correct, total } = result;
+  const { topicId, correct, total, now } = result;
   const region = save.regions[topicId];
 
   if (total <= 0) {
     return {
       save,
-      effect: { perfect: false, unlockedTopicId: null, bestScore: region.bestScore },
+      effect: {
+        cleared: false,
+        perfect: false,
+        points: 0,
+        isRecord: false,
+        unlockedTopicId: null,
+        bestScore: region.bestScore,
+      },
     };
   }
 
-  const score = Math.min(1, Math.max(0, correct / total));
-  const bestScore = Math.max(region.bestScore, score);
-  const perfect = correct >= total;
+  const points = Math.min(Math.max(Math.floor(correct), 0), total);
+  const score = points / total;
+  const cleared = score >= UNLOCK_SCORE;
+  const perfect = points >= total;
+
+  // Vor dem Anhängen des Laufs vergleichen - und der allererste Lauf einer
+  // Region zählt nie als Rekord, sonst wären 3 von 8 ein gefeierter "Rekord".
+  const isRecord = roundsPlayed(save, topicId) > 0 && points > personalBest(save, topicId);
 
   const regions = {
     ...save.regions,
-    [topicId]: { ...region, bestScore },
+    [topicId]: { ...region, bestScore: Math.max(region.bestScore, score) },
   };
 
   let unlockedTopicId: TopicId | null = null;
 
-  if (perfect) {
+  if (cleared) {
     const next = nextTopicId(topicId);
     if (next && !save.regions[next].unlocked) {
       unlockedTopicId = next;
@@ -184,8 +212,22 @@ export function completeRound(save: Save, result: RoundResult): { save: Save; ef
     }
   }
 
+  const withRun = appendRun({ ...save, regions }, {
+    at: now.toISOString(),
+    topicId,
+    points,
+    total,
+  });
+
   return {
-    save: { ...save, regions },
-    effect: { perfect, unlockedTopicId, bestScore },
+    save: withRun,
+    effect: {
+      cleared,
+      perfect,
+      points,
+      isRecord,
+      unlockedTopicId,
+      bestScore: regions[topicId].bestScore,
+    },
   };
 }

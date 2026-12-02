@@ -20,7 +20,7 @@ export type GameContextValue = {
   loadOutcome: MigrationOutcome;
   answer(input: Omit<AnswerInput, "now">): AnswerEffect;
   /** Schließt eine Runde ab und meldet, ob sie eine Region geöffnet hat. */
-  finishRound(result: RoundResult): RoundEffect;
+  finishRound(result: Omit<RoundResult, "now">): RoundEffect;
   equip(slot: Slot, itemId: string | null): void;
   choosePalette(paletteId: PaletteId): void;
   renameHero(name: string): void;

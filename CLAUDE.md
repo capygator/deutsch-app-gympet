@@ -26,9 +26,9 @@ und Progressionsmathematik ohne DOM testbar.
 
 | Ordner | Inhalt |
 |---|---|
-| `src/content/` | Aufgabenbank (JSON), zod-Schemata, Themen- und Skill-Tag-Registry |
+| `src/content/` | Aufgabenbank (Wortarten, Kasus), zod-Schemata, Themen- und Skill-Tag-Registry |
 | `src/engine/` | Bewertung (`grade`), Auswahl (`select`), Content-Validator, Zufall |
-| `src/progress/` | XP-Kurve, Leitner-Mastery, Spielstand, Persistenz, React-Context |
+| `src/progress/` | XP-Kurve, Leitner-Mastery, Bestenliste, Spielstand, Persistenz, React-Context |
 | `src/game/` | Item-Katalog, Avatar-SVG |
 | `src/ui/` | Screens, Aufgabentypen, Komponenten |
 
@@ -42,13 +42,36 @@ bleiben dagegen ASCII (`praeteritum3sg`, `wortart.praeposition`, Slot
 **Fachbegriffe sind verbindlich:** Akkusativ, Possessivpronomen, Adverbien,
 adverbiale Bestimmungen, Vorgangspassiv, Futur I.
 
-**Regionen öffnen sich durch eine fehlerfreie Runde.** `completeRound()` in
-`src/progress/actions.ts`: 8 von 8 richtig öffnet die nächste Region. Nur
-Region 1 ist von Anfang an offen. Der Boss-Kampf (Phase 2) kommt als zweiter
-Weg dazu, ersetzt diese Regel aber nicht.
+**Regionen öffnen sich ab 6 von 8 Punkten.** `completeRound()` in
+`src/progress/actions.ts`, Schwelle als Anteil in `UNLOCK_SCORE` (0.75), damit
+die Regel eine andere Rundenlänge überlebt. Nur Region 1 ist von Anfang an
+offen. Der Boss-Kampf (Phase 2) kommt als zweiter Weg dazu, ersetzt diese Regel
+aber nicht.
+
+**Zwei Zahlen, zwei Zwecke.** *Punkte* sind die richtigen Antworten einer Runde
+und speisen die Bestenliste. *XP* sind das Heldenlevel und die Ausrüstung, mit
+Combo-Multiplikator. Beide Zahlen werden in der Oberfläche immer beschriftet,
+nie nackt gezeigt.
+
+**Die Bestenliste misst sich an einem selbst.** Jede Runde landet als Lauf in
+`save.runs`; `src/progress/leaderboard.ts` liest daraus Rekorde und
+Gesamtpunkte. **`save.runs` ist die einzige Quelle für jede Punkteanzeige** –
+`regions[topicId].bestScore` hält dieselbe Tatsache, wird von der Oberfläche
+aber nicht gelesen. Der allererste Lauf einer Region zählt nie als Rekord.
+
+**`finishRound` genau einmal pro Runde**, im Klick-Handler der letzten Aufgabe.
+Niemals in einem Effekt: React führt Effekte in der Entwicklung doppelt aus,
+das ergäbe zwei Läufe in der Bestenliste.
 
 **Keine Freitext-Bewertung.** Alle Aufgabentypen sind automatisch auswertbar.
 Umlaut-, ß- und Groß-Klein-Normalisierung ist bewusst ausgeschlossen.
+
+**Autorenregel für `tap-classify`, die kein Validator prüfen kann:** Fragt eine
+Aufgabe nach genau einem Fall oder einer Wortart, darf im Satz kein weiteres
+Wort dieselbe Antwort erfüllen – auch nicht in einer Präpositionalgruppe. Sonst
+gibt es zwei richtige Antworten. Bei Wechselpräpositionen den Artikel immer
+ausschreiben („auf dem Tisch"), nie verschmelzen („im", „ans") – an
+Verschmelzungen lässt sich der Fall nicht ablesen.
 
 **Der Content-Validator ist die Hauptabsicherung.** Jede neue Aufgabe muss
 `npx vitest run src/engine/validateContent.test.ts` bestehen: eindeutige IDs,
@@ -93,3 +116,11 @@ eingebunden, damit die App offline läuft.
 Jede Wortart hat eine **feste** Farbe (`src/ui/categoryColors.ts`) – das Kind
 lernt die Zuordnung mit. Farbe wird immer zusätzlich durch die Siegel-Ziffer
 abgesichert.
+
+**Nach dem Prüfen übernimmt Richtig/Falsch die Farbgebung.** Während des
+Antwortens färben die Wortart-Farben die Kacheln; sobald geprüft ist, wird jede
+Kachel grün (✓) oder rot (✗), und die Siegelfarben treten zurück. Mit bis zu
+fünf Siegelfarben im Satz geht ein dünner Ergebnisring sonst unter – und genau
+die Rückmeldung darf nicht untergehen. Ein vergessenes Wort zählt als falsch.
+Das Urteil steht zusätzlich in `data-state` und im Namen des Knopfes, damit es
+nicht allein an der Farbe hängt.

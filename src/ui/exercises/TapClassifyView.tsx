@@ -55,11 +55,37 @@ export function TapClassifyView({
     );
   };
 
-  const verdict = (tokenIndex: number): "richtig" | "falsch" | "fehlt" | null => {
+  type Urteil = "richtig" | "falsch" | "fehlt";
+
+  const verdict = (tokenIndex: number): Urteil | null => {
     if (!result) return null;
     if (result.wrongTokenIndices.includes(tokenIndex)) return "falsch";
     if (result.missingTokenIndices.includes(tokenIndex)) return "fehlt";
     return assignedCategory(tokenIndex) ? "richtig" : null;
+  };
+
+  /**
+   * Nach dem Prüfen zählt nur noch richtig oder falsch - die Wortart-Farben
+   * treten zurück. Mit bis zu fünf Siegelfarben im Satz geht ein dünner Ring
+   * sonst unter, und genau das soll die Rückmeldung nicht tun.
+   */
+  const URTEIL_KLASSEN: Record<Urteil, string> = {
+    richtig: "border-b-treffer bg-treffer/20 text-treffer ring-1 ring-treffer",
+    falsch: "border-b-daneben bg-daneben/20 text-daneben ring-1 ring-daneben anim-wackeln",
+    fehlt: "border-b-daneben bg-daneben/20 text-daneben ring-1 ring-daneben",
+  };
+
+  /** Zweites Signal neben der Farbe, für alle, die Farben schlecht trennen. */
+  const URTEIL_ZEICHEN: Record<Urteil, string> = {
+    richtig: "\u2713",
+    falsch: "\u2717",
+    fehlt: "\u2717",
+  };
+
+  const URTEIL_NAME: Record<Urteil, string> = {
+    richtig: "richtig",
+    falsch: "falsch",
+    fehlt: "vergessen",
   };
 
   const showSingleCategoryHint = exercise.categories.length === 1;
@@ -79,6 +105,9 @@ export function TapClassifyView({
           const categoryId = assignedCategory(tokenIndex);
           const state = verdict(tokenIndex);
           const color = categoryId ? categoryColor(categoryId) : undefined;
+          const badgeZahl = categoryId
+            ? exercise.categories.findIndex((category) => category.id === categoryId) + 1
+            : null;
 
           return (
             <button
@@ -87,32 +116,44 @@ export function TapClassifyView({
               disabled={disabled}
               onClick={() => toggleToken(tokenIndex)}
               aria-pressed={categoryId !== undefined}
+              {...(state ? { "data-state": state } : {})}
+              {...(state ? { "aria-label": `${token} – ${URTEIL_NAME[state]}` } : {})}
               className={[
                 "platte-klein border-b-4 px-3 py-1.5 font-semibold transition",
-                categoryId ? "bg-nacht-tief/80" : "border-b-nacht-tief bg-stein-hell/70",
+                state
+                  ? URTEIL_KLASSEN[state]
+                  : categoryId
+                    ? "bg-nacht-tief/80"
+                    : "border-b-nacht-tief bg-stein-hell/70",
                 disabled ? "cursor-default" : "hover:-translate-y-0.5 hover:bg-stein-hell",
-                state === "falsch"
-                  ? "ring-2 ring-daneben anim-wackeln"
-                  : state === "fehlt"
-                    ? "ring-2 ring-messing"
-                    : state === "richtig"
-                      ? "ring-2 ring-treffer"
-                      : "",
               ].join(" ")}
-              style={color ? { borderBottomColor: color, color } : undefined}
+              style={!state && color ? { borderBottomColor: color, color } : undefined}
             >
               {token}
-              {categoryId && (
-                // Innerhalb der Tafel, nicht daneben: das clip-path der Tafel
-                // würde ein ueberstehendes Abzeichen abschneiden. Die Ziffer
-                // ergänzt die Farbe für alle, die Farben schlecht trennen.
+              {state ? (
                 <span
-                  className="anim-stempel ml-2 inline-grid h-5 w-5 place-items-center rounded-full align-middle text-[11px] font-bold text-nacht"
-                  style={{ backgroundColor: color }}
+                  className="ml-2 inline-grid h-5 w-5 place-items-center rounded-full align-middle text-[11px] font-bold text-nacht"
+                  style={{
+                    backgroundColor:
+                      state === "richtig" ? "var(--color-treffer)" : "var(--color-daneben)",
+                  }}
                   aria-hidden="true"
                 >
-                  {exercise.categories.findIndex((category) => category.id === categoryId) + 1}
+                  {URTEIL_ZEICHEN[state]}
                 </span>
+              ) : (
+                badgeZahl !== null && (
+                  // Innerhalb der Tafel, nicht daneben: das clip-path der Tafel
+                  // würde ein überstehendes Abzeichen abschneiden. Die Ziffer
+                  // ergänzt die Farbe für alle, die Farben schlecht trennen.
+                  <span
+                    className="anim-stempel ml-2 inline-grid h-5 w-5 place-items-center rounded-full align-middle text-[11px] font-bold text-nacht"
+                    style={{ backgroundColor: color }}
+                    aria-hidden="true"
+                  >
+                    {badgeZahl}
+                  </span>
+                )
               )}
             </button>
           );

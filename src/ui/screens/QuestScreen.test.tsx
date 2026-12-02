@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { Link, MemoryRouter, Route, Routes } from "react-router-dom";
+import { exercisesForTopic } from "@/content/bank";
 import { GameProvider } from "@/progress/GameProvider";
 import { STORAGE_KEY } from "@/progress/persist";
 import { loadSave } from "@/progress/persist";
@@ -42,12 +43,53 @@ describe("QuestScreen", () => {
   });
 
   it("weist eine offene Region ohne Aufgaben ab", () => {
+    // Zeitformen ist bespielbar freigeschaltet, hat aber noch keinen Inhalt.
+    const save = createNewSave();
+    save.regions.zeitformen.unlocked = true;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+
+    renderQuest("zeitformen");
+    expect(screen.getByText(/hat noch keine Aufgaben/)).toBeInTheDocument();
+  });
+
+  it("beginnt beim Regionswechsel eine neue Runde", async () => {
+    const save = createNewSave();
+    save.regions.kasus.unlocked = true;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+
+    render(
+      <GameProvider>
+        <MemoryRouter initialEntries={["/quest/wortarten"]}>
+          <Link to="/quest/kasus">Zu Kasus</Link>
+          <Routes>
+            <Route path="/quest/:topicId" element={<QuestScreen />} />
+          </Routes>
+        </MemoryRouter>
+      </GameProvider>
+    );
+
+    expect(screen.getByRole("heading", { name: "Wortarten-Wald" })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("link", { name: "Zu Kasus" }));
+
+    expect(screen.getByRole("heading", { name: "Kasus-Katakomben" })).toBeInTheDocument();
+    expect(screen.getByText("1 / 8")).toBeInTheDocument();
+
+    // Entscheidend: Es muss eine Kasus-Aufgabe sein. Die Überschrift allein
+    // beweist nichts, die kommt aus einem Prop und wechselt auch ohne Remount.
+    const gestellt = screen.getAllByRole("heading", { level: 2 })[0]?.textContent;
+    const kasusFragen = exercisesForTopic("kasus").map((exercise) => exercise.prompt);
+    expect(kasusFragen).toContain(gestellt);
+  });
+
+  it("spielt die Kasus-Katakomben, sobald sie offen sind", () => {
     const save = createNewSave();
     save.regions.kasus.unlocked = true;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
 
     renderQuest("kasus");
-    expect(screen.getByText(/hat noch keine Aufgaben/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Kasus-Katakomben" })).toBeInTheDocument();
+    expect(screen.getByText("1 / 8")).toBeInTheDocument();
   });
 
   it("weist eine unbekannte Region ab", () => {
