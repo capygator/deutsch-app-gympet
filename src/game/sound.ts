@@ -22,7 +22,7 @@ export type Ton = {
 
 /** Tonfolge je Klang. Nacheinander abgespielt. */
 export const KLAENGE: Readonly<Record<Klang, readonly Ton[]>> = {
-  // Aufwärts: die kleine Terz klingt nach "stimmt".
+  // Aufwärts: die Quarte klingt nach "stimmt".
   richtig: [
     { hz: 660, ms: 70 },
     { hz: 880, ms: 110 },
@@ -71,6 +71,11 @@ function holeKontext(): AudioContext | null {
 export function playKlang(name: Klang): void {
   const ctx = holeKontext();
   if (!ctx) return;
+
+  // Browser legen den Kontext suspendiert an, wenn er vor der ersten Geste
+  // entsteht. Ohne das Aufwecken laufen die Töne ins Leere, und zwar lautlos:
+  // start() gelingt auch dann.
+  if (ctx.state === "suspended") void ctx.resume();
 
   let start = ctx.currentTime;
 

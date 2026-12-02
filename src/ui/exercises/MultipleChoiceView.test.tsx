@@ -60,6 +60,44 @@ describe("MultipleChoiceView", () => {
     expect(screen.getByRole("button", { name: /Adverb/ })).toHaveAttribute("aria-pressed", "true");
   });
 
+  it("stellt das Urteil nicht allein über die Farbe dar", () => {
+    render(
+      <MultipleChoiceView
+        exercise={fixture()}
+        selectedOptionId="a"
+        onSelect={vi.fn()}
+        result={{ type: "multiple-choice", correct: false, correctOptionId: "b" }}
+        disabled
+      />
+    );
+
+    // Die gewählte Option ist falsch, die richtige steht daneben. Beides muss
+    // im Namen des Knopfes stehen - eine Tönung allein ist zu wenig.
+    const gewaehlt = screen.getByRole("button", { name: /– falsch$/ });
+    const richtige = screen.getByRole("button", { name: /– richtig$/ });
+
+    expect(gewaehlt).toHaveAttribute("data-state", "falsch");
+    expect(richtige).toHaveAttribute("data-state", "richtig");
+    // Und sichtbar als Zeichen, nicht nur als Hintergrund.
+    expect(gewaehlt).toHaveTextContent("✗");
+    expect(richtige).toHaveTextContent("✓");
+  });
+
+  it("lässt die Ziffern stehen, solange nicht geprüft ist", () => {
+    render(
+      <MultipleChoiceView
+        exercise={fixture()}
+        selectedOptionId="a"
+        onSelect={vi.fn()}
+        result={null}
+        disabled={false}
+      />
+    );
+
+    expect(screen.queryByText("✓")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Adverb/ })).toHaveTextContent("2");
+  });
+
   it("nimmt nach der Prüfung keine Auswahl mehr an", async () => {
     const onSelect = vi.fn();
     render(

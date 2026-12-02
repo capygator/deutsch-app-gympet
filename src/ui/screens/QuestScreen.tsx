@@ -29,6 +29,7 @@ import { TapClassifyView } from "@/ui/exercises/TapClassifyView";
 import { BucketSortView } from "@/ui/exercises/BucketSortView";
 import { ClozeTilesView } from "@/ui/exercises/ClozeTilesView";
 import { TransformTilesView } from "@/ui/exercises/TransformTilesView";
+import { useEnterBestaetigung } from "@/ui/useEnterBestaetigung";
 import { useKlang } from "@/ui/useKlang";
 
 /** Aufgaben pro Runde. Drei Runden ergeben die angepeilten 15 Minuten am Tag. */
@@ -110,6 +111,8 @@ function Runde({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
   const [levelUp, setLevelUp] = useState<LevelUpInfo | null>(null);
   const [tally, setTally] = useState({ correct: 0, xp: 0 });
   const [roundEffect, setRoundEffect] = useState<RoundEffect | null>(null);
+
+  const panel = useRef<HTMLElement | null>(null);
 
   // Startzeit im Effekt, nicht im Render: performance.now() ist nicht rein.
   const startedAt = useRef(0);
@@ -196,19 +199,15 @@ function Runde({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
     setDraft(null);
     setResult(null);
   };
-  // Enter statt Mausklick: prüfen, danach weiter. Ohne das braucht jede
-  // einzelne Antwort einen Griff zur Maus.
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Enter") return;
-      // Liegt ein Overlay obenauf, gehört Enter dessen Knopf.
-      if (document.querySelector('[role="dialog"]')) return;
-      event.preventDefault();
-      if (result) next();
-      else if (ready) check();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+  // Enter statt Mausklick. Ohne das braucht jede einzelne Antwort einen Griff
+  // zur Maus. Der Hook grenzt ab, wann Enter der Aufgabe gehört und wann einem
+  // anderen Bedienelement.
+  useEnterBestaetigung({
+    panel,
+    aktiv: !finished,
+    pruefen: ready && !result ? check : null,
+    weiter: result ? next : null,
   });
 
   return (
@@ -247,7 +246,7 @@ function Runde({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
       ) : (
         exercise &&
         current && (
-          <section className="platte bg-stein/70 p-6 ring-1 ring-messing/20 sm:p-8">
+          <section ref={panel} className="platte bg-stein/70 p-6 ring-1 ring-messing/20 sm:p-8">
             <h2 className="font-display mb-6 text-xl tracking-[0.04em] text-messing sm:text-2xl">
               {exercise.prompt}
             </h2>
@@ -327,6 +326,7 @@ function Runde({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
                 <button
                   type="button"
                   onClick={next}
+                  data-enter-eigen
                   className="platte-klein bg-messing px-7 py-3 font-display tracking-[0.14em] text-nacht transition hover:bg-messing-glut"
                 >
                   {index + 1 >= round.length ? "RUNDE BEENDEN" : "WEITER"}
@@ -336,6 +336,7 @@ function Runde({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
                   type="button"
                   onClick={check}
                   disabled={!ready}
+                  data-enter-eigen
                   className="platte-klein bg-messing px-7 py-3 font-display tracking-[0.14em] text-nacht transition hover:bg-messing-glut disabled:cursor-not-allowed disabled:bg-stein-hell disabled:text-pergament-matt"
                 >
                   PRÜFEN

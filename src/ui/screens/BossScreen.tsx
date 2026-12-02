@@ -26,6 +26,8 @@ import { TapClassifyView } from "@/ui/exercises/TapClassifyView";
 import { BucketSortView } from "@/ui/exercises/BucketSortView";
 import { ClozeTilesView } from "@/ui/exercises/ClozeTilesView";
 import { TransformTilesView } from "@/ui/exercises/TransformTilesView";
+import { SoundToggle } from "@/ui/components/SoundToggle";
+import { useEnterBestaetigung } from "@/ui/useEnterBestaetigung";
 import { useKlang } from "@/ui/useKlang";
 
 type Draft =
@@ -98,6 +100,7 @@ function Kampf({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
   const [effect, setEffect] = useState<BossEffect | null>(null);
   const [vorbei, setVorbei] = useState(false);
 
+  const panel = useRef<HTMLElement | null>(null);
   const startedAt = useRef(0);
   useEffect(() => {
     startedAt.current = performance.now();
@@ -168,19 +171,12 @@ function Kampf({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
     setDraft(null);
     setResult(null);
   };
-  // Enter statt Mausklick: prüfen, danach weiter. Ohne das braucht jede
-  // einzelne Antwort einen Griff zur Maus.
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Enter") return;
-      // Liegt ein Overlay obenauf, gehört Enter dessen Knopf.
-      if (document.querySelector('[role="dialog"]')) return;
-      event.preventDefault();
-      if (result) next();
-      else if (ready) check();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+  useEnterBestaetigung({
+    panel,
+    aktiv: !vorbei,
+    pruefen: ready && !result ? check : null,
+    weiter: result ? next : null,
   });
 
   const leben = Math.max(0, BOSS_LIVES - mistakes);
@@ -224,10 +220,13 @@ function Kampf({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
           <span className="font-display text-sm tracking-[0.14em] text-pergament-matt">
             {index + 1} / {kampf.length}
           </span>
+          {/* Der Kampf hat keine Helden-Schiene. Ohne den Schalter hier wäre
+              der Ton mitten im Kampf nicht abzustellen. */}
+          <SoundToggle />
         </div>
       </header>
 
-      <section className="platte bg-stein/70 p-6 ring-1 ring-daneben/30 sm:p-8">
+      <section ref={panel} className="platte bg-stein/70 p-6 ring-1 ring-daneben/30 sm:p-8">
         <h2 className="font-display mb-6 text-xl tracking-[0.04em] text-messing sm:text-2xl">
           {exercise.prompt}
         </h2>
@@ -301,6 +300,7 @@ function Kampf({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
             <button
               type="button"
               onClick={next}
+              data-enter-eigen
               className="platte-klein bg-messing px-7 py-3 font-display tracking-[0.14em] text-nacht transition hover:bg-messing-glut"
             >
               {mistakes >= BOSS_LIVES || index + 1 >= kampf.length ? "KAMPF BEENDEN" : "WEITER"}
@@ -309,6 +309,7 @@ function Kampf({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
             <button
               type="button"
               onClick={check}
+              data-enter-eigen
               disabled={!ready}
               className="platte-klein bg-messing px-7 py-3 font-display tracking-[0.14em] text-nacht transition hover:bg-messing-glut disabled:cursor-not-allowed disabled:bg-stein-hell disabled:text-pergament-matt"
             >

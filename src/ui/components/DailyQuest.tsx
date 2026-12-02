@@ -8,6 +8,7 @@
 
 import { useState } from "react";
 import { createPortal } from "react-dom";
+import { useDialogTastatur } from "@/ui/useDialogTastatur";
 import { AnimatePresence, motion } from "framer-motion";
 import { RARITY_LABELS } from "@/game/items";
 import { DAILY_QUEST_GOAL, dailyProgress, dailyQuestState } from "@/progress/dailyQuest";
@@ -66,6 +67,8 @@ function Belohnung({
   effect: DailyQuestEffect | null;
   onClose: () => void;
 }) {
+  const knopf = useDialogTastatur(effect?.claimed === true, onClose);
+
   // Als Portal an den body: Die Helden-Schiene hat ein clip-path, und das
   // macht sie zum Bezugsrahmen für position:fixed - der Dialog würde darin
   // abgeschnitten statt über der Seite zu liegen.
@@ -115,6 +118,7 @@ function Belohnung({
             )}
 
             <button
+              ref={knopf}
               type="button"
               onClick={onClose}
               className="platte-klein mt-7 w-full bg-messing px-5 py-3 font-display tracking-[0.14em] text-nacht transition hover:bg-messing-glut"

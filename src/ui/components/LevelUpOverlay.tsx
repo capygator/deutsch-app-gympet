@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
+import { useDialogTastatur } from "@/ui/useDialogTastatur";
 import type { Item } from "@/game/items";
 import { RARITY_LABELS, SLOT_LABELS } from "@/game/items";
 
@@ -9,7 +10,7 @@ export type LevelUpInfo = {
 
 /**
  * Der orchestrierte Moment der App: Levelstempel, Messing-Sweep, dann die
- * freigeschalteten Items. Ein Klick oder Escape schließt.
+ * freigeschalteten Items. Klick, Enter oder Escape schließen.
  */
 export function LevelUpOverlay({
   info,
@@ -18,6 +19,8 @@ export function LevelUpOverlay({
   info: LevelUpInfo | null;
   onClose: () => void;
 }) {
+  const knopf = useDialogTastatur(info !== null, onClose);
+
   return (
     <AnimatePresence>
       {info && (
@@ -78,6 +81,7 @@ export function LevelUpOverlay({
             )}
 
             <button
+              ref={knopf}
               type="button"
               onClick={onClose}
               className="platte-klein mt-7 w-full bg-messing px-5 py-3 font-display tracking-[0.14em] text-nacht transition hover:bg-messing-glut"

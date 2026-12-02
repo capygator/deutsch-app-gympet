@@ -129,6 +129,35 @@ aber nicht gelesen. Der allererste Lauf einer Region zählt nie als Rekord.
 Niemals in einem Effekt: React führt Effekte in der Entwicklung doppelt aus,
 das ergäbe zwei Läufe in der Bestenliste.
 
+**Enter gehört der Aufgabe nur innerhalb des Aufgaben-Panels.**
+`src/ui/useEnterBestaetigung.ts`. Ein globaler Enter-Griff ist schnell
+geschrieben und ebenso schnell zu weit: Er macht „ZUR KARTE“ tot (Links haben
+anders als Knöpfe keine Leertaste als Ausweg), lässt den Ton-Schalter die
+Aufgabe prüfen und sperrt am Rundenende NOCHMAL aus. Deshalb prüft der Hook
+Ziel und Zustand, ruft `preventDefault()` nur, wenn er wirklich handelt, und
+überlässt dem Prüfen-Knopf (`data-enter-eigen`) seinen eigenen Klick.
+
+**Overlays brauchen eine Tastatur.** `src/ui/useDialogTastatur.ts` setzt beim
+Öffnen den Fokus auf den Weiter-Knopf und nimmt Escape an. Ohne das ist jedes
+Overlay eine Sackgasse: Die Aufgabenscreens geben ihr Enter bei offenem Dialog
+ab, und der Dialog nähme es nicht an.
+
+**Klänge entstehen, sie werden nicht geladen.** `src/game/sound.ts` baut vier
+kurze Tonfolgen in der Web Audio API. Keine Audiodateien: Die App soll offline
+laufen, und das Bündel soll nicht dafür wachsen. Ob überhaupt getönt wird,
+entscheidet **allein** `useKlang` am Spielstand – ein zweiter Schalter im
+Modul würde mit `save.settings.sound` auseinanderlaufen.
+
+**Neue Spielstandfelder bekommen einen Standardwert, keine Pflicht.**
+`settings` in `save.ts` steht als `z.object({...}).default({...})`. Pflichtig
+nähme ein Spielstand aus einer Version davor den Reparaturpfad, und die
+Oberfläche meldete eine Beschädigung, die es nicht gibt.
+
+**Das Urteil hängt in keinem Aufgabentyp allein an der Farbe.** Nach dem Prüfen
+tragen die betroffenen Kacheln ein ✓ oder ✗, ein `data-state` und das Urteil im
+Namen des Knopfes. Eine Tönung mit Ring allein ist zu wenig – das war in der
+Auswahlaufgabe einmal so und ging unter.
+
 **Keine Freitext-Bewertung.** Alle Aufgabentypen sind automatisch auswertbar.
 Umlaut-, ß- und Groß-Klein-Normalisierung ist bewusst ausgeschlossen.
 

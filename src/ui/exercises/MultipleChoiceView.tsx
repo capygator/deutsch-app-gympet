@@ -59,6 +59,12 @@ export function MultipleChoiceView({
           daneben: "bg-daneben/20 ring-2 ring-daneben anim-wackeln",
         }[state];
 
+        // Nach dem Prüfen tritt die Ziffer zurück und macht dem Urteil Platz -
+        // wie bei den Kachel-Aufgaben. Eine Tönung allein ist zu wenig: Das
+        // Urteil ist die Rückmeldung, die nicht untergehen darf, und es darf
+        // nicht allein an der Farbe hängen.
+        const urteil = state === "richtig" ? "richtig" : state === "daneben" ? "falsch" : null;
+
         return (
           <li key={option.id}>
             <button
@@ -66,21 +72,36 @@ export function MultipleChoiceView({
               disabled={disabled}
               onClick={() => onSelect(option.id)}
               aria-pressed={selected}
+              {...(urteil ? { "data-state": urteil } : {})}
+              {...(urteil ? { "aria-label": `${option.text} – ${urteil}` } : {})}
               className={[
                 "platte-klein flex w-full items-center gap-3 px-4 py-3 text-left text-lg transition",
                 stateClass,
                 disabled ? "cursor-default" : "hover:bg-stein-hell",
               ].join(" ")}
             >
-              <span
-                className={[
-                  "font-display grid h-7 w-7 shrink-0 place-items-center text-sm platte-klein",
-                  selected ? "bg-messing text-nacht" : "bg-stein-hell text-pergament-matt",
-                ].join(" ")}
-                aria-hidden="true"
-              >
-                {index + 1}
-              </span>
+              {urteil ? (
+                <span
+                  className="font-display platte-klein grid h-7 w-7 shrink-0 place-items-center text-sm font-bold text-nacht"
+                  style={{
+                    backgroundColor:
+                      urteil === "richtig" ? "var(--color-treffer)" : "var(--color-daneben)",
+                  }}
+                  aria-hidden="true"
+                >
+                  {urteil === "richtig" ? "✓" : "✗"}
+                </span>
+              ) : (
+                <span
+                  className={[
+                    "font-display grid h-7 w-7 shrink-0 place-items-center text-sm platte-klein",
+                    selected ? "bg-messing text-nacht" : "bg-stein-hell text-pergament-matt",
+                  ].join(" ")}
+                  aria-hidden="true"
+                >
+                  {index + 1}
+                </span>
+              )}
               <span>{option.text}</span>
             </button>
           </li>

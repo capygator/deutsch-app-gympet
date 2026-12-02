@@ -69,6 +69,22 @@ einer richtigen Antwort und bekannten Lernzielen.
 - **Keine Bestrafung** – eine abgerissene Tagesserie kostet nichts, Items gehen
   nie verloren, es gibt keine Zeitdruck-Mechanik.
 
+## Ohne Maus
+
+Jede Aufgabe lässt sich allein mit der Tastatur lösen: **Ziffern** wählen das
+Siegel, die Option oder die nächste Kachel, die **Rücktaste** nimmt eine Kachel
+zurück, **Enter** prüft und geht danach weiter. Die Ziffern stehen sichtbar auf
+den Kacheln, damit niemand sie raten muss.
+
+Enter greift dabei nur innerhalb der Aufgabe. „ZUR KARTE“, der Ton-Schalter und
+die Knöpfe am Rundenende behalten ihr eigenes Enter – sonst wäre die Tastatur
+genau dort tot, wo man sie gerade braucht.
+
+Die Klänge – vier kurze Tonfolgen für richtig, falsch, Levelaufstieg und Truhe –
+entstehen im Browser aus ein paar Schwingungen, statt als Audiodateien
+mitgeliefert zu werden. Abschalten geht in der Helden-Schiene und im
+Boss-Kampf; die Einstellung bleibt erhalten.
+
 ## Loslegen
 
 ```bash
@@ -108,10 +124,8 @@ getestet. Wer hier mitarbeiten will, findet die Hausregeln in
 
 **Alle sieben Regionen sind bespielbar**, insgesamt 386 Aufgaben in fünf
 Aufgabentypen. Das Spielgerüst steht vollständig: Karte, Bestenliste,
-Helden-Screen, Truhen, Boss-Kämpfe und Tagesquest.
-
-Offen ist noch die Elternansicht mit Fortschritt und Fehlerschwerpunkten – die
-Lernhistorie dafür wird seit der ersten Version mitgeschrieben.
+Helden-Screen, Truhen, Boss-Kämpfe und Tagesquest. Die Elternansicht zeigt
+Übungszeit, Fortschritt je Region und Fehlerschwerpunkte in Klartext.
 
 Zum Neuanfangen: Der Helden-Screen hat unten „Spiel zurücksetzen“. Dort lässt
 sich auch der Heldenname ändern.
