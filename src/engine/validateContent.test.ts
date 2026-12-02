@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EXERCISES, MIN_EXERCISES_PER_TOPIC, topicsWithContent } from "@/content/bank";
+import { EXERCISES, MIN_EXERCISES_PER_TOPIC, topicsWithContent } from "@/engine/exerciseBank";
 import { TOPICS } from "@/content/topics";
 import { normalizeAnswerText, validateContent } from "./validateContent";
 

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { exerciseById } from "@/content/bank";
+import { exerciseById } from "@/engine/exerciseBank";
 import type { TapClassifyExercise } from "@/content/schema";
 import { TapClassifyView } from "./TapClassifyView";
 

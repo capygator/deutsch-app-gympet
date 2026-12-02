@@ -10,7 +10,7 @@
  * ob der Kampf als gemeistert gilt.
  */
 
-import { exercisesForTopic } from "@/content/bank";
+import { exercisesForTopic } from "@/engine/exerciseBank";
 import type { TopicId } from "@/content/topics";
 import { rollLoot } from "@/game/rewards";
 import type { LootResult } from "@/game/rewards";

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { Link, MemoryRouter, Route, Routes } from "react-router-dom";
-import { exercisesForTopic } from "@/content/bank";
+import { exercisesForTopic } from "@/engine/exerciseBank";
 import { GameProvider } from "@/progress/GameProvider";
 import { STORAGE_KEY } from "@/progress/persist";
 import { loadSave } from "@/progress/persist";
@@ -43,12 +43,12 @@ describe("QuestScreen", () => {
   });
 
   it("weist eine offene Region ohne Aufgaben ab", () => {
-    // Zeitformen ist bespielbar freigeschaltet, hat aber noch keinen Inhalt.
+    // Pronomen ist bespielbar freigeschaltet, hat aber noch keinen Inhalt.
     const save = createNewSave();
-    save.regions.zeitformen.unlocked = true;
+    save.regions.pronomen.unlocked = true;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
 
-    renderQuest("zeitformen");
+    renderQuest("pronomen");
     expect(screen.getByText(/hat noch keine Aufgaben/)).toBeInTheDocument();
   });
 

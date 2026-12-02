@@ -6,7 +6,7 @@
  */
 
 import { Link } from "react-router-dom";
-import { exercisesForTopic } from "@/content/bank";
+import { exercisesForTopic } from "@/engine/exerciseBank";
 import { TOPICS_IN_ORDER } from "@/content/topics";
 import { masteryProgress } from "@/progress/mastery";
 import { personalBest, totalPoints } from "@/progress/leaderboard";

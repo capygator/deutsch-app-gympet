@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { exercisesForTopic } from "@/content/bank";
+import { exercisesForTopic } from "@/engine/exerciseBank";
 import { recordAnswer } from "@/progress/mastery";
 import type { MasteryMap } from "@/progress/mastery";
 import { mulberry32 } from "./random";

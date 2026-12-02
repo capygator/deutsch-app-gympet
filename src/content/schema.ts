@@ -79,14 +79,34 @@ export const tapClassifyExerciseSchema = z.object({
     .min(1),
 });
 
+export const transformTilesExerciseSchema = z.object({
+  ...exerciseBase,
+  type: z.literal("transform-tiles"),
+  /** Ausgangssatz, der umgeformt werden soll. Wird nur angezeigt. */
+  sentence: z.string().min(1),
+  /**
+   * Kacheln in Anzeigereihenfolge. Mehr Kacheln als die Lösung braucht sind
+   * erlaubt und erwünscht - ein falsches Hilfsverb als Ablenkung ist genau
+   * der Fehler, den die Aufgabe prüfen soll.
+   */
+  tiles: z.array(z.string().min(1)).min(2),
+  /**
+   * Indizes der tiles in der richtigen Reihenfolge. Indizes statt Wortlaute,
+   * damit ein doppelt vorkommendes Wort nie mehrdeutig wird.
+   */
+  solution: z.array(z.number().int().nonnegative()).min(2),
+});
+
 export const exerciseSchema = z.discriminatedUnion("type", [
   multipleChoiceExerciseSchema,
   tapClassifyExerciseSchema,
+  transformTilesExerciseSchema,
 ]);
 
 export const exerciseBankSchema = z.array(exerciseSchema);
 
 export type MultipleChoiceExercise = z.infer<typeof multipleChoiceExerciseSchema>;
 export type TapClassifyExercise = z.infer<typeof tapClassifyExerciseSchema>;
+export type TransformTilesExercise = z.infer<typeof transformTilesExerciseSchema>;
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type ExerciseType = Exercise["type"];

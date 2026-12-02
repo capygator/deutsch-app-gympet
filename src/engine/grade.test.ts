@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { MultipleChoiceExercise, TapClassifyExercise } from "@/content/schema";
+import type {
+  MultipleChoiceExercise,
+  TapClassifyExercise,
+  TransformTilesExercise,
+} from "@/content/schema";
 import { grade } from "./grade";
 
 const choice: MultipleChoiceExercise = {
@@ -133,5 +137,51 @@ describe("grade bei tap-classify", () => {
 describe("grade bei nicht passender Antwort", () => {
   it("wirft, wenn Antworttyp und Aufgabentyp nicht zusammengehören", () => {
     expect(() => grade(choice, { type: "tap-classify", assignments: [] })).toThrow();
+  });
+});
+
+const transform: TransformTilesExercise = {
+  id: "zeitformen-tt-test",
+  type: "transform-tiles",
+  topicId: "zeitformen",
+  skillTags: ["zeitform.perfekt"],
+  difficulty: 2,
+  prompt: "Setze den Satz ins Perfekt.",
+  explanation: "Perfekt mit „sein“: Er ist nach Hause gegangen.",
+  sentence: "Er geht nach Hause.",
+  // 0:Er 1:ist 2:hat 3:nach 4:Hause 5:gegangen
+  tiles: ["Er", "ist", "hat", "nach", "Hause", "gegangen"],
+  solution: [0, 1, 3, 4, 5],
+};
+
+describe("grade bei transform-tiles", () => {
+  it("erkennt die richtige Reihenfolge", () => {
+    const result = grade(transform, { type: "transform-tiles", order: [0, 1, 3, 4, 5] });
+    expect(result.correct).toBe(true);
+  });
+
+  it("erkennt das falsche Hilfsverb", () => {
+    const result = grade(transform, { type: "transform-tiles", order: [0, 2, 3, 4, 5] });
+    expect(result.correct).toBe(false);
+  });
+
+  it("erkennt eine falsche Wortstellung", () => {
+    const result = grade(transform, { type: "transform-tiles", order: [0, 1, 5, 3, 4] });
+    expect(result.correct).toBe(false);
+  });
+
+  it("wertet einen unvollständigen Satz als falsch", () => {
+    const result = grade(transform, { type: "transform-tiles", order: [0, 1, 3] });
+    expect(result.correct).toBe(false);
+  });
+
+  it("wertet eine leere Antwort als falsch", () => {
+    expect(grade(transform, { type: "transform-tiles", order: [] }).correct).toBe(false);
+  });
+
+  it("nennt den richtigen Satz im Ergebnis", () => {
+    const result = grade(transform, { type: "transform-tiles", order: [] });
+    if (result.type !== "transform-tiles") throw new Error("falscher Ergebnistyp");
+    expect(result.solutionText).toBe("Er ist nach Hause gegangen");
   });
 });

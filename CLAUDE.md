@@ -48,6 +48,23 @@ die Regel eine andere Rundenlänge überlebt. Nur Region 1 ist von Anfang an
 offen. Der Boss-Kampf (Phase 2) kommt als zweiter Weg dazu, ersetzt diese Regel
 aber nicht.
 
+**Erzeugte Aufgaben entstehen beim Laden, nicht pro Runde.**
+`engine/generators/tenses.ts` baut die Umform-Aufgaben einmal aus dem
+Verb-Lexikon. Dadurch laufen sie durch denselben Content-Validator wie die
+handgeschriebenen und sind in Tests prüfbar — ein Generator, der erst zur
+Spielzeit arbeitet, wäre genau das nicht.
+
+**Die Bank wird in `engine/exerciseBank.ts` zusammengesetzt**, nicht in
+`content/bank.ts`. Grund ist die Abhängigkeitsrichtung: Der Generator liegt in
+`engine`, und `content` darf nichts aus `engine` importieren. `content/bank.ts`
+hält nur die statischen JSON-Dateien.
+
+**Verbformen stehen im Lexikon, nicht in Regeln.** Deutsche Stammformen sind zu
+unregelmäßig zum Berechnen. `conjugate.ts` baut ausschließlich den einfachen
+Hauptsatz in der 3. Person Singular — alles darüber hinaus (Nebensätze,
+wechselnde Objekte) wäre die Stelle, an der ein Generator falsche Sätze
+erzeugt, und ein falscher Satz ist schlimmer als ein fehlender.
+
 **Die Tagesquest wird abgeleitet, nicht mitgezählt.** `dailyProgress()` in
 `src/progress/dailyQuest.ts` liest den Tagesfortschritt aus `save.history`;
 gespeichert wird nur `questClaimedDay`. So gibt es keinen zweiten Zähler, der

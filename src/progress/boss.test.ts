@@ -42,10 +42,10 @@ describe("bossAvailable", () => {
 
   it("bleibt zu für eine Region ohne Aufgaben", () => {
     const save = saveMit((s) => {
-      s.regions.zeitformen.unlocked = true;
-      s.runs = [{ at: NOW.toISOString(), topicId: "zeitformen", points: 8, total: 8 }];
+      s.regions.pronomen.unlocked = true;
+      s.runs = [{ at: NOW.toISOString(), topicId: "pronomen", points: 8, total: 8 }];
     });
-    expect(bossAvailable(save, "zeitformen")).toBe(false);
+    expect(bossAvailable(save, "pronomen")).toBe(false);
   });
 });
 

@@ -6,7 +6,7 @@
  * mehr als eine richtige Antwort zulässt.
  */
 
-import { MIN_EXERCISES_PER_TOPIC, RAW_EXERCISE_BANK } from "@/content/bank";
+import { MIN_EXERCISES_PER_TOPIC, RAW_EXERCISE_BANK } from "./exerciseBank";
 import { isPunctuationToken } from "@/content/tokens";
 import { exerciseBankSchema } from "@/content/schema";
 import type { Exercise } from "@/content/schema";
@@ -151,6 +151,35 @@ function checkExercise(exercise: Exercise): ContentProblem[] {
 
     if (exercise.solution.length >= exercise.tokens.length) {
       at("alle Tokens sind zugeordnet, die Aufgabe hat keine Entscheidung");
+    }
+  }
+
+  if (exercise.type === "transform-tiles") {
+    for (const index of exercise.solution) {
+      if (index >= exercise.tiles.length) {
+        at(`solution verweist auf Kachel ${index}, es gibt nur ${exercise.tiles.length}`);
+      }
+    }
+
+    if (new Set(exercise.solution).size !== exercise.solution.length) {
+      at("eine Kachel kommt in der Lösung mehrfach vor");
+    }
+
+    if (exercise.tiles.length <= exercise.solution.length) {
+      at("keine überzählige Kachel - die Aufgabe hat keine echte Entscheidung");
+    }
+
+    const geloest = exercise.solution
+      .map((index) => exercise.tiles[index] ?? "")
+      .join(" ")
+      .trim();
+
+    if (geloest.length === 0) {
+      at("die Lösung ergibt keinen Satz");
+    }
+
+    if (`${geloest}.` === exercise.sentence.trim()) {
+      at("Lösung und Ausgangssatz sind gleich, es gibt nichts umzuformen");
     }
   }
 

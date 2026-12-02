@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Link, useParams } from "react-router-dom";
-import { exercisesForTopic } from "@/content/bank";
+import { exercisesForTopic } from "@/engine/exerciseBank";
 import type { Exercise } from "@/content/schema";
 import { TOPICS, TOPIC_IDS } from "@/content/topics";
 import type { Topic, TopicId } from "@/content/topics";
@@ -26,18 +26,25 @@ import { LevelUpOverlay } from "@/ui/components/LevelUpOverlay";
 import type { LevelUpInfo } from "@/ui/components/LevelUpOverlay";
 import { MultipleChoiceView } from "@/ui/exercises/MultipleChoiceView";
 import { TapClassifyView } from "@/ui/exercises/TapClassifyView";
+import { TransformTilesView } from "@/ui/exercises/TransformTilesView";
 
 /** Aufgaben pro Runde. Drei Runden ergeben die angepeilten 15 Minuten am Tag. */
 export const ROUND_SIZE = 8;
 
 type Draft =
   | { type: "tap-classify"; assignments: TokenAssignment[] }
-  | { type: "multiple-choice"; optionId: string | null };
+  | { type: "multiple-choice"; optionId: string | null }
+  | { type: "transform-tiles"; order: number[] };
 
 function emptyDraft(exercise: Exercise): Draft {
-  return exercise.type === "tap-classify"
-    ? { type: "tap-classify", assignments: [] }
-    : { type: "multiple-choice", optionId: null };
+  switch (exercise.type) {
+    case "tap-classify":
+      return { type: "tap-classify", assignments: [] };
+    case "multiple-choice":
+      return { type: "multiple-choice", optionId: null };
+    case "transform-tiles":
+      return { type: "transform-tiles", order: [] };
+  }
 }
 
 export function QuestScreen() {
@@ -112,7 +119,9 @@ function Runde({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
     current !== null &&
     (current.type === "multiple-choice"
       ? current.optionId !== null
-      : current.assignments.length > 0);
+      : current.type === "tap-classify"
+        ? current.assignments.length > 0
+        : current.order.length > 0);
 
   const check = () => {
     if (!exercise || !current || result) return;
@@ -120,7 +129,9 @@ function Runde({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
     const given: Answer =
       current.type === "multiple-choice"
         ? { type: "multiple-choice", optionId: current.optionId }
-        : { type: "tap-classify", assignments: current.assignments };
+        : current.type === "tap-classify"
+          ? { type: "tap-classify", assignments: current.assignments }
+          : { type: "transform-tiles", order: current.order };
 
     const graded = grade(exercise, given);
     setResult(graded);
@@ -218,6 +229,15 @@ function Runde({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
                 selectedOptionId={current.optionId}
                 onSelect={(optionId) => setDraft({ type: "multiple-choice", optionId })}
                 result={result?.type === "multiple-choice" ? result : null}
+                disabled={result !== null}
+              />
+            ) : exercise.type === "transform-tiles" && current.type === "transform-tiles" ? (
+              <TransformTilesView
+                key={exercise.id}
+                exercise={exercise}
+                order={current.order}
+                onOrderChange={(order) => setDraft({ type: "transform-tiles", order })}
+                result={result?.type === "transform-tiles" ? result : null}
                 disabled={result !== null}
               />
             ) : null}

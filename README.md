@@ -32,17 +32,22 @@ Erklärung – dort passiert das eigentliche Lernen, nicht beim Anklicken.
 |---|---|---|---|
 | 1 | Wortarten-Wald | Nomen, Verb, Artikel, Adjektiv, Präposition, Konjunktion, Adverb | 30 Aufgaben |
 | 2 | Kasus-Katakomben | Nominativ, Genitiv, Dativ, Akkusativ, Wechselpräpositionen | 30 Aufgaben |
-| 3 | Zeitformen-Zitadelle | Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I | in Arbeit |
+| 3 | Zeitformen-Zitadelle | Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I | 30 Aufgaben + 176 erzeugte |
 | 4 | Pronomen-Pfad | Personal-, Possessiv-, Demonstrativ-, Relativ-, Reflexiv-, Interrogativ-, Indefinitpronomen | geplant |
 | 5 | Satzglied-Steppe | Subjekt, Akkusativobjekt, adverbiale Bestimmungen | geplant |
 | 6 | Adverbien-Abgrund | Adverbarten, Abgrenzung zum Adjektiv | geplant |
 | 7 | Passiv-Palast | Vorgangspassiv, Umformung Aktiv ↔ Passiv | geplant |
 
-Alle Aufgaben sind von Hand geschrieben und geprüft. Kein Sprachmodell zur
-Laufzeit: Die App soll offline laufen, nichts kosten und keine falsche
-Grammatik als richtig verkaufen. Ein Content-Validator läuft als Test über die
-komplette Aufgabenbank und besteht auf eindeutigen IDs, genau einer richtigen
-Antwort und bekannten Lernzielen.
+Die Aufgaben sind von Hand geschrieben und geprüft. In der Zeitformen-Region
+kommen erzeugte Umform-Aufgaben dazu: Ein Lexikon mit 44 Verben – inklusive
+starker, gemischter und trennbarer – wird mit festen Satzgerüsten zu Aufgaben
+kombiniert, die sich nicht auswendig lernen lassen. Erzeugt wird **beim Laden**,
+nicht pro Runde, damit auch diese Aufgaben durch denselben Validator laufen.
+
+Kein Sprachmodell zur Laufzeit: Die App soll offline laufen, nichts kosten und
+keine falsche Grammatik als richtig verkaufen. Ein Content-Validator läuft als
+Test über die komplette Aufgabenbank und besteht auf eindeutigen IDs, genau
+einer richtigen Antwort und bekannten Lernzielen.
 
 ## Spielmechanik
 
@@ -53,6 +58,12 @@ Antwort und bekannten Lernzielen.
   sichtbar am Avatar. Rein kosmetisch, nichts davon macht Aufgaben leichter.
 - **Punkte und Bestenliste** – jede richtige Antwort ist ein Punkt, jede Runde
   landet in der Bestenliste. Der Gegner ist der eigene Rekord.
+- **Fundstücke und Truhen** – 16 Helme, Waffen und Umhänge in vier
+  Seltenheitsstufen, dazu acht Farben. Nach jeder Runde öffnet sich eine Truhe,
+  auch nach einer verlorenen.
+- **Boss-Kampf** – freiwillig, zwölf Aufgaben quer durch die Region, keine
+  Tipps, drei Leben. Garantiert episch und bringt den Status „Gemeistert".
+- **Tagesquest** – drei Aufgaben am Tag genügen. Verpassen kostet nichts.
 - **Wiedervorlage nach Leitner** – jedes Lernziel wandert durch fünf Boxen.
   Was sitzt, kommt seltener; was danebengeht, kommt morgen wieder.
 - **Keine Bestrafung** – eine abgerissene Tagesserie kostet nichts, Items gehen
@@ -95,10 +106,12 @@ getestet. Wer hier mitarbeiten will, findet die Hausregeln in
 
 ## Stand
 
-Spielbar sind die ersten beiden Regionen. Es fehlen die Inhalte der Regionen 3
-bis 7, der Boss-Kampf am Ende jeder Region, Truhen mit Beute, ein Helden-Screen
-zum Wechseln der Ausrüstung sowie eine Elternansicht mit Fortschritt und
-Fehlerschwerpunkten.
+Spielbar sind die Regionen 1 bis 3. Das Spielgerüst steht vollständig: Karte,
+Bestenliste, Helden-Screen, Truhen, Boss-Kämpfe und Tagesquest.
+
+Es fehlen die Inhalte der Regionen 4 bis 7 — dafür braucht es noch zwei weitere
+Aufgabentypen (Lückentext mit Auswahlkacheln, Sortieren in Kategorien) — sowie
+eine Elternansicht mit Fortschritt und Fehlerschwerpunkten.
 
 ## Lizenz
 

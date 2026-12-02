@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { exerciseById } from "@/content/bank";
+import { exerciseById } from "@/engine/exerciseBank";
 import type { Exercise } from "@/content/schema";
 import { applyAnswer, completeRound, equipItem, setHeroName, setPalette } from "./actions";
 import { bestRuns, personalBest, totalPoints } from "./leaderboard";

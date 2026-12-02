@@ -24,7 +24,13 @@ export type TapClassifyAnswer = {
   assignments: TokenAssignment[];
 };
 
-export type Answer = MultipleChoiceAnswer | TapClassifyAnswer;
+export type TransformTilesAnswer = {
+  type: "transform-tiles";
+  /** Indizes der gelegten Kacheln in der gelegten Reihenfolge. */
+  order: number[];
+};
+
+export type Answer = MultipleChoiceAnswer | TapClassifyAnswer | TransformTilesAnswer;
 
 export type MultipleChoiceResult = {
   type: "multiple-choice";
@@ -41,7 +47,14 @@ export type TapClassifyResult = {
   missingTokenIndices: number[];
 };
 
-export type GradeResult = MultipleChoiceResult | TapClassifyResult;
+export type TransformTilesResult = {
+  type: "transform-tiles";
+  correct: boolean;
+  /** Der richtige Satz im Klartext, für die Rückmeldung. */
+  solutionText: string;
+};
+
+export type GradeResult = MultipleChoiceResult | TapClassifyResult | TransformTilesResult;
 
 export function grade(exercise: Exercise, answer: Answer): GradeResult {
   if (exercise.type !== answer.type) {
@@ -89,6 +102,21 @@ export function grade(exercise: Exercise, answer: Answer): GradeResult {
       correct: wrongTokenIndices.length === 0 && missingTokenIndices.length === 0,
       wrongTokenIndices,
       missingTokenIndices,
+    };
+  }
+
+  if (exercise.type === "transform-tiles" && answer.type === "transform-tiles") {
+    const richtig =
+      answer.order.length === exercise.solution.length &&
+      answer.order.every((index, stelle) => index === exercise.solution[stelle]);
+
+    return {
+      type: "transform-tiles",
+      correct: richtig,
+      solutionText: exercise.solution
+        .map((index) => exercise.tiles[index] ?? "")
+        .join(" ")
+        .trim(),
     };
   }
 

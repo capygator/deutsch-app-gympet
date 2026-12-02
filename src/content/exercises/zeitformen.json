@@ -1,0 +1,279 @@
+[
+  {
+    "id": "zeitformen-001", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.praesens"], "difficulty": 1,
+    "prompt": "In welcher Zeitform steht „Er geht nach Hause.“?",
+    "explanation": "Präsens. Es beschreibt, was jetzt gerade oder regelmäßig geschieht.",
+    "options": [{ "id": "a", "text": "Präsens" }, { "id": "b", "text": "Präteritum" }, { "id": "c", "text": "Perfekt" }],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "zeitformen-002", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.praeteritum"], "difficulty": 1,
+    "prompt": "In welcher Zeitform steht „Er ging nach Hause.“?",
+    "explanation": "Präteritum. Es besteht aus einem Wort und ist die Erzählform der Vergangenheit.",
+    "options": [{ "id": "a", "text": "Perfekt" }, { "id": "b", "text": "Präteritum" }, { "id": "c", "text": "Plusquamperfekt" }],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "zeitformen-003", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.perfekt"], "difficulty": 1,
+    "prompt": "In welcher Zeitform steht „Er ist nach Hause gegangen.“?",
+    "explanation": "Perfekt: Hilfsverb „sein“ oder „haben“ im Präsens plus Partizip II am Satzende.",
+    "options": [{ "id": "a", "text": "Präteritum" }, { "id": "b", "text": "Plusquamperfekt" }, { "id": "c", "text": "Perfekt" }],
+    "correctOptionId": "c"
+  },
+  {
+    "id": "zeitformen-004", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.plusquamperfekt"], "difficulty": 1,
+    "prompt": "In welcher Zeitform steht „Er war nach Hause gegangen.“?",
+    "explanation": "Plusquamperfekt: Das Hilfsverb steht im Präteritum („war“ statt „ist“), das Partizip II bleibt gleich.",
+    "options": [{ "id": "a", "text": "Plusquamperfekt" }, { "id": "b", "text": "Perfekt" }, { "id": "c", "text": "Futur I" }],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "zeitformen-005", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.futur1"], "difficulty": 1,
+    "prompt": "In welcher Zeitform steht „Er wird nach Hause gehen.“?",
+    "explanation": "Futur I: „werden“ in der Personalform plus Infinitiv am Satzende.",
+    "options": [{ "id": "a", "text": "Präsens" }, { "id": "b", "text": "Futur I" }, { "id": "c", "text": "Perfekt" }],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "zeitformen-006", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.perfekt", "zeitform.hilfsverb"], "difficulty": 1,
+    "prompt": "Woraus besteht das Perfekt?",
+    "explanation": "Hilfsverb („haben“ oder „sein“) in der Personalform plus Partizip II. Das Partizip rutscht ans Satzende.",
+    "options": [
+      { "id": "a", "text": "Hilfsverb und Partizip II" },
+      { "id": "b", "text": "„werden“ und Infinitiv" },
+      { "id": "c", "text": "nur einer einzigen Verbform" }
+    ],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "zeitformen-007", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.futur1"], "difficulty": 1,
+    "prompt": "Woraus besteht das Futur I?",
+    "explanation": "„werden“ in der Personalform plus Infinitiv: Er wird lesen.",
+    "options": [
+      { "id": "a", "text": "„haben“ und Partizip II" },
+      { "id": "b", "text": "„werden“ und Infinitiv" },
+      { "id": "c", "text": "„sein“ und Infinitiv" }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "zeitformen-008", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.hilfsverb"], "difficulty": 2,
+    "prompt": "Welches Hilfsverb braucht „fahren“ im Perfekt?",
+    "explanation": "„sein“: Er ist nach Berlin gefahren. Verben der Ortsveränderung bilden das Perfekt mit „sein“.",
+    "options": [{ "id": "a", "text": "haben" }, { "id": "b", "text": "sein" }, { "id": "c", "text": "werden" }],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "zeitformen-009", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.hilfsverb"], "difficulty": 2,
+    "prompt": "Welches Hilfsverb braucht „lesen“ im Perfekt?",
+    "explanation": "„haben“: Er hat ein Buch gelesen. Die meisten Verben bilden das Perfekt mit „haben“.",
+    "options": [{ "id": "a", "text": "sein" }, { "id": "b", "text": "werden" }, { "id": "c", "text": "haben" }],
+    "correctOptionId": "c"
+  },
+  {
+    "id": "zeitformen-010", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.hilfsverb", "zeitform.perfekt"], "difficulty": 2,
+    "prompt": "Welcher Satz ist richtig?",
+    "explanation": "„bleiben“ bildet das Perfekt mit „sein“, obwohl es keine Bewegung ist: Er ist zu Hause geblieben. Dasselbe gilt für „sein“ und „werden“.",
+    "options": [
+      { "id": "a", "text": "Er hat zu Hause geblieben." },
+      { "id": "b", "text": "Er ist zu Hause geblieben." },
+      { "id": "c", "text": "Er wird zu Hause geblieben." }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "zeitformen-011", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.plusquamperfekt", "zeitform.hilfsverb"], "difficulty": 2,
+    "prompt": "Wie bildest du das Plusquamperfekt?",
+    "explanation": "Hilfsverb im Präteritum („hatte“ oder „war“) plus Partizip II: Er hatte gelesen. Er war gefahren.",
+    "options": [
+      { "id": "a", "text": "Hilfsverb im Präteritum und Partizip II" },
+      { "id": "b", "text": "Hilfsverb im Präsens und Partizip II" },
+      { "id": "c", "text": "„werden“ und Partizip II" }
+    ],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "zeitformen-012", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.partizip2"], "difficulty": 2,
+    "prompt": "Wie lautet das Partizip II von „bringen“?",
+    "explanation": "„gebracht“. „bringen“ ist ein gemischtes Verb: Es wechselt den Stamm wie ein starkes Verb, endet aber auf „-t“ wie ein schwaches.",
+    "options": [{ "id": "a", "text": "gebringt" }, { "id": "b", "text": "gebracht" }, { "id": "c", "text": "gebrungen" }],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "zeitformen-013", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.partizip2"], "difficulty": 2,
+    "prompt": "Wie lautet das Partizip II von „nehmen“?",
+    "explanation": "„genommen“. Starke Verben enden im Partizip II auf „-en“ und wechseln oft den Stammvokal.",
+    "options": [{ "id": "a", "text": "genehmt" }, { "id": "b", "text": "genimmt" }, { "id": "c", "text": "genommen" }],
+    "correctOptionId": "c"
+  },
+  {
+    "id": "zeitformen-014", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.partizip2", "zeitform.trennbar"], "difficulty": 3,
+    "prompt": "Wie lautet das Partizip II von „aufmachen“?",
+    "explanation": "„aufgemacht“. Bei trennbaren Verben steht das „ge-“ **zwischen** Präfix und Stamm, nicht davor.",
+    "options": [{ "id": "a", "text": "geaufmacht" }, { "id": "b", "text": "aufgemacht" }, { "id": "c", "text": "aufmachte" }],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "zeitformen-015", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.praeteritum"], "difficulty": 2,
+    "prompt": "Wie lautet das Präteritum von „denken“ in der 3. Person Singular?",
+    "explanation": "„dachte“. Gemischte Verben wie denken, bringen und kennen wechseln den Stamm und hängen trotzdem „-te“ an.",
+    "options": [{ "id": "a", "text": "denkte" }, { "id": "b", "text": "dachte" }, { "id": "c", "text": "dankte" }],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "zeitformen-016", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.praeteritum"], "difficulty": 3,
+    "prompt": "Wie lautet das Präteritum von „wissen“ in der 3. Person Singular?",
+    "explanation": "„wusste“. Im Präsens heißt es übrigens „er weiß“ – „wissen“ ist in beiden Formen unregelmäßig.",
+    "options": [{ "id": "a", "text": "wisste" }, { "id": "b", "text": "weißte" }, { "id": "c", "text": "wusste" }],
+    "correctOptionId": "c"
+  },
+  {
+    "id": "zeitformen-017", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.plusquamperfekt"], "difficulty": 2,
+    "prompt": "Wofür brauchst du das Plusquamperfekt?",
+    "explanation": "Für etwas, das **vor** einem anderen vergangenen Ereignis passiert ist: Nachdem er gegessen hatte, ging er los. Das Essen liegt vor dem Losgehen.",
+    "options": [
+      { "id": "a", "text": "Für etwas, das vor einem anderen vergangenen Ereignis passiert ist" },
+      { "id": "b", "text": "Für etwas, das gerade jetzt passiert" },
+      { "id": "c", "text": "Für eine Vermutung über die Zukunft" }
+    ],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "zeitformen-018", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.praeteritum", "zeitform.perfekt"], "difficulty": 2,
+    "prompt": "Welche Zeitform nimmst du, wenn du eine Geschichte aufschreibst?",
+    "explanation": "Das Präteritum ist die Erzählform der Schriftsprache: „Er ging in den Wald.“ Im Gespräch benutzt man dagegen meist das Perfekt.",
+    "options": [{ "id": "a", "text": "Perfekt" }, { "id": "b", "text": "Präteritum" }, { "id": "c", "text": "Futur I" }],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "zeitformen-019", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.plusquamperfekt", "zeitform.praeteritum"], "difficulty": 3,
+    "prompt": "„Nachdem er gegessen hatte, ging er los.“ – In welcher Zeitform steht der erste Satzteil?",
+    "explanation": "Plusquamperfekt („hatte gegessen“). Es markiert, dass das Essen vor dem Losgehen lag. Der Hauptsatz steht im Präteritum.",
+    "options": [{ "id": "a", "text": "Perfekt" }, { "id": "b", "text": "Plusquamperfekt" }, { "id": "c", "text": "Präteritum" }],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "zeitformen-020", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.praesens", "zeitform.futur1"], "difficulty": 3,
+    "prompt": "„Morgen fahre ich nach Berlin.“ – In welcher Zeitform steht der Satz?",
+    "explanation": "Präsens. Mit einer Zeitangabe wie „morgen“ kann das Präsens auch Zukünftiges ausdrücken – Futur I ist dann gar nicht nötig.",
+    "options": [{ "id": "a", "text": "Futur I" }, { "id": "b", "text": "Präsens" }, { "id": "c", "text": "Perfekt" }],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "zeitformen-021", "type": "tap-classify", "topicId": "zeitformen",
+    "skillTags": ["zeitform.perfekt", "zeitform.hilfsverb", "zeitform.partizip2"], "difficulty": 2,
+    "prompt": "Ordne Hilfsverb und Partizip II zu.",
+    "hint": "Das Partizip II steht am Satzende.",
+    "explanation": "„hat“ ist das Hilfsverb, „gebracht“ das Partizip II. Zusammen ergeben sie das Perfekt.",
+    "tokens": ["Er", "hat", "das", "Paket", "gebracht", "."],
+    "categories": [{ "id": "hilfsverb", "label": "Hilfsverb" }, { "id": "partizip", "label": "Partizip II" }],
+    "solution": [{ "tokenIndex": 1, "categoryId": "hilfsverb" }, { "tokenIndex": 4, "categoryId": "partizip" }]
+  },
+  {
+    "id": "zeitformen-022", "type": "tap-classify", "topicId": "zeitformen",
+    "skillTags": ["zeitform.plusquamperfekt", "zeitform.hilfsverb", "zeitform.partizip2"], "difficulty": 2,
+    "prompt": "Ordne Hilfsverb und Partizip II zu.",
+    "explanation": "„war“ ist das Hilfsverb im Präteritum, „aufgestanden“ das Partizip II. Das ergibt das Plusquamperfekt.",
+    "tokens": ["Sie", "war", "früh", "aufgestanden", "."],
+    "categories": [{ "id": "hilfsverb", "label": "Hilfsverb" }, { "id": "partizip", "label": "Partizip II" }],
+    "solution": [{ "tokenIndex": 1, "categoryId": "hilfsverb" }, { "tokenIndex": 3, "categoryId": "partizip" }]
+  },
+  {
+    "id": "zeitformen-023", "type": "tap-classify", "topicId": "zeitformen",
+    "skillTags": ["zeitform.futur1"], "difficulty": 2,
+    "prompt": "Ordne die Form von „werden“ und den Infinitiv zu.",
+    "explanation": "„wird“ trägt die Personalform, „fahren“ steht als Infinitiv am Satzende. Zusammen ergeben sie Futur I.",
+    "tokens": ["Lara", "wird", "morgen", "nach", "Berlin", "fahren", "."],
+    "categories": [{ "id": "werden", "label": "Form von werden" }, { "id": "infinitiv", "label": "Infinitiv" }],
+    "solution": [{ "tokenIndex": 1, "categoryId": "werden" }, { "tokenIndex": 5, "categoryId": "infinitiv" }]
+  },
+  {
+    "id": "zeitformen-024", "type": "tap-classify", "topicId": "zeitformen",
+    "skillTags": ["zeitform.trennbar", "zeitform.praesens"], "difficulty": 3,
+    "prompt": "Klicke beide Teile des Verbs an.",
+    "hint": "Bei trennbaren Verben rutscht das Präfix im Hauptsatz ans Ende.",
+    "explanation": "Das Verb heißt „aufmachen“. Im Hauptsatz steht die Personalform „macht“ an zweiter Stelle und das Präfix „auf“ ganz am Ende.",
+    "tokens": ["Er", "macht", "die", "Tür", "auf", "."],
+    "categories": [{ "id": "verbteil", "label": "Teil des Verbs" }],
+    "solution": [{ "tokenIndex": 1, "categoryId": "verbteil" }, { "tokenIndex": 4, "categoryId": "verbteil" }]
+  },
+  {
+    "id": "zeitformen-025", "type": "tap-classify", "topicId": "zeitformen",
+    "skillTags": ["zeitform.trennbar", "zeitform.praeteritum"], "difficulty": 3,
+    "prompt": "Klicke beide Teile des Verbs an.",
+    "explanation": "Das Verb heißt „anrufen“. Im Präteritum lautet die Personalform „rief“, das Präfix „an“ steht am Satzende.",
+    "tokens": ["Tim", "rief", "gestern", "den", "Freund", "an", "."],
+    "categories": [{ "id": "verbteil", "label": "Teil des Verbs" }],
+    "solution": [{ "tokenIndex": 1, "categoryId": "verbteil" }, { "tokenIndex": 5, "categoryId": "verbteil" }]
+  },
+  {
+    "id": "zeitformen-026", "type": "tap-classify", "topicId": "zeitformen",
+    "skillTags": ["zeitform.praesens"], "difficulty": 1,
+    "prompt": "Klicke die Personalform des Verbs an.",
+    "hint": "Die Personalform steht im Hauptsatz an zweiter Stelle.",
+    "explanation": "„geht“ ist die Personalform im Präsens. Sie richtet sich nach dem Subjekt „Lara“.",
+    "tokens": ["Heute", "geht", "Lara", "in", "die", "Schule", "."],
+    "categories": [{ "id": "personalform", "label": "Personalform" }],
+    "solution": [{ "tokenIndex": 1, "categoryId": "personalform" }]
+  },
+  {
+    "id": "zeitformen-027", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.partizip2"], "difficulty": 2,
+    "prompt": "Welches Partizip II gehört zu einem schwachen Verb?",
+    "explanation": "„gelernt“ – schwache Verben bilden das Partizip II mit „ge-“ und „-t“. Starke Verben enden auf „-en“: gelesen, gegangen.",
+    "options": [{ "id": "a", "text": "gelesen" }, { "id": "b", "text": "gelernt" }, { "id": "c", "text": "gegangen" }],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "zeitformen-028", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.praeteritum", "zeitform.praesens"], "difficulty": 2,
+    "prompt": "Wie lautet die Präsensform zu „er fuhr“?",
+    "explanation": "„er fährt“. Viele starke Verben bekommen im Präsens einen Umlaut, den der Infinitiv nicht hat: fahren – er fährt.",
+    "options": [{ "id": "a", "text": "er fahrt" }, { "id": "b", "text": "er fährt" }, { "id": "c", "text": "er fuhrt" }],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "zeitformen-029", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.perfekt", "zeitform.plusquamperfekt"], "difficulty": 3,
+    "prompt": "Was unterscheidet Perfekt und Plusquamperfekt?",
+    "explanation": "Nur die Zeitform des Hilfsverbs: Perfekt „er hat gelesen“, Plusquamperfekt „er hatte gelesen“. Das Partizip II bleibt in beiden gleich.",
+    "options": [
+      { "id": "a", "text": "Die Zeitform des Hilfsverbs" },
+      { "id": "b", "text": "Das Partizip II" },
+      { "id": "c", "text": "Die Stellung des Subjekts" }
+    ],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "zeitformen-030", "type": "multiple-choice", "topicId": "zeitformen",
+    "skillTags": ["zeitform.futur1", "zeitform.trennbar"], "difficulty": 3,
+    "prompt": "Welcher Satz steht richtig im Futur I?",
+    "explanation": "„Er wird die Tür aufmachen.“ Im Futur I steht der **ganze** Infinitiv am Satzende – bei trennbaren Verben also mit Präfix, nicht getrennt.",
+    "options": [
+      { "id": "a", "text": "Er wird die Tür machen auf." },
+      { "id": "b", "text": "Er wird die Tür aufmachen." },
+      { "id": "c", "text": "Er wird die Tür aufgemacht." }
+    ],
+    "correctOptionId": "b"
+  }
+]
