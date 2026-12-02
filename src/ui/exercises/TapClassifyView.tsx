@@ -95,8 +95,10 @@ export function TapClassifyView({
       <p className="flex flex-wrap items-baseline gap-x-2 gap-y-3 text-2xl leading-relaxed sm:text-3xl">
         {exercise.tokens.map((token, tokenIndex) => {
           if (isPunctuationToken(token)) {
+            // Negativer Abstand hebt die flex-Lücke auf - sonst steht das
+            // Satzzeichen mit Leerzeichen vom Satz ab.
             return (
-              <span key={tokenIndex} className="text-pergament-matt">
+              <span key={tokenIndex} className="-ml-2 text-pergament-matt">
                 {token}
               </span>
             );

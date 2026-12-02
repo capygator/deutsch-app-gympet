@@ -1,0 +1,182 @@
+[
+  { "id": "pronomen-001", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.personal"], "difficulty": 1,
+    "prompt": "Setze das richtige Personalpronomen ein.",
+    "explanation": "„Lara“ ist weiblich und Subjekt des Satzes – also „Sie“ im Nominativ.",
+    "segments": ["Lara ist müde.", "geht ins Bett."], "options": ["Sie", "Ihr", "Ihnen"], "solution": [0] },
+
+  { "id": "pronomen-002", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.personal"], "difficulty": 2,
+    "prompt": "Setze das richtige Personalpronomen ein.",
+    "explanation": "„sehen“ fordert den Akkusativ: Wen sehe ich? – ihn. „ihm“ wäre Dativ, „er“ Nominativ.",
+    "segments": ["Ich sehe", "."], "options": ["er", "ihn", "ihm"], "solution": [1] },
+
+  { "id": "pronomen-003", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.personal"], "difficulty": 2,
+    "prompt": "Setze das richtige Personalpronomen ein.",
+    "explanation": "„helfen“ fordert den Dativ: Wem helfe ich? – ihm. Das ist einer der Fälle, in denen das Deutsche nicht den Akkusativ nimmt.",
+    "segments": ["Ich helfe", "."], "options": ["er", "ihn", "ihm"], "solution": [2] },
+
+  { "id": "pronomen-004", "type": "multiple-choice", "topicId": "pronomen", "skillTags": ["pronomen.personal"], "difficulty": 1,
+    "prompt": "Welche Art von Pronomen ist „wir“?",
+    "explanation": "Ein Personalpronomen. Es steht für die sprechende Gruppe und ersetzt ein Nomen.",
+    "options": [{ "id": "a", "text": "Personalpronomen" }, { "id": "b", "text": "Possessivpronomen" }, { "id": "c", "text": "Relativpronomen" }],
+    "correctOptionId": "a" },
+
+  { "id": "pronomen-005", "type": "tap-classify", "topicId": "pronomen", "skillTags": ["pronomen.personal"], "difficulty": 1,
+    "prompt": "Klicke alle Personalpronomen an.",
+    "explanation": "„Er“ steht im Nominativ, „ihr“ im Dativ. Beide ersetzen ein Nomen und sind Personalpronomen.",
+    "tokens": ["Er", "gibt", "ihr", "das", "Buch", "."],
+    "categories": [{ "id": "personal", "label": "Personalpronomen" }],
+    "solution": [{ "tokenIndex": 0, "categoryId": "personal" }, { "tokenIndex": 2, "categoryId": "personal" }] },
+
+  { "id": "pronomen-006", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.personal"], "difficulty": 3,
+    "prompt": "Setze das richtige Personalpronomen ein.",
+    "explanation": "Wem erklärt der Lehrer etwas? – den Schülern, also „ihnen“ im Dativ Plural. „sie“ wäre Nominativ oder Akkusativ.",
+    "segments": ["Der Lehrer erklärt es", "."], "options": ["sie", "ihnen", "ihr"], "solution": [1] },
+
+  { "id": "pronomen-007", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.possessiv"], "difficulty": 1,
+    "prompt": "Setze das richtige Possessivpronomen ein.",
+    "explanation": "Der Besitzer ist Tim, also männlich: „sein Fahrrad“.",
+    "segments": ["Das ist Tim. Das ist", "Fahrrad."], "options": ["sein", "ihr", "euer"], "solution": [0] },
+
+  { "id": "pronomen-008", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.possessiv"], "difficulty": 1,
+    "prompt": "Setze das richtige Possessivpronomen ein.",
+    "explanation": "Die Besitzerin ist Lara, also weiblich: „ihr Fahrrad“.",
+    "segments": ["Das ist Lara. Das ist", "Fahrrad."], "options": ["sein", "ihr", "unser"], "solution": [1] },
+
+  { "id": "pronomen-009", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.possessiv"], "difficulty": 2,
+    "prompt": "Setze das richtige Possessivpronomen ein.",
+    "explanation": "Wen oder was packen wir? – den Koffer, also Akkusativ männlich: „unseren Koffer“.",
+    "segments": ["Wir packen", "Koffer."], "options": ["unser", "unseren", "unserem"], "solution": [1] },
+
+  { "id": "pronomen-010", "type": "multiple-choice", "topicId": "pronomen", "skillTags": ["pronomen.possessiv"], "difficulty": 2,
+    "prompt": "Wonach richtet sich die Endung eines Possessivpronomens?",
+    "explanation": "Der Wortstamm zeigt den Besitzer („mein-“, „dein-“, „sein-“), die Endung richtet sich nach dem Nomen dahinter: mein Buch, meine Tasche, meinen Koffer.",
+    "options": [
+      { "id": "a", "text": "Nur nach dem Besitzer" },
+      { "id": "b", "text": "Nach dem Nomen, das dahinter steht" },
+      { "id": "c", "text": "Nach dem Verb des Satzes" }],
+    "correctOptionId": "b" },
+
+  { "id": "pronomen-011", "type": "tap-classify", "topicId": "pronomen", "skillTags": ["pronomen.possessiv"], "difficulty": 2,
+    "prompt": "Klicke alle Possessivpronomen an.",
+    "explanation": "„Mein“ und „seinen“ zeigen Besitz an. Ihre Endungen richten sich nach „Bruder“ und „Ball“.",
+    "tokens": ["Mein", "Bruder", "sucht", "seinen", "Ball", "."],
+    "categories": [{ "id": "possessiv", "label": "Possessivpronomen" }],
+    "solution": [{ "tokenIndex": 0, "categoryId": "possessiv" }, { "tokenIndex": 3, "categoryId": "possessiv" }] },
+
+  { "id": "pronomen-012", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.demonstrativ"], "difficulty": 2,
+    "prompt": "Setze das richtige Demonstrativpronomen ein.",
+    "explanation": "„Dieses“ zeigt auf das Nahe, „jenes“ auf das Ferne. Zusammen bilden sie ein Paar.",
+    "segments": ["", "Buch gefällt mir besser als jenes."], "options": ["Dieses", "Welches", "Jedes"], "solution": [0] },
+
+  { "id": "pronomen-013", "type": "multiple-choice", "topicId": "pronomen", "skillTags": ["pronomen.demonstrativ"], "difficulty": 2,
+    "prompt": "Welches Wort ist ein Demonstrativpronomen?",
+    "explanation": "„dieser“ zeigt auf etwas Bestimmtes. „jeder“ ist ein Indefinitpronomen, „welcher“ ein Interrogativ- oder Relativpronomen.",
+    "options": [{ "id": "a", "text": "jeder" }, { "id": "b", "text": "dieser" }, { "id": "c", "text": "welcher" }],
+    "correctOptionId": "b" },
+
+  { "id": "pronomen-014", "type": "multiple-choice", "topicId": "pronomen", "skillTags": ["pronomen.demonstrativ"], "difficulty": 3,
+    "prompt": "„Das habe ich nicht gewusst.“ – Welche Art von Pronomen ist „Das“?",
+    "explanation": "Ein Demonstrativpronomen. Es steht hier allein und verweist auf etwas eben Gesagtes. Vor einem Nomen („das Buch“) wäre es dagegen ein Artikel.",
+    "options": [{ "id": "a", "text": "Demonstrativpronomen" }, { "id": "b", "text": "bestimmter Artikel" }, { "id": "c", "text": "Relativpronomen" }],
+    "correctOptionId": "a" },
+
+  { "id": "pronomen-015", "type": "tap-classify", "topicId": "pronomen", "skillTags": ["pronomen.demonstrativ"], "difficulty": 2,
+    "prompt": "Klicke alle Demonstrativpronomen an.",
+    "explanation": "„Diese“ zeigt auf das Nahe, „jene“ auf das Ferne. „mir“ ist dagegen ein Personalpronomen.",
+    "tokens": ["Diese", "Tasche", "gehört", "mir", ",", "jene", "nicht", "."],
+    "categories": [{ "id": "demonstrativ", "label": "Demonstrativpronomen" }],
+    "solution": [{ "tokenIndex": 0, "categoryId": "demonstrativ" }, { "tokenIndex": 5, "categoryId": "demonstrativ" }] },
+
+  { "id": "pronomen-016", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.relativ"], "difficulty": 2,
+    "prompt": "Setze das richtige Relativpronomen ein.",
+    "explanation": "Im Relativsatz ist der Mann das Subjekt – wer hat den Hund? – also Nominativ: „der“.",
+    "segments": ["Das ist der Mann,", "den Hund hat."], "options": ["der", "den", "dem"], "solution": [0] },
+
+  { "id": "pronomen-017", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.relativ"], "difficulty": 3,
+    "prompt": "Setze das richtige Relativpronomen ein.",
+    "explanation": "Im Relativsatz ist der Mann das Akkusativobjekt – wen habe ich gesehen? – also „den“. Das Geschlecht kommt vom Bezugswort, der Fall von der Rolle im Relativsatz.",
+    "segments": ["Das ist der Mann,", "ich gesehen habe."], "options": ["der", "den", "dem"], "solution": [1] },
+
+  { "id": "pronomen-018", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.relativ"], "difficulty": 3,
+    "prompt": "Setze das richtige Relativpronomen ein.",
+    "explanation": "„helfen“ fordert den Dativ – wem habe ich geholfen? – also „dem“.",
+    "segments": ["Das ist der Mann,", "ich geholfen habe."], "options": ["der", "den", "dem"], "solution": [2] },
+
+  { "id": "pronomen-019", "type": "multiple-choice", "topicId": "pronomen", "skillTags": ["pronomen.relativ"], "difficulty": 2,
+    "prompt": "Was leitet ein Relativpronomen ein?",
+    "explanation": "Einen Relativsatz, der ein Nomen näher bestimmt: „der Mann, der den Hund hat“. Das Verb steht darin am Ende.",
+    "options": [
+      { "id": "a", "text": "Einen Nebensatz, der ein Nomen näher bestimmt" },
+      { "id": "b", "text": "Eine Frage" },
+      { "id": "c", "text": "Einen Hauptsatz" }],
+    "correctOptionId": "a" },
+
+  { "id": "pronomen-020", "type": "multiple-choice", "topicId": "pronomen", "skillTags": ["pronomen.relativ"], "difficulty": 3,
+    "prompt": "Wonach richtet sich der Fall eines Relativpronomens?",
+    "explanation": "Nach seiner Rolle im Relativsatz. Geschlecht und Zahl kommen dagegen vom Bezugswort davor: „die Frau, der ich half“ – weiblich vom Bezugswort, Dativ von „helfen“.",
+    "options": [
+      { "id": "a", "text": "Nach dem Bezugswort davor" },
+      { "id": "b", "text": "Nach seiner Rolle im Relativsatz" },
+      { "id": "c", "text": "Er ist immer Nominativ" }],
+    "correctOptionId": "b" },
+
+  { "id": "pronomen-021", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.reflexiv"], "difficulty": 1,
+    "prompt": "Setze das richtige Reflexivpronomen ein.",
+    "explanation": "Die Handlung fällt auf das Subjekt zurück: Er wäscht sich selbst. „ihn“ wäre eine andere Person.",
+    "segments": ["Er wäscht", "."], "options": ["sich", "ihn", "ihm"], "solution": [0] },
+
+  { "id": "pronomen-022", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.reflexiv"], "difficulty": 2,
+    "prompt": "Setze das richtige Reflexivpronomen ein.",
+    "explanation": "In der 1. Person Singular heißt das Reflexivpronomen im Akkusativ „mich“. „sich“ gibt es nur in der 3. Person.",
+    "segments": ["Ich freue", "."], "options": ["mich", "mir", "sich"], "solution": [0] },
+
+  { "id": "pronomen-023", "type": "multiple-choice", "topicId": "pronomen", "skillTags": ["pronomen.reflexiv"], "difficulty": 2,
+    "prompt": "Was kennzeichnet ein Reflexivpronomen?",
+    "explanation": "Es verweist auf das Subjekt zurück: Er verletzt sich – Täter und Betroffener sind dieselbe Person.",
+    "options": [
+      { "id": "a", "text": "Es verweist auf das Subjekt zurück" },
+      { "id": "b", "text": "Es zeigt Besitz an" },
+      { "id": "c", "text": "Es leitet eine Frage ein" }],
+    "correctOptionId": "a" },
+
+  { "id": "pronomen-024", "type": "multiple-choice", "topicId": "pronomen", "skillTags": ["pronomen.reflexiv"], "difficulty": 3,
+    "prompt": "„Er kauft sich ein Buch.“ – In welchem Fall steht „sich“?",
+    "explanation": "Im Dativ: Wem kauft er ein Buch? – sich. „ein Buch“ ist das Akkusativobjekt. In „Er wäscht sich.“ stünde „sich“ dagegen im Akkusativ.",
+    "options": [{ "id": "a", "text": "Akkusativ" }, { "id": "b", "text": "Dativ" }, { "id": "c", "text": "Genitiv" }],
+    "correctOptionId": "b" },
+
+  { "id": "pronomen-025", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.interrogativ"], "difficulty": 2,
+    "prompt": "Setze das richtige Fragepronomen ein.",
+    "explanation": "„sehen“ fordert den Akkusativ, gefragt wird also mit „Wen?“. „Wer?“ wäre Nominativ, „Wem?“ Dativ.",
+    "segments": ["", "hast du gesehen?"], "options": ["Wer", "Wen", "Wem"], "solution": [1] },
+
+  { "id": "pronomen-026", "type": "multiple-choice", "topicId": "pronomen", "skillTags": ["pronomen.interrogativ"], "difficulty": 1,
+    "prompt": "Welches Wort ist ein Interrogativpronomen?",
+    "explanation": "„wessen“ fragt nach dem Besitzer und steht im Genitiv. Interrogativpronomen sind die Fragepronomen: wer, wen, wem, wessen, was, welcher.",
+    "options": [{ "id": "a", "text": "jener" }, { "id": "b", "text": "wessen" }, { "id": "c", "text": "niemand" }],
+    "correctOptionId": "b" },
+
+  { "id": "pronomen-027", "type": "multiple-choice", "topicId": "pronomen", "skillTags": ["pronomen.interrogativ"], "difficulty": 2,
+    "prompt": "„Wem gehört das?“ – Wonach fragt „Wem“?",
+    "explanation": "Nach dem Dativ. „gehören“ fordert den Dativ: Das gehört mir.",
+    "options": [{ "id": "a", "text": "Nach dem Dativ" }, { "id": "b", "text": "Nach dem Akkusativ" }, { "id": "c", "text": "Nach dem Genitiv" }],
+    "correctOptionId": "a" },
+
+  { "id": "pronomen-028", "type": "cloze-tiles", "topicId": "pronomen", "skillTags": ["pronomen.indefinit"], "difficulty": 2,
+    "prompt": "Setze das richtige Indefinitpronomen ein.",
+    "explanation": "„Jemand“ bezeichnet eine unbestimmte Person. „Wer“ würde eine Frage einleiten.",
+    "segments": ["", "hat die Tür offen gelassen."], "options": ["Jemand", "Wer", "Sich"], "solution": [0] },
+
+  { "id": "pronomen-029", "type": "multiple-choice", "topicId": "pronomen", "skillTags": ["pronomen.indefinit"], "difficulty": 2,
+    "prompt": "Welches Wort ist ein Indefinitpronomen?",
+    "explanation": "„man“ steht für eine unbestimmte Person: Man weiß nie. Nicht zu verwechseln mit „Mann“ – das ist ein Nomen.",
+    "options": [{ "id": "a", "text": "man" }, { "id": "b", "text": "dieser" }, { "id": "c", "text": "wer" }],
+    "correctOptionId": "a" },
+
+  { "id": "pronomen-030", "type": "tap-classify", "topicId": "pronomen", "skillTags": ["pronomen.indefinit"], "difficulty": 2,
+    "prompt": "Klicke alle Indefinitpronomen an.",
+    "explanation": "„Niemand“ und „etwas“ bezeichnen unbestimmte Personen oder Dinge – man weiß nicht, wer oder was gemeint ist.",
+    "tokens": ["Niemand", "weiß", "etwas", "."],
+    "categories": [{ "id": "indefinit", "label": "Indefinitpronomen" }],
+    "solution": [{ "tokenIndex": 0, "categoryId": "indefinit" }, { "tokenIndex": 2, "categoryId": "indefinit" }] }
+]

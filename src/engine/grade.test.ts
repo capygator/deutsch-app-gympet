@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type {
+  ClozeTilesExercise,
   MultipleChoiceExercise,
   TapClassifyExercise,
   TransformTilesExercise,
@@ -183,5 +184,57 @@ describe("grade bei transform-tiles", () => {
     const result = grade(transform, { type: "transform-tiles", order: [] });
     if (result.type !== "transform-tiles") throw new Error("falscher Ergebnistyp");
     expect(result.solutionText).toBe("Er ist nach Hause gegangen");
+  });
+});
+
+const cloze: ClozeTilesExercise = {
+  id: "pronomen-cl-test",
+  type: "cloze-tiles",
+  topicId: "pronomen",
+  skillTags: ["pronomen.personal"],
+  difficulty: 2,
+  prompt: "Setze das richtige Personalpronomen ein.",
+  explanation: "Nach „sehen“ steht der Akkusativ: ihn.",
+  segments: ["Ich sehe", "."],
+  options: ["er", "ihn", "ihm"],
+  solution: [1],
+};
+
+describe("grade bei cloze-tiles", () => {
+  it("erkennt die richtige Kachel", () => {
+    const result = grade(cloze, { type: "cloze-tiles", filled: [1] });
+    expect(result.correct).toBe(true);
+  });
+
+  it("erkennt den falschen Kasus", () => {
+    const result = grade(cloze, { type: "cloze-tiles", filled: [2] });
+    if (result.type !== "cloze-tiles") throw new Error("falscher Ergebnistyp");
+    expect(result.correct).toBe(false);
+    expect(result.wrongGaps).toEqual([0]);
+  });
+
+  it("wertet eine leere Lücke als falsch", () => {
+    const result = grade(cloze, { type: "cloze-tiles", filled: [null] });
+    expect(result.correct).toBe(false);
+  });
+
+  it("nennt das richtige Wort im Ergebnis", () => {
+    const result = grade(cloze, { type: "cloze-tiles", filled: [null] });
+    if (result.type !== "cloze-tiles") throw new Error("falscher Ergebnistyp");
+    expect(result.solutionTexts).toEqual(["ihn"]);
+  });
+
+  it("meldet bei mehreren Lücken nur die falschen", () => {
+    const zwei: ClozeTilesExercise = {
+      ...cloze,
+      id: "pronomen-cl-zwei",
+      segments: ["", "sieht", "."],
+      options: ["Er", "ihn", "Ihm"],
+      solution: [0, 1],
+    };
+
+    const result = grade(zwei, { type: "cloze-tiles", filled: [0, 2] });
+    if (result.type !== "cloze-tiles") throw new Error("falscher Ergebnistyp");
+    expect(result.wrongGaps).toEqual([1]);
   });
 });

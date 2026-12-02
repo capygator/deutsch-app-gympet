@@ -97,10 +97,26 @@ export const transformTilesExerciseSchema = z.object({
   solution: z.array(z.number().int().nonnegative()).min(2),
 });
 
+export const clozeTilesExerciseSchema = z.object({
+  ...exerciseBase,
+  type: z.literal("cloze-tiles"),
+  /**
+   * Satzteile. Zwischen je zwei Teilen liegt eine Lücke, es gibt also immer
+   * genau ein Segment mehr als Lücken. Leere Segmente sind erlaubt, damit eine
+   * Lücke auch am Satzanfang stehen kann.
+   */
+  segments: z.array(z.string()).min(2),
+  /** Gemeinsamer Vorrat für alle Lücken, mit Ablenkung. */
+  options: z.array(z.string().min(1)).min(2),
+  /** Index der richtigen Kachel je Lücke, in Reihenfolge der Lücken. */
+  solution: z.array(z.number().int().nonnegative()).min(1),
+});
+
 export const exerciseSchema = z.discriminatedUnion("type", [
   multipleChoiceExerciseSchema,
   tapClassifyExerciseSchema,
   transformTilesExerciseSchema,
+  clozeTilesExerciseSchema,
 ]);
 
 export const exerciseBankSchema = z.array(exerciseSchema);
@@ -108,5 +124,6 @@ export const exerciseBankSchema = z.array(exerciseSchema);
 export type MultipleChoiceExercise = z.infer<typeof multipleChoiceExerciseSchema>;
 export type TapClassifyExercise = z.infer<typeof tapClassifyExerciseSchema>;
 export type TransformTilesExercise = z.infer<typeof transformTilesExerciseSchema>;
+export type ClozeTilesExercise = z.infer<typeof clozeTilesExerciseSchema>;
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type ExerciseType = Exercise["type"];

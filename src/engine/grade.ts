@@ -30,7 +30,17 @@ export type TransformTilesAnswer = {
   order: number[];
 };
 
-export type Answer = MultipleChoiceAnswer | TapClassifyAnswer | TransformTilesAnswer;
+export type ClozeTilesAnswer = {
+  type: "cloze-tiles";
+  /** Gewählte Kachel je Lücke; null bedeutet: noch leer. */
+  filled: (number | null)[];
+};
+
+export type Answer =
+  | MultipleChoiceAnswer
+  | TapClassifyAnswer
+  | TransformTilesAnswer
+  | ClozeTilesAnswer;
 
 export type MultipleChoiceResult = {
   type: "multiple-choice";
@@ -54,7 +64,20 @@ export type TransformTilesResult = {
   solutionText: string;
 };
 
-export type GradeResult = MultipleChoiceResult | TapClassifyResult | TransformTilesResult;
+export type ClozeTilesResult = {
+  type: "cloze-tiles";
+  correct: boolean;
+  /** Lücken, die falsch oder leer geblieben sind. */
+  wrongGaps: number[];
+  /** Die richtigen Wörter je Lücke, für die Rückmeldung. */
+  solutionTexts: string[];
+};
+
+export type GradeResult =
+  | MultipleChoiceResult
+  | TapClassifyResult
+  | TransformTilesResult
+  | ClozeTilesResult;
 
 export function grade(exercise: Exercise, answer: Answer): GradeResult {
   if (exercise.type !== answer.type) {
@@ -117,6 +140,20 @@ export function grade(exercise: Exercise, answer: Answer): GradeResult {
         .map((index) => exercise.tiles[index] ?? "")
         .join(" ")
         .trim(),
+    };
+  }
+
+  if (exercise.type === "cloze-tiles" && answer.type === "cloze-tiles") {
+    const wrongGaps: number[] = [];
+    exercise.solution.forEach((richtig, luecke) => {
+      if (answer.filled[luecke] !== richtig) wrongGaps.push(luecke);
+    });
+
+    return {
+      type: "cloze-tiles",
+      correct: wrongGaps.length === 0,
+      wrongGaps,
+      solutionTexts: exercise.solution.map((index) => exercise.options[index] ?? ""),
     };
   }
 

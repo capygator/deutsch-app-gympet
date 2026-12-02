@@ -183,5 +183,28 @@ function checkExercise(exercise: Exercise): ContentProblem[] {
     }
   }
 
+  if (exercise.type === "cloze-tiles") {
+    if (exercise.segments.length !== exercise.solution.length + 1) {
+      at(
+        `${exercise.solution.length} Lücken brauchen ${exercise.solution.length + 1} Satzteile, es sind ${exercise.segments.length}`
+      );
+    }
+
+    for (const index of exercise.solution) {
+      if (index >= exercise.options.length) {
+        at(`solution verweist auf Kachel ${index}, es gibt nur ${exercise.options.length}`);
+      }
+    }
+
+    if (exercise.options.length <= exercise.solution.length) {
+      at("keine überzählige Kachel - die Aufgabe hat keine echte Entscheidung");
+    }
+
+    const texte = exercise.options.map((text) => normalizeAnswerText(text));
+    if (new Set(texte).size !== texte.length) {
+      at("zwei Kacheln sind textgleich, die Lösung wäre mehrdeutig");
+    }
+  }
+
   return problems;
 }

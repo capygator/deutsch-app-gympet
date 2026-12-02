@@ -23,12 +23,14 @@ import type { BossEffect } from "@/progress/boss";
 import { useGame } from "@/progress/gameContext";
 import { MultipleChoiceView } from "@/ui/exercises/MultipleChoiceView";
 import { TapClassifyView } from "@/ui/exercises/TapClassifyView";
+import { ClozeTilesView } from "@/ui/exercises/ClozeTilesView";
 import { TransformTilesView } from "@/ui/exercises/TransformTilesView";
 
 type Draft =
   | { type: "tap-classify"; assignments: TokenAssignment[] }
   | { type: "multiple-choice"; optionId: string | null }
-  | { type: "transform-tiles"; order: number[] };
+  | { type: "transform-tiles"; order: number[] }
+  | { type: "cloze-tiles"; filled: (number | null)[] };
 
 function emptyDraft(exercise: Exercise): Draft {
   switch (exercise.type) {
@@ -38,6 +40,8 @@ function emptyDraft(exercise: Exercise): Draft {
       return { type: "multiple-choice", optionId: null };
     case "transform-tiles":
       return { type: "transform-tiles", order: [] };
+    case "cloze-tiles":
+      return { type: "cloze-tiles", filled: exercise.solution.map(() => null) };
   }
 }
 
@@ -105,7 +109,9 @@ function Kampf({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
       ? current.optionId !== null
       : current.type === "tap-classify"
         ? current.assignments.length > 0
-        : current.order.length > 0);
+        : current.type === "transform-tiles"
+          ? current.order.length > 0
+          : current.filled.every((wert) => wert !== null));
 
   const check = () => {
     if (!exercise || !current || result) return;
@@ -115,7 +121,9 @@ function Kampf({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
         ? { type: "multiple-choice", optionId: current.optionId }
         : current.type === "tap-classify"
           ? { type: "tap-classify", assignments: current.assignments }
-          : { type: "transform-tiles", order: current.order };
+          : current.type === "transform-tiles"
+            ? { type: "transform-tiles", order: current.order }
+            : { type: "cloze-tiles", filled: current.filled };
 
     const graded = grade(exercise, given);
     setResult(graded);
@@ -222,6 +230,15 @@ function Kampf({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
             order={current.order}
             onOrderChange={(order) => setDraft({ type: "transform-tiles", order })}
             result={result?.type === "transform-tiles" ? result : null}
+            disabled={result !== null}
+          />
+        ) : exercise.type === "cloze-tiles" && current.type === "cloze-tiles" ? (
+          <ClozeTilesView
+            key={exercise.id}
+            exercise={exercise}
+            filled={current.filled}
+            onFilledChange={(filled) => setDraft({ type: "cloze-tiles", filled })}
+            result={result?.type === "cloze-tiles" ? result : null}
             disabled={result !== null}
           />
         ) : null}

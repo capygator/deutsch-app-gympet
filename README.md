@@ -33,7 +33,7 @@ Erklärung – dort passiert das eigentliche Lernen, nicht beim Anklicken.
 | 1 | Wortarten-Wald | Nomen, Verb, Artikel, Adjektiv, Präposition, Konjunktion, Adverb | 30 Aufgaben |
 | 2 | Kasus-Katakomben | Nominativ, Genitiv, Dativ, Akkusativ, Wechselpräpositionen | 30 Aufgaben |
 | 3 | Zeitformen-Zitadelle | Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I | 30 Aufgaben + 176 erzeugte |
-| 4 | Pronomen-Pfad | Personal-, Possessiv-, Demonstrativ-, Relativ-, Reflexiv-, Interrogativ-, Indefinitpronomen | geplant |
+| 4 | Pronomen-Pfad | Personal-, Possessiv-, Demonstrativ-, Relativ-, Reflexiv-, Interrogativ-, Indefinitpronomen | 30 Aufgaben |
 | 5 | Satzglied-Steppe | Subjekt, Akkusativobjekt, adverbiale Bestimmungen | geplant |
 | 6 | Adverbien-Abgrund | Adverbarten, Abgrenzung zum Adjektiv | geplant |
 | 7 | Passiv-Palast | Vorgangspassiv, Umformung Aktiv ↔ Passiv | geplant |
@@ -106,12 +106,12 @@ getestet. Wer hier mitarbeiten will, findet die Hausregeln in
 
 ## Stand
 
-Spielbar sind die Regionen 1 bis 3. Das Spielgerüst steht vollständig: Karte,
+Spielbar sind die Regionen 1 bis 4. Das Spielgerüst steht vollständig: Karte,
 Bestenliste, Helden-Screen, Truhen, Boss-Kämpfe und Tagesquest.
 
-Es fehlen die Inhalte der Regionen 4 bis 7 — dafür braucht es noch zwei weitere
-Aufgabentypen (Lückentext mit Auswahlkacheln, Sortieren in Kategorien) — sowie
-eine Elternansicht mit Fortschritt und Fehlerschwerpunkten.
+Es fehlen die Inhalte der Regionen 5 bis 7 — für die Adverbien braucht es noch
+einen Aufgabentyp zum Sortieren in Kategorien — sowie eine Elternansicht mit
+Fortschritt und Fehlerschwerpunkten.
 
 ## Lizenz
 
