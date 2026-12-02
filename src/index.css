@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* Nur die lateinischen Subsets: Die App ist deutschsprachig, kyrillische,
+   griechische und vietnamesische Schnitte wären reiner Ballast. */
+@import "@fontsource/anton/latin-400.css";
+@import "@fontsource/fira-sans/latin-400.css";
+@import "@fontsource/fira-sans/latin-500.css";
+@import "@fontsource/fira-sans/latin-600.css";
+@import "@fontsource/fira-sans/latin-700.css";
+
+@theme {
+  /* Anzeige: laute, kondensierte Versalien für Regionen, Level, Ergebnisse. */
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  /* Text: humanistisch, saubere Umlaute, freundlich ohne kindlich. */
+  --font-sans: "Fira Sans", system-ui, sans-serif;
+
+  /* Indigo-Dämmerung statt Schwarz: die Welt der Heldenreise. */
+  --color-nacht: #171331;
+  --color-nacht-tief: #0d0a1f;
+  --color-stein: #241e49;
+  --color-stein-hell: #322a63;
+  --color-pergament: #f2e8d5;
+  --color-pergament-matt: #b6adc9;
+
+  /* Messing ist der Struktur-Akzent: Level, XP, Rahmen. */
+  --color-messing: #e0a33e;
+  --color-messing-glut: #c77a22;
+
+  --color-treffer: #7be495;
+  --color-daneben: #ff6b6b;
+
+  /* Feste Farben je Wortart - das Kind lernt die Zuordnung mit. */
+  --color-wortart-nomen: #4fc3f7;
+  --color-wortart-verb: #ff7a59;
+  --color-wortart-artikel: #c792ea;
+  --color-wortart-adjektiv: #7be495;
+  --color-wortart-praeposition: #ffd166;
+  --color-wortart-konjunktion: #f26da8;
+  --color-wortart-adverb: #63e0d0;
+  --color-wortart-pronomen: #b9a6ff;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, #2a2159 0%, transparent 60%),
+    var(--color-nacht);
+  color: var(--color-pergament);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Panzerplatte: gekerbte Ecken statt Rundungen. Das Motiv der ganzen App. */
+.platte {
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+.platte-klein {
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+.hexagon {
+  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-messing);
+  outline-offset: 2px;
+}
+
+@keyframes stempel {
+  0% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.94);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes wackeln {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.anim-stempel {
+  animation: stempel 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.anim-wackeln {
+  animation: wackeln 260ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-stempel,
+  .anim-wackeln {
+    animation: none;
+  }
+}

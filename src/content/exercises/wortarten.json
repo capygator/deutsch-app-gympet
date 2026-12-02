@@ -1,0 +1,504 @@
+[
+  {
+    "id": "wortarten-001",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.nomen"],
+    "difficulty": 1,
+    "prompt": "Klicke alle Nomen an.",
+    "hint": "Nomen schreibt man groß und kann einen Artikel davor setzen.",
+    "explanation": "„Hund“ und „Garten“ sind Nomen: Sie bezeichnen Lebewesen oder Dinge, werden großgeschrieben und haben ein festes Genus (der Hund, der Garten).",
+    "tokens": ["Der", "Hund", "schläft", "im", "Garten", "."],
+    "categories": [{ "id": "nomen", "label": "Nomen" }],
+    "solution": [
+      { "tokenIndex": 1, "categoryId": "nomen" },
+      { "tokenIndex": 4, "categoryId": "nomen" }
+    ]
+  },
+  {
+    "id": "wortarten-002",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.verb"],
+    "difficulty": 1,
+    "prompt": "Klicke das Verb an.",
+    "hint": "Das Verb sagt, was jemand tut oder was geschieht.",
+    "explanation": "„liest“ ist das Verb. Verben werden konjugiert: ich lese, du liest, sie liest.",
+    "tokens": ["Lara", "liest", "ein", "spannendes", "Buch", "."],
+    "categories": [{ "id": "verb", "label": "Verb" }],
+    "solution": [{ "tokenIndex": 1, "categoryId": "verb" }]
+  },
+  {
+    "id": "wortarten-003",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.artikel"],
+    "difficulty": 1,
+    "prompt": "Klicke alle Artikel an.",
+    "hint": "Artikel stehen vor einem Nomen und begleiten es.",
+    "explanation": "„Die“ ist ein bestimmter Artikel, „einem“ ein unbestimmter. Artikel zeigen Genus, Kasus und Numerus des Nomens an.",
+    "tokens": ["Die", "Katze", "sitzt", "auf", "einem", "Dach", "."],
+    "categories": [{ "id": "artikel", "label": "Artikel" }],
+    "solution": [
+      { "tokenIndex": 0, "categoryId": "artikel" },
+      { "tokenIndex": 4, "categoryId": "artikel" }
+    ]
+  },
+  {
+    "id": "wortarten-004",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.adjektiv"],
+    "difficulty": 1,
+    "prompt": "Klicke alle Adjektive an.",
+    "hint": "Adjektive sagen, wie etwas ist, und stehen hier direkt vor einem Nomen.",
+    "explanation": "„kleine“ und „heißes“ sind Adjektive. Sie sind dekliniert (kleine, kleiner, kleines) und lassen sich steigern.",
+    "tokens": ["Der", "kleine", "Drache", "spuckt", "heißes", "Feuer", "."],
+    "categories": [{ "id": "adjektiv", "label": "Adjektiv" }],
+    "solution": [
+      { "tokenIndex": 1, "categoryId": "adjektiv" },
+      { "tokenIndex": 4, "categoryId": "adjektiv" }
+    ]
+  },
+  {
+    "id": "wortarten-005",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.praeposition"],
+    "difficulty": 1,
+    "prompt": "Klicke die Präposition an.",
+    "hint": "Präpositionen stehen vor einer Wortgruppe und bestimmen deren Fall.",
+    "explanation": "„unter“ ist eine Präposition. Sie fordert hier den Akkusativ: unter das Sofa (Wohin?).",
+    "tokens": ["Der", "Ball", "rollt", "unter", "das", "Sofa", "."],
+    "categories": [{ "id": "praeposition", "label": "Präposition" }],
+    "solution": [{ "tokenIndex": 3, "categoryId": "praeposition" }]
+  },
+  {
+    "id": "wortarten-006",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.konjunktion"],
+    "difficulty": 1,
+    "prompt": "Klicke die Konjunktion an.",
+    "hint": "Konjunktionen verbinden Wörter, Wortgruppen oder ganze Sätze.",
+    "explanation": "„und“ ist eine Konjunktion. Sie verbindet zwei gleichrangige Hauptsätze.",
+    "tokens": ["Tim", "spielt", "Fußball", "und", "Mia", "schwimmt", "."],
+    "categories": [{ "id": "konjunktion", "label": "Konjunktion" }],
+    "solution": [{ "tokenIndex": 3, "categoryId": "konjunktion" }]
+  },
+  {
+    "id": "wortarten-007",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.adverb"],
+    "difficulty": 1,
+    "prompt": "Klicke alle Adverbien an.",
+    "hint": "Adverbien sind unveränderlich: man kann sie nicht deklinieren.",
+    "explanation": "„Gestern“ (Zeit) und „hier“ (Ort) sind Adverbien. Sie bekommen nie eine Endung.",
+    "tokens": ["Gestern", "war", "der", "Held", "hier", "."],
+    "categories": [{ "id": "adverb", "label": "Adverb" }],
+    "solution": [
+      { "tokenIndex": 0, "categoryId": "adverb" },
+      { "tokenIndex": 4, "categoryId": "adverb" }
+    ]
+  },
+  {
+    "id": "wortarten-008",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.pronomen"],
+    "difficulty": 1,
+    "prompt": "Klicke alle Pronomen an.",
+    "hint": "Pronomen stehen anstelle eines Nomens.",
+    "explanation": "„Er“ und „ihm“ sind Personalpronomen. Sie ersetzen Nomen, die vorher schon genannt wurden.",
+    "tokens": ["Er", "gibt", "ihm", "den", "Schlüssel", "."],
+    "categories": [{ "id": "pronomen", "label": "Pronomen" }],
+    "solution": [
+      { "tokenIndex": 0, "categoryId": "pronomen" },
+      { "tokenIndex": 2, "categoryId": "pronomen" }
+    ]
+  },
+  {
+    "id": "wortarten-009",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.nomen", "wortart.verb"],
+    "difficulty": 2,
+    "prompt": "Ordne Nomen und Verb zu.",
+    "explanation": "„Ritter“ und „Burg“ sind Nomen, „verteidigen“ ist das Verb. Die Artikel „Die“ und „die“ gehören nicht dazu.",
+    "tokens": ["Die", "Ritter", "verteidigen", "die", "Burg", "."],
+    "categories": [
+      { "id": "nomen", "label": "Nomen" },
+      { "id": "verb", "label": "Verb" }
+    ],
+    "solution": [
+      { "tokenIndex": 1, "categoryId": "nomen" },
+      { "tokenIndex": 2, "categoryId": "verb" },
+      { "tokenIndex": 4, "categoryId": "nomen" }
+    ]
+  },
+  {
+    "id": "wortarten-010",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.artikel", "wortart.adjektiv", "wortart.nomen"],
+    "difficulty": 2,
+    "prompt": "Ordne Artikel, Adjektiv und Nomen zu.",
+    "hint": "In der Wortgruppe steht erst der Artikel, dann das Adjektiv, dann das Nomen.",
+    "explanation": "Beide Wortgruppen sind gleich gebaut: Artikel („Ein“, „einen“), Adjektiv („alter“, „grünen“), Nomen („Zauberer“, „Trank“). Das Verb „braut“ gehört in keine der drei Kategorien.",
+    "tokens": ["Ein", "alter", "Zauberer", "braut", "einen", "grünen", "Trank", "."],
+    "categories": [
+      { "id": "artikel", "label": "Artikel" },
+      { "id": "adjektiv", "label": "Adjektiv" },
+      { "id": "nomen", "label": "Nomen" }
+    ],
+    "solution": [
+      { "tokenIndex": 0, "categoryId": "artikel" },
+      { "tokenIndex": 1, "categoryId": "adjektiv" },
+      { "tokenIndex": 2, "categoryId": "nomen" },
+      { "tokenIndex": 4, "categoryId": "artikel" },
+      { "tokenIndex": 5, "categoryId": "adjektiv" },
+      { "tokenIndex": 6, "categoryId": "nomen" }
+    ]
+  },
+  {
+    "id": "wortarten-011",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.praeposition", "wortart.konjunktion"],
+    "difficulty": 2,
+    "prompt": "Ordne Präposition und Konjunktion zu.",
+    "hint": "Eine Präposition steht vor einer Wortgruppe, eine Konjunktion verbindet Sätze.",
+    "explanation": "„vor“ ist eine Präposition (vor dem Tor), „aber“ eine Konjunktion, die zwei Hauptsätze verbindet. „niemand“ ist dagegen ein Indefinitpronomen.",
+    "tokens": ["Wir", "warten", "vor", "dem", "Tor", ",", "aber", "niemand", "kommt", "."],
+    "categories": [
+      { "id": "praeposition", "label": "Präposition" },
+      { "id": "konjunktion", "label": "Konjunktion" }
+    ],
+    "solution": [
+      { "tokenIndex": 2, "categoryId": "praeposition" },
+      { "tokenIndex": 6, "categoryId": "konjunktion" }
+    ]
+  },
+  {
+    "id": "wortarten-012",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.adverb", "wortart.adjektiv"],
+    "difficulty": 2,
+    "prompt": "Ordne Adverb und Adjektiv zu.",
+    "hint": "Das Adjektiv hat eine Endung und gehört zum Nomen. Das Adverb ist unveränderlich.",
+    "explanation": "„Heute“ ist ein Adverb: unveränderlich, ohne Endung. „schweren“ ist ein Adjektiv: Es ist dekliniert und gehört zum Nomen „Rucksack“.",
+    "tokens": ["Heute", "trägt", "der", "Zwerg", "einen", "schweren", "Rucksack", "."],
+    "categories": [
+      { "id": "adverb", "label": "Adverb" },
+      { "id": "adjektiv", "label": "Adjektiv" }
+    ],
+    "solution": [
+      { "tokenIndex": 0, "categoryId": "adverb" },
+      { "tokenIndex": 5, "categoryId": "adjektiv" }
+    ]
+  },
+  {
+    "id": "wortarten-013",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.pronomen", "wortart.verb"],
+    "difficulty": 2,
+    "prompt": "Ordne Pronomen und Verb zu.",
+    "explanation": "„Sie“ und „ihn“ sind Personalpronomen, „findet“ ist das Verb. „der“ vor „Höhle“ ist ein Artikel, kein Pronomen.",
+    "tokens": ["Sie", "findet", "ihn", "in", "der", "Höhle", "."],
+    "categories": [
+      { "id": "pronomen", "label": "Pronomen" },
+      { "id": "verb", "label": "Verb" }
+    ],
+    "solution": [
+      { "tokenIndex": 0, "categoryId": "pronomen" },
+      { "tokenIndex": 1, "categoryId": "verb" },
+      { "tokenIndex": 2, "categoryId": "pronomen" }
+    ]
+  },
+  {
+    "id": "wortarten-014",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.praeposition", "wortart.nomen"],
+    "difficulty": 2,
+    "prompt": "Ordne Präpositionen und Nomen zu.",
+    "explanation": "„Nach“ und „neben“ sind Präpositionen, „Kampf“, „Krieger“ und „Feuer“ sind Nomen.",
+    "tokens": ["Nach", "dem", "Kampf", "ruht", "der", "Krieger", "neben", "dem", "Feuer", "."],
+    "categories": [
+      { "id": "praeposition", "label": "Präposition" },
+      { "id": "nomen", "label": "Nomen" }
+    ],
+    "solution": [
+      { "tokenIndex": 0, "categoryId": "praeposition" },
+      { "tokenIndex": 2, "categoryId": "nomen" },
+      { "tokenIndex": 5, "categoryId": "nomen" },
+      { "tokenIndex": 6, "categoryId": "praeposition" },
+      { "tokenIndex": 8, "categoryId": "nomen" }
+    ]
+  },
+  {
+    "id": "wortarten-015",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.konjunktion"],
+    "difficulty": 2,
+    "prompt": "Klicke die Konjunktion an.",
+    "hint": "Achte darauf, wo das Verb steht.",
+    "explanation": "„weil“ ist eine unterordnende Konjunktion. Sie schickt das Verb „bedroht“ an das Satzende – daran erkennst du einen Nebensatz.",
+    "tokens": ["Der", "Held", "kämpft", ",", "weil", "der", "Drache", "das", "Dorf", "bedroht", "."],
+    "categories": [{ "id": "konjunktion", "label": "Konjunktion" }],
+    "solution": [{ "tokenIndex": 4, "categoryId": "konjunktion" }]
+  },
+  {
+    "id": "wortarten-016",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": [
+      "wortart.adjektiv",
+      "wortart.nomen",
+      "wortart.verb",
+      "wortart.praeposition"
+    ],
+    "difficulty": 3,
+    "prompt": "Ordne Adjektiv, Nomen, Verb und Präposition zu.",
+    "hint": "Die Artikel „Der“ und „die“ bleiben übrig – sie gehören in keine der vier Kategorien.",
+    "explanation": "Adjektiv: „tapfere“. Nomen: „Held“, „Angst“, „Schlacht“. Verb: „zieht“. Präpositionen: „ohne“ (Akkusativ) und „in“. Die Artikel gehören zu keiner der vier Kategorien.",
+    "tokens": ["Der", "tapfere", "Held", "zieht", "ohne", "Angst", "in", "die", "Schlacht", "."],
+    "categories": [
+      { "id": "adjektiv", "label": "Adjektiv" },
+      { "id": "nomen", "label": "Nomen" },
+      { "id": "verb", "label": "Verb" },
+      { "id": "praeposition", "label": "Präposition" }
+    ],
+    "solution": [
+      { "tokenIndex": 1, "categoryId": "adjektiv" },
+      { "tokenIndex": 2, "categoryId": "nomen" },
+      { "tokenIndex": 3, "categoryId": "verb" },
+      { "tokenIndex": 4, "categoryId": "praeposition" },
+      { "tokenIndex": 5, "categoryId": "nomen" },
+      { "tokenIndex": 6, "categoryId": "praeposition" },
+      { "tokenIndex": 8, "categoryId": "nomen" }
+    ]
+  },
+  {
+    "id": "wortarten-017",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.adverb", "wortart.pronomen", "wortart.konjunktion"],
+    "difficulty": 3,
+    "prompt": "Ordne Adverb, Pronomen und Konjunktion zu.",
+    "explanation": "Adverbien: „Dort“ (Ort) und „heute“ (Zeit). Pronomen: „niemand“ (Indefinitpronomen) und „sie“ (Personalpronomen). Konjunktion: „aber“.",
+    "tokens": ["Dort", "wartet", "niemand", ",", "aber", "heute", "kommt", "sie", "."],
+    "categories": [
+      { "id": "adverb", "label": "Adverb" },
+      { "id": "pronomen", "label": "Pronomen" },
+      { "id": "konjunktion", "label": "Konjunktion" }
+    ],
+    "solution": [
+      { "tokenIndex": 0, "categoryId": "adverb" },
+      { "tokenIndex": 2, "categoryId": "pronomen" },
+      { "tokenIndex": 4, "categoryId": "konjunktion" },
+      { "tokenIndex": 5, "categoryId": "adverb" },
+      { "tokenIndex": 7, "categoryId": "pronomen" }
+    ]
+  },
+  {
+    "id": "wortarten-018",
+    "type": "tap-classify",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.nomen"],
+    "difficulty": 3,
+    "prompt": "Klicke alle Nomen an.",
+    "hint": "Ein Artikel kann aus einem Verb ein Nomen machen.",
+    "explanation": "„Laufen“ ist hier ein Nomen: Der Artikel „Das“ macht aus dem Verb ein Nomen (Substantivierung). „Spaß“ ist ebenfalls ein Nomen. Das Verb des Satzes ist „macht“.",
+    "tokens": ["Das", "Laufen", "macht", "Spaß", "."],
+    "categories": [{ "id": "nomen", "label": "Nomen" }],
+    "solution": [
+      { "tokenIndex": 1, "categoryId": "nomen" },
+      { "tokenIndex": 3, "categoryId": "nomen" }
+    ]
+  },
+  {
+    "id": "wortarten-019",
+    "type": "multiple-choice",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.adverb"],
+    "difficulty": 1,
+    "prompt": "Welche Wortart ist „gestern“?",
+    "explanation": "„gestern“ ist ein Adverb der Zeit. Adverbien sind unveränderlich: Sie bekommen keine Endung und stehen nicht beim Nomen.",
+    "options": [
+      { "id": "a", "text": "Adjektiv" },
+      { "id": "b", "text": "Adverb" },
+      { "id": "c", "text": "Präposition" }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "wortarten-020",
+    "type": "multiple-choice",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.konjunktion"],
+    "difficulty": 1,
+    "prompt": "Welche Wortart ist „weil“?",
+    "explanation": "„weil“ ist eine Konjunktion. Sie leitet einen Nebensatz ein, in dem das Verb am Ende steht: Ich bleibe, weil es regnet.",
+    "options": [
+      { "id": "a", "text": "Präposition" },
+      { "id": "b", "text": "Adverb" },
+      { "id": "c", "text": "Konjunktion" }
+    ],
+    "correctOptionId": "c"
+  },
+  {
+    "id": "wortarten-021",
+    "type": "multiple-choice",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.praeposition"],
+    "difficulty": 1,
+    "prompt": "Welche Wortart ist „wegen“?",
+    "explanation": "„wegen“ ist eine Präposition und fordert den Genitiv: wegen des Regens.",
+    "options": [
+      { "id": "a", "text": "Konjunktion" },
+      { "id": "b", "text": "Präposition" },
+      { "id": "c", "text": "Adverb" }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "wortarten-022",
+    "type": "multiple-choice",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.nomen"],
+    "difficulty": 2,
+    "prompt": "Woran erkennst du ein Nomen am sichersten?",
+    "explanation": "Die Artikelprobe ist der sicherste Test: Vor ein Nomen passt ein Artikel, und es hat ein festes Genus. Großschreibung allein reicht nicht – auch das erste Wort im Satz wird großgeschrieben.",
+    "options": [
+      { "id": "a", "text": "Man kann einen Artikel davorsetzen, und es hat ein festes Genus." },
+      { "id": "b", "text": "Es lässt sich steigern." },
+      { "id": "c", "text": "Es steht immer direkt vor dem Verb." }
+    ],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "wortarten-023",
+    "type": "multiple-choice",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.adjektiv"],
+    "difficulty": 2,
+    "prompt": "Welche Probe zeigt, dass ein Wort ein Adjektiv ist?",
+    "explanation": "Adjektive lassen sich beim Nomen deklinieren (ein schneller Läufer, einen schnellen Läufer) und meist steigern. Genau das kann ein Adverb nicht.",
+    "options": [
+      { "id": "a", "text": "Es steht immer am Satzanfang." },
+      { "id": "b", "text": "Es lässt sich beim Nomen deklinieren und meist steigern." },
+      { "id": "c", "text": "Es bleibt in jeder Form unverändert." }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "wortarten-024",
+    "type": "multiple-choice",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.artikel", "wortart.pronomen"],
+    "difficulty": 2,
+    "prompt": "In „Das Schwert glänzt.“ – welche Wortart ist „Das“?",
+    "explanation": "„Das“ steht direkt vor dem Nomen „Schwert“ und begleitet es: bestimmter Artikel. Stünde es allein („Das glänzt.“), wäre es ein Pronomen, weil es das Nomen ersetzt.",
+    "options": [
+      { "id": "a", "text": "bestimmter Artikel" },
+      { "id": "b", "text": "Personalpronomen" },
+      { "id": "c", "text": "Konjunktion" }
+    ],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "wortarten-025",
+    "type": "multiple-choice",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.verb"],
+    "difficulty": 2,
+    "prompt": "Wie lautet die Grundform (der Infinitiv) des Verbs in „Er rannte davon.“?",
+    "explanation": "Der Infinitiv ist „rennen“. „rannte“ ist die Präteritumform, „gerannt“ das Partizip II. Im Wörterbuch steht immer der Infinitiv.",
+    "options": [
+      { "id": "a", "text": "rannte" },
+      { "id": "b", "text": "gerannt" },
+      { "id": "c", "text": "rennen" }
+    ],
+    "correctOptionId": "c"
+  },
+  {
+    "id": "wortarten-026",
+    "type": "multiple-choice",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.praeposition"],
+    "difficulty": 2,
+    "prompt": "In welchem Satz steht eine Präposition?",
+    "explanation": "„hinter“ ist eine Präposition: Sie steht vor der Wortgruppe „der Schule“ und bestimmt deren Kasus. „aber“ ist eine Konjunktion, „morgen“ ein Adverb.",
+    "options": [
+      { "id": "a", "text": "Wir treffen uns, aber er kommt später." },
+      { "id": "b", "text": "Wir treffen uns hinter der Schule." },
+      { "id": "c", "text": "Wir treffen uns morgen." }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "wortarten-027",
+    "type": "multiple-choice",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.adverb", "wortart.konjunktion"],
+    "difficulty": 3,
+    "prompt": "In „Er kam zu spät, deshalb verpasste er den Bus.“ – welche Wortart ist „deshalb“?",
+    "explanation": "„deshalb“ ist ein Adverb (ein Konjunktionaladverb). Es zählt als Satzglied und besetzt Position 1 – deshalb steht das Verb „verpasste“ direkt dahinter. Eine echte Konjunktion wie „weil“ würde das Verb an das Satzende schicken.",
+    "options": [
+      { "id": "a", "text": "Adverb" },
+      { "id": "b", "text": "Konjunktion" },
+      { "id": "c", "text": "Präposition" }
+    ],
+    "correctOptionId": "a"
+  },
+  {
+    "id": "wortarten-028",
+    "type": "multiple-choice",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.pronomen"],
+    "difficulty": 3,
+    "prompt": "In „Wer hat das gesagt?“ – welche Wortart ist „Wer“?",
+    "explanation": "„Wer“ ist ein Interrogativpronomen (Fragepronomen). Es fragt nach einer Person und steht anstelle des Nomens – deshalb Pronomen, nicht Adverb.",
+    "options": [
+      { "id": "a", "text": "Adverb" },
+      { "id": "b", "text": "Interrogativpronomen" },
+      { "id": "c", "text": "Konjunktion" }
+    ],
+    "correctOptionId": "b"
+  },
+  {
+    "id": "wortarten-029",
+    "type": "multiple-choice",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.konjunktion"],
+    "difficulty": 3,
+    "prompt": "Nach welcher Konjunktion steht das Verb am Satzende?",
+    "explanation": "„dass“ ist eine unterordnende Konjunktion: Ich hoffe, dass du kommst. „und“ und „aber“ verbinden gleichrangig, das Verb bleibt an Position zwei.",
+    "options": [
+      { "id": "a", "text": "und" },
+      { "id": "b", "text": "aber" },
+      { "id": "c", "text": "dass" }
+    ],
+    "correctOptionId": "c"
+  },
+  {
+    "id": "wortarten-030",
+    "type": "multiple-choice",
+    "topicId": "wortarten",
+    "skillTags": ["wortart.nomen", "wortart.verb"],
+    "difficulty": 3,
+    "prompt": "Welcher Ausdruck enthält ein substantiviertes Verb (ein Verb, das zum Nomen geworden ist)?",
+    "explanation": "In „das Schwimmen“ macht der Artikel aus dem Verb ein Nomen – man schreibt es deshalb groß. „schwimmen“ ist der Infinitiv, „schwimmt“ eine konjugierte Verbform.",
+    "options": [
+      { "id": "a", "text": "schwimmen" },
+      { "id": "b", "text": "das Schwimmen" },
+      { "id": "c", "text": "schwimmt" }
+    ],
+    "correctOptionId": "b"
+  }
+]

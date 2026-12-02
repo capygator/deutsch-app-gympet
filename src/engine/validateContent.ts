@@ -1,0 +1,158 @@
+/**
+ * Content-Linter für die Aufgabenbank.
+ *
+ * Laeuft als Test, nicht zur Laufzeit. Er ist die Hauptabsicherung gegen das
+ * größte Risiko des Projekts: eine Aufgabe, die strukturell kaputt ist oder
+ * mehr als eine richtige Antwort zulässt.
+ */
+
+import { MIN_EXERCISES_PER_TOPIC, RAW_EXERCISE_BANK } from "@/content/bank";
+import { isPunctuationToken } from "@/content/tokens";
+import { exerciseBankSchema } from "@/content/schema";
+import type { Exercise } from "@/content/schema";
+import { TOPICS } from "@/content/topics";
+import type { TopicId } from "@/content/topics";
+
+export type ContentProblem = {
+  /** Aufgaben-ID oder Thema, damit der Fehler sofort auffindbar ist. */
+  where: string;
+  message: string;
+};
+
+/** Vergleichsform für Antworttexte: findet "Das Schwimmen." und "das schwimmen". */
+export function normalizeAnswerText(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[\s.,!?;:„“”"'»«]/g, "")
+    .trim();
+}
+
+export function validateContent(): ContentProblem[] {
+  const problems: ContentProblem[] = [];
+  const seenIds = new Set<string>();
+
+  for (const [topicId, raw] of Object.entries(RAW_EXERCISE_BANK)) {
+    const parsed = exerciseBankSchema.safeParse(raw);
+
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        problems.push({
+          where: `${topicId}[${issue.path.join(".")}]`,
+          message: issue.message,
+        });
+      }
+      continue;
+    }
+
+    const exercises = parsed.data;
+
+    if (exercises.length < MIN_EXERCISES_PER_TOPIC) {
+      problems.push({
+        where: topicId,
+        message: `nur ${exercises.length} Aufgaben, mindestens ${MIN_EXERCISES_PER_TOPIC} nötig`,
+      });
+    }
+
+    for (const exercise of exercises) {
+      if (seenIds.has(exercise.id)) {
+        problems.push({ where: exercise.id, message: "ID kommt mehrfach vor" });
+      }
+      seenIds.add(exercise.id);
+
+      if (exercise.topicId !== topicId) {
+        problems.push({
+          where: exercise.id,
+          message: `topicId "${exercise.topicId}" passt nicht zur Datei "${topicId}"`,
+        });
+      }
+
+      const topicTags = TOPICS[topicId as TopicId].skillTags;
+      for (const tag of exercise.skillTags) {
+        if (!topicTags.includes(tag)) {
+          problems.push({
+            where: exercise.id,
+            message: `Skill-Tag "${tag}" gehört nicht zum Thema "${topicId}"`,
+          });
+        }
+      }
+
+      problems.push(...checkExercise(exercise));
+    }
+  }
+
+  return problems;
+}
+
+function checkExercise(exercise: Exercise): ContentProblem[] {
+  const problems: ContentProblem[] = [];
+  const at = (message: string) => problems.push({ where: exercise.id, message });
+
+  if (exercise.explanation.length < 20) {
+    at("Erklärung ist zu kurz, um etwas zu erklären");
+  }
+
+  if (exercise.type === "multiple-choice") {
+    const optionIds = exercise.options.map((option) => option.id);
+    if (new Set(optionIds).size !== optionIds.length) {
+      at("Options-IDs sind nicht eindeutig");
+    }
+
+    const correct = exercise.options.find((option) => option.id === exercise.correctOptionId);
+    if (!correct) {
+      at(`correctOptionId "${exercise.correctOptionId}" gibt es nicht in den Optionen`);
+    } else {
+      const duplicates = exercise.options.filter(
+        (option) =>
+          option.id !== correct.id &&
+          normalizeAnswerText(option.text) === normalizeAnswerText(correct.text)
+      );
+      if (duplicates.length > 0) {
+        at("ein Distraktor ist textgleich mit der richtigen Antwort");
+      }
+    }
+  }
+
+  if (exercise.type === "tap-classify") {
+    const categoryIds = exercise.categories.map((category) => category.id);
+    if (new Set(categoryIds).size !== categoryIds.length) {
+      at("Kategorie-IDs sind nicht eindeutig");
+    }
+
+    const usedTokenIndices = new Set<number>();
+    const usedCategoryIds = new Set<string>();
+
+    for (const entry of exercise.solution) {
+      if (entry.tokenIndex >= exercise.tokens.length) {
+        at(`solution verweist auf tokenIndex ${entry.tokenIndex}, es gibt nur ${exercise.tokens.length} Tokens`);
+        continue;
+      }
+
+      if (usedTokenIndices.has(entry.tokenIndex)) {
+        at(`tokenIndex ${entry.tokenIndex} ist mehrfach zugeordnet`);
+      }
+      usedTokenIndices.add(entry.tokenIndex);
+
+      if (!categoryIds.includes(entry.categoryId)) {
+        at(`Kategorie "${entry.categoryId}" ist in categories nicht definiert`);
+      }
+      usedCategoryIds.add(entry.categoryId);
+
+      const token = exercise.tokens[entry.tokenIndex];
+      if (token && isPunctuationToken(token)) {
+        at(`Satzzeichen "${token}" (Index ${entry.tokenIndex}) darf nicht zugeordnet werden`);
+      }
+    }
+
+    for (const category of exercise.categories) {
+      if (!usedCategoryIds.has(category.id)) {
+        at(`Kategorie "${category.id}" kommt in der Lösung nicht vor`);
+      }
+    }
+
+    if (exercise.solution.length >= exercise.tokens.length) {
+      at("alle Tokens sind zugeordnet, die Aufgabe hat keine Entscheidung");
+    }
+  }
+
+  return problems;
+}

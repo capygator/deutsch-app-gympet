@@ -1,0 +1,38 @@
+/**
+ * Context und Zugriffshook des Spielstands.
+ *
+ * Bewusst getrennt von GameProvider.tsx: Eine Datei, die sowohl eine Komponente
+ * als auch einen Hook exportiert, kann Fast Refresh nicht aktualisieren - beim
+ * Speichern geht sonst der gesamte Context verloren.
+ */
+
+import { createContext, useContext } from "react";
+import type { PaletteId, Slot } from "@/game/items";
+import type { AnswerEffect, AnswerInput, RoundEffect, RoundResult } from "./actions";
+import type { MigrationOutcome, Save } from "./save";
+import type { LevelProgress } from "./xp";
+
+export type GameContextValue = {
+  save: Save;
+  level: number;
+  progress: LevelProgress;
+  /** Ergebnis des Ladevorgangs, damit die Oberfläche eine Reparatur melden kann. */
+  loadOutcome: MigrationOutcome;
+  answer(input: Omit<AnswerInput, "now">): AnswerEffect;
+  /** Schließt eine Runde ab und meldet, ob sie eine Region geöffnet hat. */
+  finishRound(result: RoundResult): RoundEffect;
+  equip(slot: Slot, itemId: string | null): void;
+  choosePalette(paletteId: PaletteId): void;
+  renameHero(name: string): void;
+  resetProgress(): void;
+  exportJson(): string;
+  importJson(text: string): MigrationOutcome;
+};
+
+export const GameContext = createContext<GameContextValue | null>(null);
+
+export function useGame(): GameContextValue {
+  const value = useContext(GameContext);
+  if (!value) throw new Error("useGame braucht einen GameProvider im Baum");
+  return value;
+}

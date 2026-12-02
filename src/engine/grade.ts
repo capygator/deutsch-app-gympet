@@ -1,0 +1,96 @@
+/**
+ * Bewertung einer Antwort. Reine Funktion ohne Zustand.
+ *
+ * Bewertet wird binär richtig/falsch (daran hängt die XP-Gutschrift), aber
+ * das Ergebnis nennt zusätzlich die einzelnen Fehlstellen, damit die
+ * Oberfläche zeigen kann, *welches* Wort falsch zugeordnet war.
+ */
+
+import type { Exercise } from "@/content/schema";
+
+export type MultipleChoiceAnswer = {
+  type: "multiple-choice";
+  /** null bedeutet: noch nichts ausgewählt. */
+  optionId: string | null;
+};
+
+export type TokenAssignment = {
+  tokenIndex: number;
+  categoryId: string;
+};
+
+export type TapClassifyAnswer = {
+  type: "tap-classify";
+  assignments: TokenAssignment[];
+};
+
+export type Answer = MultipleChoiceAnswer | TapClassifyAnswer;
+
+export type MultipleChoiceResult = {
+  type: "multiple-choice";
+  correct: boolean;
+  correctOptionId: string;
+};
+
+export type TapClassifyResult = {
+  type: "tap-classify";
+  correct: boolean;
+  /** Zugeordnet, aber falsch - inklusive Wörter, die gar nicht gehören. */
+  wrongTokenIndices: number[];
+  /** Haette zugeordnet werden müssen, wurde aber übersehen. */
+  missingTokenIndices: number[];
+};
+
+export type GradeResult = MultipleChoiceResult | TapClassifyResult;
+
+export function grade(exercise: Exercise, answer: Answer): GradeResult {
+  if (exercise.type !== answer.type) {
+    throw new Error(
+      `Antworttyp "${answer.type}" passt nicht zur Aufgabe "${exercise.id}" (${exercise.type})`
+    );
+  }
+
+  if (exercise.type === "multiple-choice" && answer.type === "multiple-choice") {
+    return {
+      type: "multiple-choice",
+      correct: answer.optionId === exercise.correctOptionId,
+      correctOptionId: exercise.correctOptionId,
+    };
+  }
+
+  if (exercise.type === "tap-classify" && answer.type === "tap-classify") {
+    // Bei doppelter Zuordnung desselben Tokens gilt die letzte - so verhält
+    // sich auch die Oberfläche, in der man eine Zuordnung überschreiben kann.
+    const given = new Map<number, string>();
+    for (const assignment of answer.assignments) {
+      given.set(assignment.tokenIndex, assignment.categoryId);
+    }
+
+    const expected = new Map<number, string>();
+    for (const entry of exercise.solution) {
+      expected.set(entry.tokenIndex, entry.categoryId);
+    }
+
+    const wrongTokenIndices: number[] = [];
+    for (const [tokenIndex, categoryId] of given) {
+      if (expected.get(tokenIndex) !== categoryId) wrongTokenIndices.push(tokenIndex);
+    }
+
+    const missingTokenIndices: number[] = [];
+    for (const tokenIndex of expected.keys()) {
+      if (!given.has(tokenIndex)) missingTokenIndices.push(tokenIndex);
+    }
+
+    wrongTokenIndices.sort((a, b) => a - b);
+    missingTokenIndices.sort((a, b) => a - b);
+
+    return {
+      type: "tap-classify",
+      correct: wrongTokenIndices.length === 0 && missingTokenIndices.length === 0,
+      wrongTokenIndices,
+      missingTokenIndices,
+    };
+  }
+
+  throw new Error(`Unbekannter Aufgabentyp in "${exercise.id}"`);
+}
