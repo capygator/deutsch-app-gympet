@@ -38,6 +38,12 @@ export function MapScreen() {
           >
             BESTENLISTE
           </Link>
+          <Link
+            to="/eltern"
+            className="font-display text-xs tracking-[0.14em] text-pergament-matt underline-offset-4 hover:text-messing hover:underline"
+          >
+            FÜR ELTERN
+          </Link>
         </div>
 
         <ol className="space-y-5">

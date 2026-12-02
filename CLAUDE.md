@@ -65,6 +65,24 @@ Hauptsatz in der 3. Person Singular — alles darüber hinaus (Nebensätze,
 wechselnde Objekte) wäre die Stelle, an der ein Generator falsche Sätze
 erzeugt, und ein falscher Satz ist schlimmer als ein fehlender.
 
+**Die Elternansicht liest nur.** `progress/parentReport.ts` enthält
+ausschließlich Selektoren über `save.history`. Geschrieben wird von dort aus
+nur die PIN und – auf ausdrückliche Bestätigung – Zurücksetzen und Import.
+
+**Die PIN ist keine Sicherheitsmaßnahme** und darf auch nicht als solche
+beschrieben werden. Der Spielstand liegt unverschlüsselt im `localStorage`;
+die PIN hält ein Kind vom Zurücksetzen ab, mehr nicht. Die Oberfläche sagt das
+offen.
+
+**Fehlerschwerpunkte brauchen zwei Filter:** Mindest-Stichprobe (fünf Versuche,
+steckt in `weakestTags`) **und** Mindest-Fehlerquote (`SCHWERPUNKT_AB`, 25 %).
+Ohne die zweite wird die Liste zur Rangliste aller Lernziele und begräbt die
+echten Problemfälle unter Einträgen mit 12 % Fehlern.
+
+**Jeder Skill-Tag braucht einen Klartext** in `SKILL_TAG_LABELS`
+(`content/topics.ts`). Ein Test hält beide Richtungen dicht: kein Tag ohne
+Bezeichnung, keine Bezeichnung ohne Tag.
+
 **Die Tagesquest wird abgeleitet, nicht mitgezählt.** `dailyProgress()` in
 `src/progress/dailyQuest.ts` liest den Tagesfortschritt aus `save.history`;
 gespeichert wird nur `questClaimedDay`. So gibt es keinen zweiten Zähler, der

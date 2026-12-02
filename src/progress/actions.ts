@@ -150,6 +150,28 @@ export function equipItem(save: Save, slot: Slot, itemId: string | null): Save {
   return { ...save, hero: { ...save.hero, equipped: { ...save.hero.equipped, [slot]: itemId } } };
 }
 
+const PIN_MUSTER = /^\d{4}$/;
+
+/**
+ * PIN der Elternansicht setzen oder ändern.
+ *
+ * Das ist ausdrücklich **keine** Sicherheitsmaßnahme – der Spielstand liegt
+ * unverschlüsselt im Browser. Die PIN hält einen 12-Jährigen davon ab, mal eben
+ * den Fortschritt zurückzusetzen, mehr nicht.
+ */
+export function setParentPin(save: Save, pin: string): Save {
+  if (!PIN_MUSTER.test(pin)) return save;
+  return { ...save, parentPin: pin };
+}
+
+export function hasParentPin(save: Save): boolean {
+  return save.parentPin !== null;
+}
+
+export function checkParentPin(save: Save, pin: string): boolean {
+  return save.parentPin !== null && save.parentPin === pin;
+}
+
 export function setPalette(save: Save, paletteId: string): Save {
   if (!isPaletteId(paletteId)) return save;
   return { ...save, hero: { ...save.hero, palette: paletteId as PaletteId } };

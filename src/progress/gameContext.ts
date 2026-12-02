@@ -31,6 +31,8 @@ export type GameContextValue = {
   choosePalette(paletteId: PaletteId): void;
   renameHero(name: string): void;
   resetProgress(): void;
+  /** PIN der Elternansicht setzen oder ändern. */
+  setPin(pin: string): void;
   exportJson(): string;
   importJson(text: string): MigrationOutcome;
 };

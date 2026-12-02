@@ -144,6 +144,74 @@ export const TOPICS: Readonly<Record<TopicId, Topic>> = {
   },
 };
 
+/**
+ * Lesbare Namen der Lernziele.
+ *
+ * Die Tags selbst sind Identifier (`wortart.praeposition`). In der
+ * Elternansicht stehen sie dagegen als Klartext – ein Bericht, der
+ * „kasus.praeposition-fest“ meldet, hilft niemandem.
+ */
+export const SKILL_TAG_LABELS: Readonly<Record<string, string>> = {
+  "wortart.nomen": "Nomen",
+  "wortart.verb": "Verb",
+  "wortart.artikel": "Artikel",
+  "wortart.adjektiv": "Adjektiv",
+  "wortart.praeposition": "Präposition",
+  "wortart.konjunktion": "Konjunktion",
+  "wortart.adverb": "Adverb",
+  "wortart.pronomen": "Pronomen",
+
+  "kasus.nominativ": "Nominativ",
+  "kasus.genitiv": "Genitiv",
+  "kasus.dativ": "Dativ",
+  "kasus.akkusativ": "Akkusativ",
+  "kasus.fragewort": "Fragewörter der Fälle",
+  "kasus.praeposition-fest": "Präpositionen mit festem Fall",
+  "kasus.wechselpraeposition": "Wechselpräpositionen",
+
+  "zeitform.praesens": "Präsens",
+  "zeitform.praeteritum": "Präteritum",
+  "zeitform.perfekt": "Perfekt",
+  "zeitform.plusquamperfekt": "Plusquamperfekt",
+  "zeitform.futur1": "Futur I",
+  "zeitform.hilfsverb": "Hilfsverb haben oder sein",
+  "zeitform.partizip2": "Partizip II",
+  "zeitform.trennbar": "Trennbare Verben",
+
+  "pronomen.personal": "Personalpronomen",
+  "pronomen.possessiv": "Possessivpronomen",
+  "pronomen.demonstrativ": "Demonstrativpronomen",
+  "pronomen.relativ": "Relativpronomen",
+  "pronomen.reflexiv": "Reflexivpronomen",
+  "pronomen.interrogativ": "Interrogativpronomen",
+  "pronomen.indefinit": "Indefinitpronomen",
+
+  "satzglied.subjekt": "Subjekt",
+  "satzglied.akkusativobjekt": "Akkusativobjekt",
+  "satzglied.dativobjekt": "Dativobjekt",
+  "adverbial.temporal": "Zeitangabe",
+  "adverbial.lokal": "Ortsangabe",
+  "adverbial.modal": "Angabe der Art und Weise",
+  "adverbial.kausal": "Grundangabe",
+
+  "adverb.temporal": "Temporaladverb",
+  "adverb.lokal": "Lokaladverb",
+  "adverb.modal": "Modaladverb",
+  "adverb.kausal": "Kausaladverb",
+  "adverb.vs-adjektiv": "Adverb oder Adjektiv",
+
+  "passiv.erkennen": "Passiv erkennen",
+  "passiv.vorgangspassiv": "Vorgangspassiv",
+  "passiv.aktiv-zu-passiv": "Aktiv zu Passiv umformen",
+  "passiv.passiv-zu-aktiv": "Passiv zu Aktiv umformen",
+  "passiv.taeter-von-dativ": "Täter mit von und Dativ",
+};
+
+/** Klartext zu einem Lernziel; notfalls der Tag selbst. */
+export function skillTagLabel(tag: string): string {
+  return SKILL_TAG_LABELS[tag] ?? tag;
+}
+
 /** Alle gültigen Skill-Tags. Der Content-Validator prüft dagegen. */
 export const ALL_SKILL_TAGS: readonly string[] = TOPIC_IDS.flatMap(
   (topicId) => TOPICS[topicId].skillTags

@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { exerciseById } from "@/engine/exerciseBank";
 import type { Exercise } from "@/content/schema";
-import { applyAnswer, completeRound, equipItem, setHeroName, setPalette } from "./actions";
+import {
+  applyAnswer,
+  checkParentPin,
+  completeRound,
+  equipItem,
+  hasParentPin,
+  setHeroName,
+  setPalette,
+  setParentPin,
+} from "./actions";
 import { bestRuns, personalBest, totalPoints } from "./leaderboard";
 import { mulberry32 } from "@/engine/random";
 import { LOOT_ITEMS } from "@/game/items";
@@ -594,5 +603,38 @@ describe("completeRound und die Truhe", () => {
       random: mulberry32(5),
     });
     expect(effect.loot).toBeNull();
+  });
+});
+
+describe("PIN der Elternansicht", () => {
+  it("ist am Anfang nicht gesetzt", () => {
+    expect(hasParentPin(createNewSave())).toBe(false);
+  });
+
+  it("nimmt eine vierstellige PIN an", () => {
+    const save = setParentPin(createNewSave(), "1234");
+    expect(hasParentPin(save)).toBe(true);
+    expect(checkParentPin(save, "1234")).toBe(true);
+  });
+
+  it("weist falsch geformte PINs ab", () => {
+    for (const unsinn of ["123", "12345", "abcd", "12 4", ""]) {
+      expect(hasParentPin(setParentPin(createNewSave(), unsinn)), unsinn).toBe(false);
+    }
+  });
+
+  it("erkennt eine falsche Eingabe", () => {
+    const save = setParentPin(createNewSave(), "1234");
+    expect(checkParentPin(save, "4321")).toBe(false);
+  });
+
+  it("lässt ohne gesetzte PIN niemanden durch", () => {
+    expect(checkParentPin(createNewSave(), "1234")).toBe(false);
+  });
+
+  it("lässt den übergebenen Spielstand unverändert", () => {
+    const vorher = createNewSave();
+    setParentPin(vorher, "1234");
+    expect(vorher.parentPin).toBeNull();
   });
 });

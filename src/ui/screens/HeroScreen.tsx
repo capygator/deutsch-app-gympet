@@ -15,7 +15,7 @@ import { useGame } from "@/progress/gameContext";
 import { XpBar } from "@/ui/components/XpBar";
 
 export function HeroScreen() {
-  const { save, progress, equip, choosePalette, renameHero, resetProgress } = useGame();
+  const { save, progress, equip, choosePalette, renameHero } = useGame();
 
   const besitz = save.inventory
     .map((id) => itemById(id))
@@ -94,7 +94,6 @@ export function HeroScreen() {
               })}
             </div>
           </section>
-          <NeuAnfangen onReset={resetProgress} />
         </div>
       </div>
     </div>
@@ -134,57 +133,6 @@ function NameFeld({ name, onSave }: { name: string; onSave: (name: string) => vo
           SPEICHERN
         </button>
       </form>
-    </section>
-  );
-}
-
-/**
- * Von vorn anfangen.
- *
- * Zweistufig, weil ein Fehlklick den gesamten Fortschritt kostet. Gehört
- * eigentlich in die Elternansicht (Phase 4) - bis die steht, wohnt der Knopf
- * hier unten und sieht bewusst unauffällig aus.
- */
-function NeuAnfangen({ onReset }: { onReset: () => void }) {
-  const [fragt, setFragt] = useState(false);
-
-  if (!fragt) {
-    return (
-      <div className="pt-2 text-right">
-        <button
-          type="button"
-          onClick={() => setFragt(true)}
-          className="font-display text-xs tracking-[0.16em] text-pergament-matt underline-offset-4 hover:text-daneben hover:underline"
-        >
-          SPIEL ZURÜCKSETZEN
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <section className="platte bg-daneben/15 p-5 ring-1 ring-daneben/50">
-      <p className="font-display text-sm tracking-[0.18em] text-daneben">WIRKLICH VON VORN?</p>
-      <p className="mt-2 text-sm">
-        Level, Punkte, Bestenliste, alle Fundstücke und der Lernstand werden gelöscht. Das lässt
-        sich nicht rückgängig machen.
-      </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={onReset}
-          className="platte-klein bg-daneben px-4 py-2 font-display text-sm tracking-[0.14em] text-nacht transition hover:bg-daneben/80"
-        >
-          JA, ALLES LÖSCHEN
-        </button>
-        <button
-          type="button"
-          onClick={() => setFragt(false)}
-          className="platte-klein bg-nacht-tief/70 px-4 py-2 font-display text-sm tracking-[0.14em] text-pergament transition hover:bg-stein-hell"
-        >
-          ABBRECHEN
-        </button>
-      </div>
     </section>
   );
 }

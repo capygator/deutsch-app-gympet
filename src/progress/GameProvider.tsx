@@ -12,7 +12,14 @@ import type { ReactNode } from "react";
 import { GameContext } from "./gameContext";
 import type { GameContextValue } from "./gameContext";
 import { mulberry32 } from "@/engine/random";
-import { applyAnswer, completeRound, equipItem, setHeroName, setPalette } from "./actions";
+import {
+  applyAnswer,
+  completeRound,
+  equipItem,
+  setHeroName,
+  setPalette,
+  setParentPin,
+} from "./actions";
 import type { AnswerInput, RoundResult } from "./actions";
 import { completeBoss } from "./boss";
 import { claimDailyQuest } from "./dailyQuest";
@@ -94,6 +101,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       equip: (slot, itemId) => commit(equipItem(current.current, slot, itemId)),
       choosePalette: (paletteId) => commit(setPalette(current.current, paletteId)),
       renameHero: (name) => commit(setHeroName(current.current, name)),
+      setPin: (pin) => commit(setParentPin(current.current, pin)),
       resetProgress: () => {
         clearSave();
         const fresh = createNewSave();

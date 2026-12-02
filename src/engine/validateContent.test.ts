@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EXERCISES, MIN_EXERCISES_PER_TOPIC, topicsWithContent } from "@/engine/exerciseBank";
-import { TOPICS } from "@/content/topics";
+import { ALL_SKILL_TAGS, SKILL_TAG_LABELS, TOPICS } from "@/content/topics";
 import { normalizeAnswerText, validateContent } from "./validateContent";
 
 describe("Aufgabenbank", () => {
@@ -31,5 +31,25 @@ describe("normalizeAnswerText", () => {
 
   it("hält inhaltlich verschiedene Antworten auseinander", () => {
     expect(normalizeAnswerText("Adverb")).not.toBe(normalizeAnswerText("Adjektiv"));
+  });
+});
+
+describe("Lernziel-Bezeichnungen", () => {
+  it("hat für jeden Skill-Tag einen Klartext", () => {
+    const ohne = ALL_SKILL_TAGS.filter((tag) => SKILL_TAG_LABELS[tag] === undefined);
+    expect(ohne).toEqual([]);
+  });
+
+  it("führt keine Bezeichnung zu einem Tag, den es nicht gibt", () => {
+    const bekannt = new Set(ALL_SKILL_TAGS);
+    const verwaist = Object.keys(SKILL_TAG_LABELS).filter((tag) => !bekannt.has(tag));
+    expect(verwaist).toEqual([]);
+  });
+
+  it("benutzt keine Tag-Kennung als Klartext", () => {
+    const technisch = Object.entries(SKILL_TAG_LABELS)
+      .filter(([, label]) => label.includes("."))
+      .map(([tag]) => tag);
+    expect(technisch).toEqual([]);
   });
 });
