@@ -6,7 +6,8 @@
  * Eintrag in der passenden Tabelle.
  *
  * Koordinaten beziehen sich auf das viewBox "0 0 120 170" von HeroAvatar:
- * Kopf bei (60, 33) mit Radius 17, Rumpf von y 54 bis 102.
+ * Kopf bei (60, 33) mit Radius 17, Rumpf von y 54 bis 102. Nichts darf den
+ * Rand berühren - was über y=0 hinausragt, wird abgeschnitten.
  */
 
 import type { ReactElement } from "react";
@@ -23,56 +24,84 @@ const STOFF = "#3b3269";
 
 // ---------------------------------------------------------------- Helme
 
+/**
+ * Unterkante aller Helme.
+ *
+ * Die Augen sitzen bei y 30 bis 34. Ein Helm, der tiefer als HELM_RAND reicht,
+ * läuft quer übers Gesicht und sieht aus, als rutsche er herunter. Nur der
+ * Nasenschutz des Eisenhelms darf tiefer - der gehört zwischen die Augen.
+ */
+const HELM_RAND = 26;
+
+/** Helmkuppel bis zur Unterkante. `apex` ist der höchste Punkt der Wölbung. */
+function kuppel(apex: number): string {
+  const rand = HELM_RAND - 4;
+  return `M42 ${rand} Q60 ${apex} 78 ${rand} L78 ${HELM_RAND} L42 ${HELM_RAND} Z`;
+}
+
+/** Zierband knapp über der Unterkante. */
+function band(): string {
+  return `M42 ${HELM_RAND - 2} H78`;
+}
+
 export const HELM_LOOKS: Readonly<Record<string, Zeichner>> = {
   kappe: (accent) => (
     <g>
-      <path d="M41 34 Q60 10 79 34 L79 40 L41 40 Z" fill={LEDER} stroke={LEDER_DUNKEL} strokeWidth="2.5" />
-      <path d="M41 38 H79" stroke={accent} strokeWidth="3" />
+      <path d={kuppel(2)} fill={LEDER} stroke={LEDER_DUNKEL} strokeWidth="2.5" />
+      <path d={band()} stroke={accent} strokeWidth="3" />
     </g>
   ),
 
+  /**
+   * Die Kapuze umrahmt das Gesicht, statt es zu verdecken: Die Gesichtsöffnung
+   * ist mit fillRule "evenodd" aus der Fläche ausgespart.
+   */
   kapuze: (accent) => (
     <g>
-      <path d="M37 44 Q35 12 60 12 Q85 12 83 44 L83 52 Q60 44 37 52 Z" fill={STOFF} stroke="#2a2140" strokeWidth="2.5" />
-      <path d="M46 26 Q60 18 74 26 Q60 24 46 26 Z" fill={accent} opacity="0.9" />
-      <circle cx="60" cy="33" r="13" fill="none" />
+      <path
+        d="M34 46 Q32 8 60 8 Q88 8 86 46 L86 54 Q60 46 34 54 Z M46 28 Q46 18 60 18 Q74 18 74 28 L74 44 Q60 50 46 44 Z"
+        fillRule="evenodd"
+        fill={STOFF}
+        stroke="#2a2140"
+        strokeWidth="2.5"
+      />
+      <path d="M46 24 Q60 14 74 24 Q60 20 46 24 Z" fill={accent} opacity="0.9" />
     </g>
   ),
 
   eisen: (accent) => (
     <g>
-      <path d="M42 36 Q60 8 78 36 L78 42 L42 42 Z" fill={STAHL} stroke={STAHL_DUNKEL} strokeWidth="2.5" />
-      <rect x="57" y="30" width="6" height="22" rx="2" fill={STAHL} stroke={STAHL_DUNKEL} strokeWidth="2" />
-      <path d="M42 40 H78" stroke={accent} strokeWidth="3" />
+      <path d={kuppel(0)} fill={STAHL} stroke={STAHL_DUNKEL} strokeWidth="2.5" />
+      {/* Nasenschutz: darf tiefer, weil er zwischen den Augen liegt. */}
+      <rect x="57" y={HELM_RAND - 4} width="6" height="16" rx="2" fill={STAHL} stroke={STAHL_DUNKEL} strokeWidth="2" />
+      <path d={band()} stroke={accent} strokeWidth="3" />
     </g>
   ),
 
   feder: (accent) => (
     <g>
-      <path d="M41 36 Q60 14 79 36 L79 41 L41 41 Z" fill={LEDER} stroke={LEDER_DUNKEL} strokeWidth="2.5" />
-      <path d="M41 39 H79" stroke={accent} strokeWidth="3" />
-      <path d="M74 26 Q86 8 94 12 Q84 18 79 32 Z" fill={accent} stroke={LEDER_DUNKEL} strokeWidth="1.5" />
+      <path d={kuppel(4)} fill={LEDER} stroke={LEDER_DUNKEL} strokeWidth="2.5" />
+      <path d={band()} stroke={accent} strokeWidth="3" />
+      <path d="M72 18 Q86 3 94 7 Q84 12 77 22 Z" fill={accent} stroke={LEDER_DUNKEL} strokeWidth="1.5" />
     </g>
   ),
 
   hoerner: (accent) => (
     <g>
-      <path d="M42 36 Q60 10 78 36 L78 42 L42 42 Z" fill={STAHL_DUNKEL} stroke="#5c6672" strokeWidth="2.5" />
-      <path d="M44 28 Q30 20 28 6 Q42 12 48 24 Z" fill="#e8e2d2" stroke="#b9b2a0" strokeWidth="1.5" />
-      <path d="M76 28 Q90 20 92 6 Q78 12 72 24 Z" fill="#e8e2d2" stroke="#b9b2a0" strokeWidth="1.5" />
-      <path d="M42 40 H78" stroke={accent} strokeWidth="3" />
+      <path d={kuppel(2)} fill={STAHL_DUNKEL} stroke="#5c6672" strokeWidth="2.5" />
+      <path d="M44 20 Q28 16 26 3 Q40 7 48 16 Z" fill="#e8e2d2" stroke="#b9b2a0" strokeWidth="1.5" />
+      <path d="M76 20 Q92 16 94 3 Q80 7 72 16 Z" fill="#e8e2d2" stroke="#b9b2a0" strokeWidth="1.5" />
+      <path d={band()} stroke={accent} strokeWidth="3" />
     </g>
   ),
 
   drache: (accent) => (
     <g>
-      <path d="M42 36 Q60 8 78 36 L78 42 L42 42 Z" fill="#45101a" stroke="#2b0a10" strokeWidth="2.5" />
-      <path d="M60 4 L66 18 L60 16 L54 18 Z" fill={accent} />
-      <path d="M48 16 L52 26 L45 24 Z" fill={accent} opacity="0.85" />
-      <path d="M72 16 L68 26 L75 24 Z" fill={accent} opacity="0.85" />
-      <path d="M42 40 H78" stroke={accent} strokeWidth="3.5" />
-      <circle cx="54" cy="34" r="2.4" fill={accent} />
-      <circle cx="66" cy="34" r="2.4" fill={accent} />
+      <path d={kuppel(0)} fill="#45101a" stroke="#2b0a10" strokeWidth="2.5" />
+      <path d="M60 1 L67 13 L60 11 L53 13 Z" fill={accent} />
+      <path d="M48 9 L52 20 L45 17 Z" fill={accent} opacity="0.85" />
+      <path d="M72 9 L68 20 L75 17 Z" fill={accent} opacity="0.85" />
+      <path d={band()} stroke={accent} strokeWidth="3.5" />
     </g>
   ),
 };
