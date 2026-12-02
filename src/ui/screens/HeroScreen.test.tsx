@@ -94,3 +94,97 @@ describe("HeroScreen", () => {
     expect(within(regal("FARBE")).getAllByRole("button")).toHaveLength(PALETTES.length);
   });
 });
+
+describe("Heldennamen ändern", () => {
+  beforeEach(() => {
+    localStorage.removeItem(STORAGE_KEY);
+  });
+
+  it("zeigt den aktuellen Namen", () => {
+    renderMit();
+    expect(screen.getByLabelText("Name deines Helden")).toHaveValue("Finn");
+  });
+
+  it("speichert einen neuen Namen dauerhaft", async () => {
+    renderMit();
+
+    const feld = screen.getByLabelText("Name deines Helden");
+    await userEvent.clear(feld);
+    await userEvent.type(feld, "Drachentöter");
+    await userEvent.click(screen.getByRole("button", { name: "SPEICHERN" }));
+
+    expect(loadSave(localStorage).save.hero.name).toBe("Drachentöter");
+  });
+
+  it("lässt einen leeren Namen nicht speichern", async () => {
+    renderMit();
+
+    await userEvent.clear(screen.getByLabelText("Name deines Helden"));
+
+    expect(screen.getByRole("button", { name: "SPEICHERN" })).toBeDisabled();
+  });
+
+  it("lässt den unveränderten Namen nicht speichern", () => {
+    renderMit();
+    expect(screen.getByRole("button", { name: "SPEICHERN" })).toBeDisabled();
+  });
+});
+
+describe("Spiel zurücksetzen", () => {
+  beforeEach(() => {
+    localStorage.removeItem(STORAGE_KEY);
+  });
+
+  function mitFortschritt() {
+    return renderMit((save) => {
+      save.hero.xp = 5000;
+      save.inventory = ["ruestung-leinen", "helm-drachenhelm"];
+      save.hero.equipped.helm = "helm-drachenhelm";
+      save.runs = [{ at: "2026-12-02T10:00:00.000Z", topicId: "wortarten", points: 8, total: 8 }];
+      save.regions.kasus.unlocked = true;
+    });
+  }
+
+  it("löscht nichts beim ersten Klick, sondern fragt nach", async () => {
+    mitFortschritt();
+
+    await userEvent.click(screen.getByRole("button", { name: /SPIEL ZURÜCKSETZEN/ }));
+
+    expect(screen.getByText("WIRKLICH VON VORN?")).toBeInTheDocument();
+    expect(loadSave(localStorage).save.hero.xp).toBe(5000);
+  });
+
+  it("lässt sich abbrechen", async () => {
+    mitFortschritt();
+
+    await userEvent.click(screen.getByRole("button", { name: /SPIEL ZURÜCKSETZEN/ }));
+    await userEvent.click(screen.getByRole("button", { name: "ABBRECHEN" }));
+
+    expect(screen.queryByText("WIRKLICH VON VORN?")).toBeNull();
+    expect(loadSave(localStorage).save.hero.xp).toBe(5000);
+  });
+
+  it("setzt nach der Bestätigung alles zurück", async () => {
+    mitFortschritt();
+
+    await userEvent.click(screen.getByRole("button", { name: /SPIEL ZURÜCKSETZEN/ }));
+    await userEvent.click(screen.getByRole("button", { name: "JA, ALLES LÖSCHEN" }));
+
+    const danach = loadSave(localStorage).save;
+    expect(danach.hero.xp).toBe(0);
+    expect(danach.runs).toEqual([]);
+    expect(danach.inventory).toEqual(["ruestung-leinen"]);
+    expect(danach.hero.equipped.helm).toBeNull();
+    expect(danach.regions.kasus.unlocked).toBe(false);
+    expect(danach.mastery).toEqual({});
+  });
+
+  it("stellt nach dem Zurücksetzen auch den Standardnamen im Feld dar", async () => {
+    mitFortschritt();
+
+    await userEvent.click(screen.getByRole("button", { name: /SPIEL ZURÜCKSETZEN/ }));
+    await userEvent.click(screen.getByRole("button", { name: "JA, ALLES LÖSCHEN" }));
+
+    expect(screen.getByLabelText("Name deines Helden")).toHaveValue("Held");
+  });
+});

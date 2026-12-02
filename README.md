@@ -113,6 +113,9 @@ Helden-Screen, Truhen, Boss-Kämpfe und Tagesquest.
 Offen ist noch die Elternansicht mit Fortschritt und Fehlerschwerpunkten – die
 Lernhistorie dafür wird seit der ersten Version mitgeschrieben.
 
+Zum Neuanfangen: Der Helden-Screen hat unten „Spiel zurücksetzen“. Dort lässt
+sich auch der Heldenname ändern.
+
 ## Lizenz
 
 MIT – siehe [LICENSE](LICENSE).

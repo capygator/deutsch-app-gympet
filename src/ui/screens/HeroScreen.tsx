@@ -6,6 +6,7 @@
  * Levelaufstieg automatisch angelegt wird, unerreichbar.
  */
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { HeroAvatar } from "@/game/avatar/HeroAvatar";
 import { LOOT_ITEMS, PALETTES, RARITY_LABELS, SLOTS, SLOT_LABELS, itemById } from "@/game/items";
@@ -14,7 +15,7 @@ import { useGame } from "@/progress/gameContext";
 import { XpBar } from "@/ui/components/XpBar";
 
 export function HeroScreen() {
-  const { save, progress, equip, choosePalette } = useGame();
+  const { save, progress, equip, choosePalette, renameHero, resetProgress } = useGame();
 
   const besitz = save.inventory
     .map((id) => itemById(id))
@@ -59,6 +60,11 @@ export function HeroScreen() {
             />
           ))}
 
+          {/* Der Name im key: Nach einem Zurücksetzen steht der Standardname im
+              Spielstand, und das Feld soll nachziehen. Ein Remount erledigt das
+              ohne Effekt, der State aus Props spiegelt. */}
+          <NameFeld key={save.hero.name} name={save.hero.name} onSave={renameHero} />
+
           <section className="platte bg-stein/70 p-5 ring-1 ring-messing/20">
             <h2 className="font-display mb-3 text-sm tracking-[0.18em] text-pergament-matt">
               FARBE
@@ -88,9 +94,98 @@ export function HeroScreen() {
               })}
             </div>
           </section>
+          <NeuAnfangen onReset={resetProgress} />
         </div>
       </div>
     </div>
+  );
+}
+
+/** Heldenname ändern. Ohne das hieße jeder Held „Held“. */
+function NameFeld({ name, onSave }: { name: string; onSave: (name: string) => void }) {
+  const [entwurf, setEntwurf] = useState(name);
+
+  const sauber = entwurf.trim();
+  const aenderbar = sauber.length > 0 && sauber !== name;
+
+  return (
+    <section className="platte bg-stein/70 p-5 ring-1 ring-messing/20">
+      <h2 className="font-display mb-3 text-sm tracking-[0.18em] text-pergament-matt">NAME</h2>
+      <form
+        className="flex flex-wrap items-center gap-2"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (aenderbar) onSave(sauber);
+        }}
+      >
+        <input
+          type="text"
+          value={entwurf}
+          maxLength={20}
+          onChange={(event) => setEntwurf(event.target.value)}
+          aria-label="Name deines Helden"
+          className="platte-klein min-w-48 flex-1 bg-nacht-tief/70 px-3 py-2 text-lg outline-none"
+        />
+        <button
+          type="submit"
+          disabled={!aenderbar}
+          className="platte-klein bg-messing px-4 py-2 font-display text-sm tracking-[0.14em] text-nacht transition hover:bg-messing-glut disabled:cursor-not-allowed disabled:bg-stein-hell disabled:text-pergament-matt"
+        >
+          SPEICHERN
+        </button>
+      </form>
+    </section>
+  );
+}
+
+/**
+ * Von vorn anfangen.
+ *
+ * Zweistufig, weil ein Fehlklick den gesamten Fortschritt kostet. Gehört
+ * eigentlich in die Elternansicht (Phase 4) - bis die steht, wohnt der Knopf
+ * hier unten und sieht bewusst unauffällig aus.
+ */
+function NeuAnfangen({ onReset }: { onReset: () => void }) {
+  const [fragt, setFragt] = useState(false);
+
+  if (!fragt) {
+    return (
+      <div className="pt-2 text-right">
+        <button
+          type="button"
+          onClick={() => setFragt(true)}
+          className="font-display text-xs tracking-[0.16em] text-pergament-matt underline-offset-4 hover:text-daneben hover:underline"
+        >
+          SPIEL ZURÜCKSETZEN
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <section className="platte bg-daneben/15 p-5 ring-1 ring-daneben/50">
+      <p className="font-display text-sm tracking-[0.18em] text-daneben">WIRKLICH VON VORN?</p>
+      <p className="mt-2 text-sm">
+        Level, Punkte, Bestenliste, alle Fundstücke und der Lernstand werden gelöscht. Das lässt
+        sich nicht rückgängig machen.
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={onReset}
+          className="platte-klein bg-daneben px-4 py-2 font-display text-sm tracking-[0.14em] text-nacht transition hover:bg-daneben/80"
+        >
+          JA, ALLES LÖSCHEN
+        </button>
+        <button
+          type="button"
+          onClick={() => setFragt(false)}
+          className="platte-klein bg-nacht-tief/70 px-4 py-2 font-display text-sm tracking-[0.14em] text-pergament transition hover:bg-stein-hell"
+        >
+          ABBRECHEN
+        </button>
+      </div>
+    </section>
   );
 }
 
