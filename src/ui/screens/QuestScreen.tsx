@@ -17,7 +17,8 @@ import { grade } from "@/engine/grade";
 import type { Answer, GradeResult, TokenAssignment } from "@/engine/grade";
 import { mulberry32 } from "@/engine/random";
 import { selectExercises } from "@/engine/select";
-import { UNLOCK_SCORE } from "@/progress/actions";
+import { RARITY_LABELS } from "@/game/items";
+import { pointsToClear } from "@/progress/actions";
 import type { RoundEffect } from "@/progress/actions";
 import { useGame } from "@/progress/gameContext";
 import { HeroRail } from "@/ui/components/HeroRail";
@@ -28,11 +29,6 @@ import { TapClassifyView } from "@/ui/exercises/TapClassifyView";
 
 /** Aufgaben pro Runde. Drei Runden ergeben die angepeilten 15 Minuten am Tag. */
 export const ROUND_SIZE = 8;
-
-/** Punkte, die diese Rundenlänge für die nächste Region braucht. */
-export function pointsToClear(total: number): number {
-  return Math.ceil(UNLOCK_SCORE * total);
-}
 
 type Draft =
   | { type: "tap-classify"; assignments: TokenAssignment[] }
@@ -308,6 +304,8 @@ function RundenEnde({
         · {xp} XP
       </p>
 
+      {effect?.loot && <Truhe loot={effect.loot} />}
+
       {effect?.isRecord && (
         <motion.p
           className="platte-klein mx-auto mt-5 inline-block bg-messing px-4 py-2 font-display text-sm tracking-[0.18em] text-nacht"
@@ -362,6 +360,46 @@ function RundenEnde({
         </Link>
       </div>
     </section>
+  );
+}
+
+/** Die Truhe am Rundenende. Ein Fund, oder XP wenn schon alles gesammelt ist. */
+function Truhe({ loot }: { loot: NonNullable<RoundEffect["loot"]> }) {
+  const { save } = useGame();
+  const farbe: Record<string, string> = {
+    haeufig: "ring-pergament-matt/40",
+    selten: "ring-wortart-nomen",
+    episch: "ring-wortart-pronomen",
+    legendaer: "ring-messing",
+  };
+
+  return (
+    <motion.div
+      className={[
+        "platte-klein mt-6 bg-nacht-tief/70 px-5 py-4 ring-2",
+        loot.rarity ? farbe[loot.rarity] : "ring-pergament-matt/40",
+      ].join(" ")}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.15, type: "spring", stiffness: 300, damping: 22 }}
+    >
+      <p className="font-display text-xs tracking-[0.2em] text-pergament-matt">TRUHE</p>
+      {loot.item ? (
+        <>
+          <p className="font-display mt-1 text-2xl tracking-[0.04em]">{loot.item.name}</p>
+          <p className="mt-1 text-sm text-pergament-matt">
+            {loot.rarity ? RARITY_LABELS[loot.rarity] : ""} ·{" "}
+            {save.hero.equipped[loot.item.slot] === loot.item.id
+              ? "sofort angelegt"
+              : "liegt im Inventar"}
+          </p>
+        </>
+      ) : (
+        <p className="mt-1 text-lg">
+          Alles gefunden – dafür <span className="text-messing">{loot.xpBonus} XP</span>
+        </p>
+      )}
+    </motion.div>
   );
 }
 

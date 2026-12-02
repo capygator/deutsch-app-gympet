@@ -10,6 +10,8 @@ import type { Exercise } from "@/content/schema";
 import { nextTopicId } from "@/content/topics";
 import type { TopicId } from "@/content/topics";
 import { itemById, isPaletteId } from "@/game/items";
+import { rollLoot } from "@/game/rewards";
+import type { LootResult } from "@/game/rewards";
 import type { Item, PaletteId, Slot } from "@/game/items";
 import { unlocksBetween } from "@/game/items";
 import { recordAnswer } from "./mastery";
@@ -137,6 +139,8 @@ export type RoundResult = {
   /** Aufgaben der Runde. */
   total: number;
   now: Date;
+  /** Zufall für die Truhe. Kommt von außen, damit der Reducer rein bleibt. */
+  random: () => number;
 };
 
 export type RoundEffect = {
@@ -152,6 +156,8 @@ export type RoundEffect = {
   unlockedTopicId: TopicId | null;
   /** Bestes Ergebnis dieser Region nach der Runde, 0 bis 1. */
   bestScore: number;
+  /** Inhalt der Truhe am Rundenende; null bei einer leeren Runde. */
+  loot: LootResult | null;
 };
 
 /**
@@ -161,6 +167,11 @@ export type RoundEffect = {
  * wenn die Rundenlänge einmal geändert wird.
  */
 export const UNLOCK_SCORE = 0.75;
+
+/** Punkte, die eine Runde dieser Länge für die nächste Region braucht. */
+export function pointsToClear(total: number): number {
+  return Math.ceil(UNLOCK_SCORE * total);
+}
 
 /**
  * Schließt eine Runde ab.
@@ -184,6 +195,7 @@ export function completeRound(save: Save, result: RoundResult): { save: Save; ef
         isRecord: false,
         unlockedTopicId: null,
         bestScore: region.bestScore,
+        loot: null,
       },
     };
   }
@@ -212,7 +224,37 @@ export function completeRound(save: Save, result: RoundResult): { save: Save; ef
     }
   }
 
-  const withRun = appendRun({ ...save, regions }, {
+  let next: Save = { ...save, regions };
+
+  // Jede beendete Runde öffnet eine Truhe - auch eine verlorene. Beute ist
+  // rein kosmetisch, deshalb darf sie nicht an Leistung geknüpft sein; sonst
+  // bekäme ausgerechnet das Kind nichts, das gerade übt.
+  const loot = rollLoot(next, { random: result.random });
+
+  if (loot.item) {
+    next = {
+      ...next,
+      inventory: [...new Set([...next.inventory, loot.item.id])],
+      hero: { ...next.hero, equipped: autoEquip(next.hero.equipped, [loot.item]) },
+    };
+  } else if (loot.xpBonus > 0) {
+    // Auch der Trostpreis kann ein Level heben - dann müssen die zugehörigen
+    // Freischaltungen mitkommen, sonst fehlt plötzlich eine Rüstungsstufe.
+    const vorher = heroLevel(next);
+    const gain = addXp({ level: vorher, xp: next.hero.xp }, loot.xpBonus);
+    const dazu = unlocksBetween(vorher, gain.level);
+    next = {
+      ...next,
+      hero: {
+        ...next.hero,
+        xp: gain.xp,
+        equipped: dazu.length > 0 ? autoEquip(next.hero.equipped, dazu) : next.hero.equipped,
+      },
+      inventory: [...new Set([...next.inventory, ...dazu.map((item) => item.id)])],
+    };
+  }
+
+  const withRun = appendRun(next, {
     at: now.toISOString(),
     topicId,
     points,
@@ -228,6 +270,7 @@ export function completeRound(save: Save, result: RoundResult): { save: Save; ef
       isRecord,
       unlockedTopicId,
       bestScore: regions[topicId].bestScore,
+      loot,
     },
   };
 }

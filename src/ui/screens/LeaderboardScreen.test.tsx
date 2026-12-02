@@ -6,7 +6,7 @@ import { STORAGE_KEY } from "@/progress/persist";
 import { createNewSave } from "@/progress/save";
 import type { Run } from "@/progress/save";
 import { LeaderboardScreen } from "./LeaderboardScreen";
-import { pointsToClear } from "./QuestScreen";
+import { pointsToClear } from "@/progress/actions";
 
 function renderMit(runs: Run[]) {
   const save = { ...createNewSave(), runs };

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { HeroAvatar } from "@/game/avatar/HeroAvatar";
 import { SLOTS, SLOT_LABELS, itemById } from "@/game/items";
 import type { PaletteId } from "@/game/items";
@@ -35,9 +36,15 @@ export function HeroRail() {
       <XpBar progress={progress} />
 
       <div>
-        <p className="font-display mb-2 text-xs tracking-[0.18em] text-pergament-matt">
-          AUSRÜSTUNG
-        </p>
+        <div className="mb-2 flex items-baseline justify-between gap-2">
+          <p className="font-display text-xs tracking-[0.18em] text-pergament-matt">AUSRÜSTUNG</p>
+          <Link
+            to="/held"
+            className="font-display text-xs tracking-[0.14em] text-messing hover:text-messing-glut"
+          >
+            ÄNDERN
+          </Link>
+        </div>
         <ul className="space-y-1.5">
           {SLOTS.map((slot) => {
             const item = save.hero.equipped[slot] ? itemById(save.hero.equipped[slot]!) : undefined;

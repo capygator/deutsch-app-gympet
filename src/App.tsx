@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { GameProvider } from "@/progress/GameProvider";
+import { HeroScreen } from "@/ui/screens/HeroScreen";
 import { LeaderboardScreen } from "@/ui/screens/LeaderboardScreen";
 import { MapScreen } from "@/ui/screens/MapScreen";
 import { QuestScreen } from "@/ui/screens/QuestScreen";
@@ -16,6 +17,7 @@ export function App() {
           <Route path="/" element={<MapScreen />} />
           <Route path="/quest/:topicId" element={<QuestScreen />} />
           <Route path="/bestenliste" element={<LeaderboardScreen />} />
+          <Route path="/held" element={<HeroScreen />} />
           <Route path="*" element={<MapScreen />} />
         </Routes>
       </HashRouter>

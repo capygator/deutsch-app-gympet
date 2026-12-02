@@ -3,6 +3,9 @@ import { exerciseById } from "@/content/bank";
 import type { Exercise } from "@/content/schema";
 import { applyAnswer, completeRound, equipItem, setHeroName, setPalette } from "./actions";
 import { bestRuns, personalBest, totalPoints } from "./leaderboard";
+import { mulberry32 } from "@/engine/random";
+import { LOOT_ITEMS } from "@/game/items";
+import { LEERE_TRUHE_XP } from "@/game/rewards";
 import { createNewSave, heroLevel } from "./save";
 import { MAX_LEVEL, cumulativeXpForLevel, xpForAnswer } from "./xp";
 
@@ -253,6 +256,7 @@ describe("completeRound", () => {
       correct: 6,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     });
 
     expect(effect.cleared).toBe(true);
@@ -267,6 +271,7 @@ describe("completeRound", () => {
       correct: 5,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     });
 
     expect(effect.cleared).toBe(false);
@@ -280,6 +285,7 @@ describe("completeRound", () => {
       correct: 8,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     });
 
     expect(effect.cleared).toBe(true);
@@ -288,8 +294,8 @@ describe("completeRound", () => {
 
   it("hält die Schwelle unabhängig von der Rundenlänge", () => {
     // 3 von 4 liegt über der Schwelle, 2 von 4 darunter.
-    expect(completeRound(createNewSave(), { topicId: "kasus", correct: 3, total: 4, now: NOW }).effect.cleared).toBe(true);
-    expect(completeRound(createNewSave(), { topicId: "kasus", correct: 2, total: 4, now: NOW }).effect.cleared).toBe(false);
+    expect(completeRound(createNewSave(), { topicId: "kasus", correct: 3, total: 4, now: NOW, random: mulberry32(1) }).effect.cleared).toBe(true);
+    expect(completeRound(createNewSave(), { topicId: "kasus", correct: 2, total: 4, now: NOW, random: mulberry32(1) }).effect.cleared).toBe(false);
   });
 
   it("merkt sich das beste Rundenergebnis", () => {
@@ -298,10 +304,11 @@ describe("completeRound", () => {
       correct: 6,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     }).save;
     expect(save.regions.wortarten.bestScore).toBeCloseTo(0.75);
 
-    save = completeRound(save, { topicId: "wortarten", correct: 8, total: 8, now: NOW }).save;
+    save = completeRound(save, { topicId: "wortarten", correct: 8, total: 8, now: NOW, random: mulberry32(1) }).save;
     expect(save.regions.wortarten.bestScore).toBe(1);
   });
 
@@ -311,8 +318,9 @@ describe("completeRound", () => {
       correct: 8,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     }).save;
-    save = completeRound(save, { topicId: "wortarten", correct: 2, total: 8, now: NOW }).save;
+    save = completeRound(save, { topicId: "wortarten", correct: 2, total: 8, now: NOW, random: mulberry32(1) }).save;
     expect(save.regions.wortarten.bestScore).toBe(1);
   });
 
@@ -322,10 +330,11 @@ describe("completeRound", () => {
       correct: 8,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     });
     expect(erste.effect.unlockedTopicId).toBe("kasus");
 
-    const zweite = completeRound(erste.save, { topicId: "wortarten", correct: 8, total: 8, now: NOW });
+    const zweite = completeRound(erste.save, { topicId: "wortarten", correct: 8, total: 8, now: NOW, random: mulberry32(1) });
     expect(zweite.effect.cleared).toBe(true);
     expect(zweite.effect.unlockedTopicId).toBeNull();
   });
@@ -339,6 +348,7 @@ describe("completeRound", () => {
       correct: 6,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     });
     expect(danach.regions.kasus.unlocked).toBe(true);
   });
@@ -349,13 +359,14 @@ describe("completeRound", () => {
       correct: 8,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     });
     expect(effect.unlockedTopicId).toBeNull();
   });
 
   it("lässt den übergebenen Spielstand unverändert", () => {
     const before = createNewSave();
-    completeRound(before, { topicId: "kasus", correct: 8, total: 8, now: NOW });
+    completeRound(before, { topicId: "kasus", correct: 8, total: 8, now: NOW, random: mulberry32(1) });
     expect(before.regions.zeitformen.unlocked).toBe(false);
     expect(before.regions.kasus.bestScore).toBe(0);
   });
@@ -366,6 +377,7 @@ describe("completeRound", () => {
       correct: 0,
       total: 0,
       now: NOW,
+      random: mulberry32(1),
     });
     expect(effect.cleared).toBe(false);
     expect(save.regions.wortarten.bestScore).toBe(0);
@@ -379,6 +391,7 @@ describe("completeRound schreibt die Runde fort", () => {
       correct: 6,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     });
 
     expect(save.runs).toHaveLength(1);
@@ -396,6 +409,7 @@ describe("completeRound schreibt die Runde fort", () => {
       correct: 6,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     });
     expect(effect.points).toBe(6);
   });
@@ -406,6 +420,7 @@ describe("completeRound schreibt die Runde fort", () => {
       correct: 0,
       total: 0,
       now: NOW,
+      random: mulberry32(1),
     });
     expect(save.runs).toEqual([]);
   });
@@ -416,8 +431,9 @@ describe("completeRound schreibt die Runde fort", () => {
       correct: 6,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     }).save;
-    save = completeRound(save, { topicId: "wortarten", correct: 8, total: 8, now: NOW }).save;
+    save = completeRound(save, { topicId: "wortarten", correct: 8, total: 8, now: NOW, random: mulberry32(1) }).save;
 
     expect(totalPoints(save)).toBe(14);
     expect(personalBest(save, "wortarten")).toBe(8);
@@ -432,6 +448,7 @@ describe("completeRound und der Rekord", () => {
       correct: 3,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     });
     expect(effect.isRecord).toBe(false);
   });
@@ -442,12 +459,14 @@ describe("completeRound und der Rekord", () => {
       correct: 3,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     });
     const zweite = completeRound(erste.save, {
       topicId: "wortarten",
       correct: 7,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     });
     expect(zweite.effect.isRecord).toBe(true);
   });
@@ -458,12 +477,14 @@ describe("completeRound und der Rekord", () => {
       correct: 7,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     });
     const zweite = completeRound(erste.save, {
       topicId: "wortarten",
       correct: 7,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     });
     expect(zweite.effect.isRecord).toBe(false);
   });
@@ -474,10 +495,104 @@ describe("completeRound und der Rekord", () => {
       correct: 8,
       total: 8,
       now: NOW,
+      random: mulberry32(1),
     }).save;
 
     // Erster Lauf in einer anderen Region: kein Rekord, trotz weniger Punkten.
-    const kasus = completeRound(save, { topicId: "kasus", correct: 2, total: 8, now: NOW });
+    const kasus = completeRound(save, { topicId: "kasus", correct: 2, total: 8, now: NOW, random: mulberry32(1) });
     expect(kasus.effect.isRecord).toBe(false);
+  });
+});
+
+describe("completeRound und die Truhe", () => {
+  it("legt ein Fundstück ins Inventar", () => {
+    const vorher = createNewSave();
+    const { save, effect } = completeRound(vorher, {
+      topicId: "wortarten",
+      correct: 6,
+      total: 8,
+      now: NOW,
+      random: mulberry32(5),
+    });
+
+    expect(effect.loot?.item).not.toBeNull();
+    const fund = effect.loot?.item;
+    if (!fund) throw new Error("kein Fund");
+    expect(save.inventory).toContain(fund.id);
+    expect(vorher.inventory).not.toContain(fund.id);
+  });
+
+  it("legt das Fundstück an, wenn der Slot leer ist", () => {
+    const { save, effect } = completeRound(createNewSave(), {
+      topicId: "wortarten",
+      correct: 6,
+      total: 8,
+      now: NOW,
+      random: mulberry32(5),
+    });
+
+    const fund = effect.loot?.item;
+    if (!fund) throw new Error("kein Fund");
+    expect(save.hero.equipped[fund.slot]).toBe(fund.id);
+  });
+
+  it("verdrängt kein bereits getragenes Teil", () => {
+    const start = createNewSave();
+    start.inventory = [...start.inventory, "helm-eisenhelm"];
+    start.hero.equipped.helm = "helm-eisenhelm";
+
+    let save = start;
+    for (let i = 0; i < 25; i += 1) {
+      save = completeRound(save, {
+        topicId: "wortarten",
+        correct: 6,
+        total: 8,
+        now: NOW,
+        random: mulberry32(i + 1),
+      }).save;
+    }
+
+    expect(save.hero.equipped.helm).toBe("helm-eisenhelm");
+  });
+
+  it("gibt XP statt eines Fundes, wenn alles gefunden ist", () => {
+    const voll = createNewSave();
+    voll.inventory = [...voll.inventory, ...LOOT_ITEMS.map((item) => item.id)];
+    const xpVorher = voll.hero.xp;
+
+    const { save, effect } = completeRound(voll, {
+      topicId: "wortarten",
+      correct: 6,
+      total: 8,
+      now: NOW,
+      random: mulberry32(9),
+    });
+
+    expect(effect.loot?.item).toBeNull();
+    expect(effect.loot?.xpBonus).toBe(LEERE_TRUHE_XP);
+    expect(save.hero.xp).toBe(xpVorher + LEERE_TRUHE_XP);
+  });
+
+  it("öffnet auch nach einer verlorenen Runde eine Truhe", () => {
+    const { effect } = completeRound(createNewSave(), {
+      topicId: "wortarten",
+      correct: 2,
+      total: 8,
+      now: NOW,
+      random: mulberry32(5),
+    });
+    expect(effect.cleared).toBe(false);
+    expect(effect.loot).not.toBeNull();
+  });
+
+  it("öffnet bei einer leeren Runde keine Truhe", () => {
+    const { effect } = completeRound(createNewSave(), {
+      topicId: "wortarten",
+      correct: 0,
+      total: 0,
+      now: NOW,
+      random: mulberry32(5),
+    });
+    expect(effect.loot).toBeNull();
   });
 });

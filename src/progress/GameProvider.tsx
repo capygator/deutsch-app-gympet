@@ -11,6 +11,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { GameContext } from "./gameContext";
 import type { GameContextValue } from "./gameContext";
+import { mulberry32 } from "@/engine/random";
 import { applyAnswer, completeRound, equipItem, setHeroName, setPalette } from "./actions";
 import type { AnswerInput, RoundResult } from "./actions";
 import { clearSave, exportSaveToJson, importSaveFromJson, loadSave, writeSave } from "./persist";
@@ -43,8 +44,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
   );
 
   const finishRound = useCallback(
-    (result: Omit<RoundResult, "now">) => {
-      const outcome = completeRound(current.current, { ...result, now: new Date() });
+    (result: Omit<RoundResult, "now" | "random">) => {
+      const outcome = completeRound(current.current, {
+        ...result,
+        now: new Date(),
+        random: mulberry32(Date.now() >>> 0),
+      });
       commit(outcome.save);
       return outcome.effect;
     },

@@ -6,7 +6,9 @@
  * keinen neuen Zeichencode.
  */
 
+import type { ReactElement } from "react";
 import { PALETTES, itemById } from "@/game/items";
+import { HELM_LOOKS, UMHANG_LOOKS, WAFFE_LOOKS } from "./looks";
 import type { PaletteId, Slot } from "@/game/items";
 
 type ArmorLook = {
@@ -41,9 +43,17 @@ export function HeroAvatar({ equipped, palette, size = 180, className }: HeroAva
 
   const armorItem = equipped.ruestung ? itemById(equipped.ruestung) : undefined;
   const armor = ARMOR_LOOKS[armorItem?.armorTier ?? 0];
-  const hasHelmet = equipped.helm !== null;
-  const hasWeapon = equipped.waffe !== null;
-  const hasCape = equipped.umhang !== null;
+
+  // Fällt ein Item ohne bekannte Zeichenvariante an, wird der Slot einfach
+  // nicht gezeichnet - lieber ein nackter Slot als ein kaputtes Bild.
+  const zeichne = (
+    tabelle: Readonly<Record<string, (accent: string) => ReactElement>>,
+    itemId: string | null
+  ) => {
+    const look = itemId ? itemById(itemId)?.look : undefined;
+    const zeichner = look ? tabelle[look] : undefined;
+    return zeichner ? zeichner(accent) : null;
+  };
 
   return (
     <svg
@@ -54,9 +64,7 @@ export function HeroAvatar({ equipped, palette, size = 180, className }: HeroAva
       role="img"
       aria-label="Dein Held"
     >
-      {hasCape && (
-        <path d="M38 58 L82 58 L94 150 L60 138 L26 150 Z" fill={accent} opacity="0.85" />
-      )}
+      {zeichne(UMHANG_LOOKS, equipped.umhang)}
 
       {/* Körper */}
       <rect x="46" y="100" width="12" height="44" rx="5" fill={CLOTH} />
@@ -124,21 +132,10 @@ export function HeroAvatar({ equipped, palette, size = 180, className }: HeroAva
       )}
 
       {/* Helm */}
-      {hasHelmet && (
-        <g>
-          <path d="M41 34 Q60 10 79 34 L79 40 L41 40 Z" fill="#8b5e34" stroke="#5f3f22" strokeWidth="2.5" />
-          <path d="M41 38 H79" stroke={accent} strokeWidth="3" />
-        </g>
-      )}
+      {zeichne(HELM_LOOKS, equipped.helm)}
 
       {/* Waffe */}
-      {hasWeapon && (
-        <g transform="rotate(14 96 100)">
-          <rect x="92" y="54" width="8" height="46" rx="2" fill="#b07a40" stroke="#7d5325" strokeWidth="1.8" />
-          <rect x="86" y="100" width="20" height="6" rx="2" fill="#5f3f22" />
-          <rect x="94" y="106" width="4" height="12" rx="2" fill="#5f3f22" />
-        </g>
-      )}
+      <g transform="rotate(14 96 100)">{zeichne(WAFFE_LOOKS, equipped.waffe)}</g>
     </svg>
   );
 }

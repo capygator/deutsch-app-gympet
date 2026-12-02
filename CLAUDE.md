@@ -48,6 +48,18 @@ die Regel eine andere Rundenlänge überlebt. Nur Region 1 ist von Anfang an
 offen. Der Boss-Kampf (Phase 2) kommt als zweiter Weg dazu, ersetzt diese Regel
 aber nicht.
 
+**Beute ist rein kosmetisch und hängt nicht an Leistung.** `rollLoot()` in
+`src/game/rewards.ts`: Jede beendete Runde öffnet eine Truhe, auch eine
+verlorene – sonst bekäme ausgerechnet das Kind nichts, das gerade übt. Gezogen
+wird nur aus dem, was noch fehlt; ist eine Stufe erschöpft, wird abgestiegen,
+und erst wenn gar nichts mehr übrig ist, gibt es XP. Rüstungsstufen sind
+**nicht** in der Truhe – die kommen ausschließlich über Levelaufstiege
+(`LOOT_ITEMS` filtert auf Items ohne `unlockLevel`).
+
+**Aussehen steht in `game/avatar/looks.tsx`, nicht im Katalog.** Jedes Item
+nennt ein `look`; die Tabellen dort sagen, wie es gezeichnet wird. Ein Item
+ohne bekannte Variante lässt den Slot leer, statt das Bild zu zerlegen.
+
 **Zwei Zahlen, zwei Zwecke.** *Punkte* sind die richtigen Antworten einer Runde
 und speisen die Bestenliste. *XP* sind das Heldenlevel und die Ausrüstung, mit
 Combo-Multiplikator. Beide Zahlen werden in der Oberfläche immer beschriftet,
