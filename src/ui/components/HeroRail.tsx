@@ -3,6 +3,7 @@ import { HeroAvatar } from "@/game/avatar/HeroAvatar";
 import { SLOTS, SLOT_LABELS, itemById } from "@/game/items";
 import type { PaletteId } from "@/game/items";
 import { useGame } from "@/progress/gameContext";
+import { DailyQuest } from "./DailyQuest";
 import { XpBar } from "./XpBar";
 
 /**
@@ -34,6 +35,8 @@ export function HeroRail() {
       </div>
 
       <XpBar progress={progress} />
+
+      <DailyQuest />
 
       <div>
         <div className="mb-2 flex items-baseline justify-between gap-2">

@@ -80,6 +80,8 @@ export const saveSchema = z.object({
     lastPlayedDay: z.string().regex(ISO_DAY).nullable(),
   }),
   parentPin: z.string().regex(/^\d{4}$/).nullable(),
+  /** Tag, an dem die Tagesquest zuletzt abgeholt wurde. */
+  questClaimedDay: z.string().regex(ISO_DAY).nullable(),
 });
 
 export type Save = z.infer<typeof saveSchema>;
@@ -118,6 +120,7 @@ export function createNewSave(options: { heroName?: string } = {}): Save {
     runs: [],
     streak: { current: 0, lastPlayedDay: null },
     parentPin: null,
+    questClaimedDay: null,
   };
 }
 
@@ -222,6 +225,7 @@ function repair(raw: Record<string, unknown>): Save {
 
   const streakParsed = saveSchema.shape.streak.safeParse(raw.streak);
   const pinParsed = saveSchema.shape.parentPin.safeParse(raw.parentPin);
+  const questTag = saveSchema.shape.questClaimedDay.safeParse(raw.questClaimedDay);
 
   return {
     version: SAVE_VERSION,
@@ -233,6 +237,7 @@ function repair(raw: Record<string, unknown>): Save {
     runs,
     streak: streakParsed.success ? streakParsed.data : fresh.streak,
     parentPin: pinParsed.success ? pinParsed.data : null,
+    questClaimedDay: questTag.success ? questTag.data : null,
   };
 }
 

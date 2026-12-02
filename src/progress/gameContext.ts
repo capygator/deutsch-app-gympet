@@ -10,6 +10,7 @@ import { createContext, useContext } from "react";
 import type { PaletteId, Slot } from "@/game/items";
 import type { AnswerEffect, AnswerInput, RoundEffect, RoundResult } from "./actions";
 import type { BossEffect, BossResult } from "./boss";
+import type { DailyQuestEffect } from "./dailyQuest";
 import type { MigrationOutcome, Save } from "./save";
 import type { LevelProgress } from "./xp";
 
@@ -24,6 +25,8 @@ export type GameContextValue = {
   finishRound(result: Omit<RoundResult, "now" | "random">): RoundEffect;
   /** Schließt einen Boss-Kampf ab und meldet Sieg und Beute. */
   finishBoss(result: Omit<BossResult, "now" | "random">): BossEffect;
+  /** Holt die Tagesquest ab. Tut nichts, wenn sie nicht abholbar ist. */
+  claimQuest(): DailyQuestEffect;
   equip(slot: Slot, itemId: string | null): void;
   choosePalette(paletteId: PaletteId): void;
   renameHero(name: string): void;

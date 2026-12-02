@@ -48,6 +48,17 @@ die Regel eine andere Rundenlänge überlebt. Nur Region 1 ist von Anfang an
 offen. Der Boss-Kampf (Phase 2) kommt als zweiter Weg dazu, ersetzt diese Regel
 aber nicht.
 
+**Die Tagesquest wird abgeleitet, nicht mitgezählt.** `dailyProgress()` in
+`src/progress/dailyQuest.ts` liest den Tagesfortschritt aus `save.history`;
+gespeichert wird nur `questClaimedDay`. So gibt es keinen zweiten Zähler, der
+mit der Wahrheit auseinanderlaufen kann. Abgeholt wird per Klick, nicht
+automatisch — sonst ginge der Moment im Rundenende unter.
+
+**Overlays gehören per Portal an den `body`.** `.platte` setzt ein `clip-path`,
+und das macht jedes Element mit so einer Klasse zum Bezugsrahmen für
+`position: fixed`. Ein Dialog innerhalb der Helden-Schiene wird sonst
+abgeschnitten — in jsdom fällt das nicht auf, nur im Browser.
+
 **Der Boss ist kein Tor.** `src/progress/boss.ts`: Die nächste Region öffnet
 weiterhin eine normale Runde ab `UNLOCK_SCORE`. Der Boss ist der freiwillige
 Härtetest — 12 Aufgaben quer durch alle Skill-Tags der Region, keine Tipps,

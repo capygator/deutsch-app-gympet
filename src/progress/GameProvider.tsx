@@ -15,6 +15,7 @@ import { mulberry32 } from "@/engine/random";
 import { applyAnswer, completeRound, equipItem, setHeroName, setPalette } from "./actions";
 import type { AnswerInput, RoundResult } from "./actions";
 import { completeBoss } from "./boss";
+import { claimDailyQuest } from "./dailyQuest";
 import type { BossResult } from "./boss";
 import { clearSave, exportSaveToJson, importSaveFromJson, loadSave, writeSave } from "./persist";
 import { createNewSave, heroLevel } from "./save";
@@ -71,6 +72,15 @@ export function GameProvider({ children }: { children: ReactNode }) {
     [commit]
   );
 
+  const claimQuest = useCallback(() => {
+    const outcome = claimDailyQuest(current.current, {
+      now: new Date(),
+      random: mulberry32(Date.now() >>> 0),
+    });
+    if (outcome.effect.claimed) commit(outcome.save);
+    return outcome.effect;
+  }, [commit]);
+
   const value = useMemo<GameContextValue>(
     () => ({
       save,
@@ -80,6 +90,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       answer,
       finishRound,
       finishBoss,
+      claimQuest,
       equip: (slot, itemId) => commit(equipItem(current.current, slot, itemId)),
       choosePalette: (paletteId) => commit(setPalette(current.current, paletteId)),
       renameHero: (name) => commit(setHeroName(current.current, name)),
@@ -97,7 +108,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
         return result.outcome;
       },
     }),
-    [answer, commit, finishBoss, finishRound, loadOutcome, save]
+    [answer, claimQuest, commit, finishBoss, finishRound, loadOutcome, save]
   );
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;

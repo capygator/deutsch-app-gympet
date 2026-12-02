@@ -235,6 +235,19 @@ describe("appendRun", () => {
   });
 });
 
+describe("Spielstand ohne questClaimedDay", () => {
+  it("wird repariert und gilt als noch nie abgeholt", () => {
+    const alt: Record<string, unknown> = { ...createNewSave({ heroName: "Finn" }) };
+    delete alt.questClaimedDay;
+
+    const result = migrateSave(alt);
+
+    expect(result.outcome).toBe("repaired");
+    expect(result.save.questClaimedDay).toBeNull();
+    expect(result.save.hero.name).toBe("Finn");
+  });
+});
+
 describe("Spielstand ohne runs", () => {
   it("wird repariert statt verworfen", () => {
     const alt: Record<string, unknown> = { ...createNewSave({ heroName: "Finn" }) };

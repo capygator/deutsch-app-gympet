@@ -109,6 +109,35 @@ function autoEquip(
   return next;
 }
 
+/**
+ * Schreibt eine XP-Gutschrift gut, die nicht aus einer Antwort stammt
+ * (Trostpreis einer Truhe, Tagesquest).
+ *
+ * Wichtig ist der Levelaufstieg: Ohne ihn fehlte plötzlich eine Rüstungsstufe,
+ * weil die XP zwar da wären, die Freischaltung aber nie ausgelöst würde.
+ */
+export function grantXp(save: Save, amount: number): { save: Save; unlocked: Item[] } {
+  if (!Number.isFinite(amount) || amount <= 0) return { save, unlocked: [] };
+
+  const vorher = heroLevel(save);
+  const gain = addXp({ level: vorher, xp: save.hero.xp }, amount);
+  const unlocked = unlocksBetween(vorher, gain.level);
+
+  return {
+    save: {
+      ...save,
+      hero: {
+        ...save.hero,
+        xp: gain.xp,
+        equipped:
+          unlocked.length > 0 ? autoEquip(save.hero.equipped, unlocked) : save.hero.equipped,
+      },
+      inventory: [...new Set([...save.inventory, ...unlocked.map((item) => item.id)])],
+    },
+    unlocked,
+  };
+}
+
 /** Legt ein Item an oder ab. Fremde oder unpassende Items werden ignoriert. */
 export function equipItem(save: Save, slot: Slot, itemId: string | null): Save {
   if (itemId === null) {
@@ -238,20 +267,7 @@ export function completeRound(save: Save, result: RoundResult): { save: Save; ef
       hero: { ...next.hero, equipped: autoEquip(next.hero.equipped, [loot.item]) },
     };
   } else if (loot.xpBonus > 0) {
-    // Auch der Trostpreis kann ein Level heben - dann müssen die zugehörigen
-    // Freischaltungen mitkommen, sonst fehlt plötzlich eine Rüstungsstufe.
-    const vorher = heroLevel(next);
-    const gain = addXp({ level: vorher, xp: next.hero.xp }, loot.xpBonus);
-    const dazu = unlocksBetween(vorher, gain.level);
-    next = {
-      ...next,
-      hero: {
-        ...next.hero,
-        xp: gain.xp,
-        equipped: dazu.length > 0 ? autoEquip(next.hero.equipped, dazu) : next.hero.equipped,
-      },
-      inventory: [...new Set([...next.inventory, ...dazu.map((item) => item.id)])],
-    };
+    next = grantXp(next, loot.xpBonus).save;
   }
 
   const withRun = appendRun(next, {
