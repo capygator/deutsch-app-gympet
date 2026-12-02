@@ -15,6 +15,13 @@ export const CATEGORY_COLORS: Readonly<Record<string, string>> = {
   konjunktion: "var(--color-wortart-konjunktion)",
   adverb: "var(--color-wortart-adverb)",
   pronomen: "var(--color-wortart-pronomen)",
+
+  // Adverbiale Kategorien teilen sich die Farben mit den Satzgliedern:
+  // Zeit, Ort, Art und Weise, Grund sehen überall gleich aus.
+  temporal: "var(--color-wortart-adverb)",
+  lokal: "var(--color-wortart-nomen)",
+  modal: "var(--color-wortart-adjektiv)",
+  kausal: "var(--color-wortart-konjunktion)",
 };
 
 export function categoryColor(categoryId: string): string {

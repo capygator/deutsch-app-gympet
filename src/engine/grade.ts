@@ -36,11 +36,18 @@ export type ClozeTilesAnswer = {
   filled: (number | null)[];
 };
 
+export type BucketSortAnswer = {
+  type: "bucket-sort";
+  /** Eimer je Wort; null bedeutet: noch nicht einsortiert. */
+  placed: (string | null)[];
+};
+
 export type Answer =
   | MultipleChoiceAnswer
   | TapClassifyAnswer
   | TransformTilesAnswer
-  | ClozeTilesAnswer;
+  | ClozeTilesAnswer
+  | BucketSortAnswer;
 
 export type MultipleChoiceResult = {
   type: "multiple-choice";
@@ -73,11 +80,19 @@ export type ClozeTilesResult = {
   solutionTexts: string[];
 };
 
+export type BucketSortResult = {
+  type: "bucket-sort";
+  correct: boolean;
+  /** Wörter, die im falschen Eimer oder gar nicht einsortiert sind. */
+  wrongItems: number[];
+};
+
 export type GradeResult =
   | MultipleChoiceResult
   | TapClassifyResult
   | TransformTilesResult
-  | ClozeTilesResult;
+  | ClozeTilesResult
+  | BucketSortResult;
 
 export function grade(exercise: Exercise, answer: Answer): GradeResult {
   if (exercise.type !== answer.type) {
@@ -155,6 +170,15 @@ export function grade(exercise: Exercise, answer: Answer): GradeResult {
       wrongGaps,
       solutionTexts: exercise.solution.map((index) => exercise.options[index] ?? ""),
     };
+  }
+
+  if (exercise.type === "bucket-sort" && answer.type === "bucket-sort") {
+    const wrongItems: number[] = [];
+    exercise.solution.forEach((bucket, stelle) => {
+      if (answer.placed[stelle] !== bucket) wrongItems.push(stelle);
+    });
+
+    return { type: "bucket-sort", correct: wrongItems.length === 0, wrongItems };
   }
 
   throw new Error(`Unbekannter Aufgabentyp in "${exercise.id}"`);

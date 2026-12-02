@@ -2,8 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { Link, MemoryRouter, Route, Routes } from "react-router-dom";
-import { exercisesForTopic, topicsWithContent } from "@/engine/exerciseBank";
-import { TOPIC_IDS } from "@/content/topics";
+import { exercisesForTopic } from "@/engine/exerciseBank";
 import { GameProvider } from "@/progress/GameProvider";
 import { STORAGE_KEY } from "@/progress/persist";
 import { loadSave } from "@/progress/persist";
@@ -43,20 +42,6 @@ describe("QuestScreen", () => {
     expect(screen.getByText(/ist noch verschlossen/)).toBeInTheDocument();
   });
 
-  it("weist eine offene Region ohne Aufgaben ab", () => {
-    // Die leere Region wird gesucht, nicht benannt - sonst bricht der Test,
-    // sobald sie Inhalt bekommt.
-    const bespielt = new Set(topicsWithContent());
-    const leer = TOPIC_IDS.find((id) => !bespielt.has(id));
-    if (!leer) throw new Error("alle Regionen haben Inhalt - Test anpassen");
-
-    const save = createNewSave();
-    save.regions[leer].unlocked = true;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
-
-    renderQuest(leer);
-    expect(screen.getByText(/hat noch keine Aufgaben/)).toBeInTheDocument();
-  });
 
   it("beginnt beim Regionswechsel eine neue Runde", async () => {
     const save = createNewSave();

@@ -26,7 +26,7 @@ und Progressionsmathematik ohne DOM testbar.
 
 | Ordner | Inhalt |
 |---|---|
-| `src/content/` | Aufgabenbank (vier Regionen), Verb-Lexikon, zod-Schemata, Themen- und Skill-Tag-Registry |
+| `src/content/` | Aufgabenbank (alle sieben Regionen), Verb-Lexikon, zod-Schemata, Themen- und Skill-Tag-Registry |
 | `src/engine/` | Bewertung (`grade`), Auswahl (`select`), Content-Validator, Zufall |
 | `src/progress/` | XP-Kurve, Leitner-Mastery, Bestenliste, Spielstand, Persistenz, React-Context |
 | `src/game/` | Item-Katalog, Avatar-SVG |
@@ -114,10 +114,11 @@ das ergäbe zwei Läufe in der Bestenliste.
 **Keine Freitext-Bewertung.** Alle Aufgabentypen sind automatisch auswertbar.
 Umlaut-, ß- und Groß-Klein-Normalisierung ist bewusst ausgeschlossen.
 
-**Tests sollen sich die leere Region selbst suchen**, nicht benennen. Wer sie
-fest verdrahtet (`regions.pronomen`), bricht den Test beim nächsten Mal, wenn
-diese Region Inhalt bekommt — das ist dreimal passiert. Vorlage steht in
-`boss.test.ts` (`regionOhneAufgaben()`).
+**Die Schutzpfade für eine Region ohne Aufgaben** lassen sich nicht mehr über
+echte Daten herstellen, seit alle sieben Regionen Inhalt haben. Sie werden in
+`engine/leereRegion.test.tsx` mit leer gestellter Bank geprüft. Die Absicherung
+bleibt nötig: Sie greift, sobald jemand eine Region anlegt und die Aufgaben
+nachreicht.
 
 **Autorenregel für `tap-classify`, die kein Validator prüfen kann:** Fragt eine
 Aufgabe nach genau einem Fall oder einer Wortart, darf im Satz kein weiteres

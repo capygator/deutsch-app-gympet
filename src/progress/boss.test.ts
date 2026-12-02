@@ -1,20 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "@/engine/random";
 import { LOOT_ITEMS } from "@/game/items";
-import { TOPIC_IDS } from "@/content/topics";
-import { topicsWithContent } from "@/engine/exerciseBank";
 import { BOSS_LIVES, BOSS_SIZE, bossAvailable, completeBoss } from "./boss";
-
-/**
- * Eine Region, die noch keine Aufgaben hat. Wird gesucht statt benannt - sonst
- * bricht der Test jedes Mal, wenn eine Region Inhalt bekommt.
- */
-function regionOhneAufgaben() {
-  const bespielt = new Set(topicsWithContent());
-  const leer = TOPIC_IDS.find((id) => !bespielt.has(id));
-  if (!leer) throw new Error("alle Regionen haben Inhalt - Test anpassen");
-  return leer;
-}
 import { createNewSave } from "./save";
 import type { Save } from "./save";
 
@@ -53,14 +40,6 @@ describe("bossAvailable", () => {
     expect(bossAvailable(save, "wortarten")).toBe(true);
   });
 
-  it("bleibt zu für eine Region ohne Aufgaben", () => {
-    const leer = regionOhneAufgaben();
-    const save = saveMit((s) => {
-      s.regions[leer].unlocked = true;
-      s.runs = [{ at: NOW.toISOString(), topicId: leer, points: 8, total: 8 }];
-    });
-    expect(bossAvailable(save, leer)).toBe(false);
-  });
 });
 
 describe("completeBoss bei bestandenem Kampf", () => {

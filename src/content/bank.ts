@@ -8,8 +8,11 @@
  * Die Struktur prüft der Content-Validator in einem Test, nicht die Laufzeit.
  */
 
+import adverbienRaw from "./exercises/adverbien.json";
 import kasusRaw from "./exercises/kasus.json";
+import passivRaw from "./exercises/passiv.json";
 import pronomenRaw from "./exercises/pronomen.json";
+import satzgliederRaw from "./exercises/satzglieder.json";
 import wortartenRaw from "./exercises/wortarten.json";
 import zeitformenRaw from "./exercises/zeitformen.json";
 import type { TopicId } from "./topics";
@@ -19,4 +22,7 @@ export const STATIC_EXERCISE_BANK: Partial<Record<TopicId, unknown[]>> = {
   kasus: kasusRaw,
   zeitformen: zeitformenRaw,
   pronomen: pronomenRaw,
+  satzglieder: satzgliederRaw,
+  adverbien: adverbienRaw,
+  passiv: passivRaw,
 };

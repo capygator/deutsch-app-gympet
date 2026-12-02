@@ -112,11 +112,25 @@ export const clozeTilesExerciseSchema = z.object({
   solution: z.array(z.number().int().nonnegative()).min(1),
 });
 
+export const bucketSortExerciseSchema = z.object({
+  ...exerciseBase,
+  type: z.literal("bucket-sort"),
+  /** Wörter, die einzuordnen sind. Anders als bei tap-classify ohne Satz. */
+  items: z.array(z.string().min(1)).min(3),
+  buckets: z
+    .array(z.object({ id: identifier, label: z.string().min(1) }))
+    .min(2)
+    .max(4),
+  /** Eimer je Wort, in Reihenfolge der items. Jedes Wort muss einsortiert werden. */
+  solution: z.array(identifier).min(3),
+});
+
 export const exerciseSchema = z.discriminatedUnion("type", [
   multipleChoiceExerciseSchema,
   tapClassifyExerciseSchema,
   transformTilesExerciseSchema,
   clozeTilesExerciseSchema,
+  bucketSortExerciseSchema,
 ]);
 
 export const exerciseBankSchema = z.array(exerciseSchema);
@@ -125,5 +139,6 @@ export type MultipleChoiceExercise = z.infer<typeof multipleChoiceExerciseSchema
 export type TapClassifyExercise = z.infer<typeof tapClassifyExerciseSchema>;
 export type TransformTilesExercise = z.infer<typeof transformTilesExerciseSchema>;
 export type ClozeTilesExercise = z.infer<typeof clozeTilesExerciseSchema>;
+export type BucketSortExercise = z.infer<typeof bucketSortExerciseSchema>;
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type ExerciseType = Exercise["type"];

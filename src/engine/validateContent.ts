@@ -206,5 +206,33 @@ function checkExercise(exercise: Exercise): ContentProblem[] {
     }
   }
 
+  if (exercise.type === "bucket-sort") {
+    if (exercise.items.length !== exercise.solution.length) {
+      at(`${exercise.items.length} Wörter, aber ${exercise.solution.length} Lösungen`);
+    }
+
+    const eimer = exercise.buckets.map((bucket) => bucket.id);
+    if (new Set(eimer).size !== eimer.length) {
+      at("Eimer-IDs sind nicht eindeutig");
+    }
+
+    for (const bucket of exercise.solution) {
+      if (!eimer.includes(bucket)) {
+        at(`Lösung verweist auf Eimer "${bucket}", den es nicht gibt`);
+      }
+    }
+
+    for (const bucket of eimer) {
+      if (!exercise.solution.includes(bucket)) {
+        at(`Eimer "${bucket}" bleibt leer - er wäre reine Dekoration`);
+      }
+    }
+
+    const woerter = exercise.items.map((text) => normalizeAnswerText(text));
+    if (new Set(woerter).size !== woerter.length) {
+      at("ein Wort kommt doppelt vor, die Zuordnung wäre mehrdeutig");
+    }
+  }
+
   return problems;
 }
