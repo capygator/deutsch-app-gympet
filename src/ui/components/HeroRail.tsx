@@ -11,7 +11,14 @@ import { XpBar } from "./XpBar";
  * Auf schmalen Fenstern wird daraus ein Streifen oben.
  */
 export function HeroRail() {
-  const { save, progress } = useGame();
+  const { save, progress, toggleSound } = useGame();
+  const ton = save.settings.sound;
+
+  // Eine Klasse pro Zustand, nicht zwei konkurrierende bg-Utilities: Bei zwei
+  // entscheidet die Reihenfolge im Stylesheet, nicht die im String.
+  const tonKlasse = ton
+    ? "bg-nacht-tief/60 text-pergament hover:bg-stein-hell"
+    : "bg-stein-hell/60 text-pergament-matt hover:bg-stein-hell";
 
   return (
     <aside className="platte flex flex-col gap-5 bg-stein/80 p-5 ring-1 ring-messing/25 lg:w-72">
@@ -65,6 +72,21 @@ export function HeroRail() {
           })}
         </ul>
       </div>
+
+      {/* Der Ton steht im Spielstand, nicht nur in dieser Sitzung - wer ihn
+          abschaltet, meint das meist dauerhaft. Der Zustand steht im Text und
+          in aria-pressed, nicht allein in der Farbe. */}
+      <button
+        type="button"
+        onClick={toggleSound}
+        aria-pressed={ton}
+        className={[
+          "platte-klein px-3 py-2 font-display text-xs tracking-[0.16em] transition",
+          tonKlasse,
+        ].join(" ")}
+      >
+        {ton ? "♪ TON AN" : "♪ TON AUS"}
+      </button>
     </aside>
   );
 }

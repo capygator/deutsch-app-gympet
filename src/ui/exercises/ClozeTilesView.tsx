@@ -7,7 +7,7 @@
  * überzählige Kachel.
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { isPunctuationToken } from "@/content/tokens";
 import type { ClozeTilesExercise } from "@/content/schema";
 import type { ClozeTilesResult } from "@/engine/grade";
@@ -57,6 +57,25 @@ export function ClozeTilesView({
     setAktiv(luecke);
   };
 
+  // Ziffern wählen die Kachel, Rücktaste leert die aktive Lücke.
+  useEffect(() => {
+    if (disabled) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Backspace") {
+        event.preventDefault();
+        leeren(aktiv);
+        return;
+      }
+      const stelle = Number.parseInt(event.key, 10) - 1;
+      if (stelle >= 0 && stelle < exercise.options.length) {
+        event.preventDefault();
+        belegen(stelle);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
   const urteil = (luecke: number): "richtig" | "falsch" | null => {
     if (!result) return null;
     return result.wrongGaps.includes(luecke) ? "falsch" : "richtig";
@@ -91,7 +110,7 @@ export function ClozeTilesView({
       {!disabled && (
         <div>
           <p className="font-display mb-2 text-xs tracking-[0.18em] text-pergament-matt">
-            {anzahl > 1 ? "KACHELN FÜR DIE LÜCKEN" : "KACHELN"}
+            {anzahl > 1 ? "KACHELN FÜR DIE LÜCKEN" : "KACHELN"} · ZIFFERN WÄHLEN
           </p>
           <div className="flex flex-wrap gap-2">
             {exercise.options.map((text, index) => (
@@ -108,6 +127,14 @@ export function ClozeTilesView({
                 ].join(" ")}
               >
                 {text}
+                {index < 9 && (
+                  <span
+                    className="ml-2 inline-grid h-5 w-5 place-items-center rounded-full bg-nacht-tief/70 align-middle text-[11px] text-pergament-matt"
+                    aria-hidden="true"
+                  >
+                    {index + 1}
+                  </span>
+                )}
               </button>
             ))}
           </div>

@@ -10,6 +10,7 @@ import {
   setHeroName,
   setPalette,
   setParentPin,
+  toggleSound,
 } from "./actions";
 import { bestRuns, personalBest, totalPoints } from "./leaderboard";
 import { mulberry32 } from "@/engine/random";
@@ -636,5 +637,25 @@ describe("PIN der Elternansicht", () => {
     const vorher = createNewSave();
     setParentPin(vorher, "1234");
     expect(vorher.parentPin).toBeNull();
+  });
+});
+
+describe("toggleSound", () => {
+  it("schaltet den Ton aus und wieder an", () => {
+    const an = createNewSave();
+    expect(an.settings.sound).toBe(true);
+
+    const aus = toggleSound(an);
+    expect(aus.settings.sound).toBe(false);
+    expect(toggleSound(aus).settings.sound).toBe(true);
+  });
+
+  it("lässt den übrigen Spielstand unberührt", () => {
+    const vorher = createNewSave({ heroName: "Finn" });
+
+    const nachher = toggleSound(vorher);
+
+    expect(nachher.hero).toBe(vorher.hero);
+    expect(nachher.history).toBe(vorher.history);
   });
 });

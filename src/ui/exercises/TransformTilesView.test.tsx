@@ -22,7 +22,7 @@ function zeile(): HTMLElement {
 }
 
 function vorrat(): HTMLElement {
-  const abschnitt = screen.getByText("VORRAT").parentElement;
+  const abschnitt = screen.getByText(/^VORRAT/).parentElement;
   if (!abschnitt) throw new Error("Vorrat fehlt");
   return abschnitt;
 }
@@ -53,7 +53,7 @@ describe("TransformTilesView", () => {
       />
     );
 
-    await userEvent.click(within(vorrat()).getByRole("button", { name: "Er" }));
+    await userEvent.click(within(vorrat()).getByRole("button", { name: /^Er/ }));
 
     expect(onOrderChange).toHaveBeenCalledWith([1]);
   });
@@ -70,7 +70,7 @@ describe("TransformTilesView", () => {
       />
     );
 
-    await userEvent.click(within(vorrat()).getByRole("button", { name: "ist" }));
+    await userEvent.click(within(vorrat()).getByRole("button", { name: /^ist/ }));
 
     expect(onOrderChange).toHaveBeenCalledWith([1, 4]);
   });
@@ -103,7 +103,7 @@ describe("TransformTilesView", () => {
       />
     );
 
-    expect(within(vorrat()).queryByRole("button", { name: "Er" })).toBeNull();
+    expect(within(vorrat()).queryByRole("button", { name: /^Er/ })).toBeNull();
     expect(within(zeile()).getByRole("button", { name: "Er" })).toBeInTheDocument();
   });
 
@@ -148,6 +148,77 @@ describe("TransformTilesView", () => {
     );
 
     await userEvent.click(within(zeile()).getByRole("button", { name: "Er" }));
+
+    expect(onOrderChange).not.toHaveBeenCalled();
+  });
+});
+
+describe("TransformTilesView mit Tastatur", () => {
+  it("legt die n-te Vorratskachel per Ziffer", async () => {
+    const onOrderChange = vi.fn();
+    render(
+      <TransformTilesView
+        exercise={aufgabe}
+        order={[]}
+        onOrderChange={onOrderChange}
+        result={null}
+        disabled={false}
+      />
+    );
+
+    // Vorrat in Anzeigereihenfolge: nach, Er, hat, gegangen, ist, Hause
+    await userEvent.keyboard("2");
+
+    expect(onOrderChange).toHaveBeenCalledWith([1]);
+  });
+
+  it("nimmt mit der Rücktaste die zuletzt gelegte Kachel zurück", async () => {
+    const onOrderChange = vi.fn();
+    render(
+      <TransformTilesView
+        exercise={aufgabe}
+        order={[1, 4]}
+        onOrderChange={onOrderChange}
+        result={null}
+        disabled={false}
+      />
+    );
+
+    await userEvent.keyboard("{Backspace}");
+
+    expect(onOrderChange).toHaveBeenCalledWith([1]);
+  });
+
+  it("rührt sich nicht, wenn die Zeile leer ist", async () => {
+    const onOrderChange = vi.fn();
+    render(
+      <TransformTilesView
+        exercise={aufgabe}
+        order={[]}
+        onOrderChange={onOrderChange}
+        result={null}
+        disabled={false}
+      />
+    );
+
+    await userEvent.keyboard("{Backspace}");
+
+    expect(onOrderChange).not.toHaveBeenCalled();
+  });
+
+  it("reagiert nach der Prüfung nicht mehr auf Tasten", async () => {
+    const onOrderChange = vi.fn();
+    render(
+      <TransformTilesView
+        exercise={aufgabe}
+        order={[1]}
+        onOrderChange={onOrderChange}
+        result={{ type: "transform-tiles", correct: false, solutionText: "Er ist nach Hause gegangen" }}
+        disabled
+      />
+    );
+
+    await userEvent.keyboard("1{Backspace}");
 
     expect(onOrderChange).not.toHaveBeenCalled();
   });

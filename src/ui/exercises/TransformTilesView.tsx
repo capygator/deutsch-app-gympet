@@ -7,6 +7,7 @@
  * Hilfsverb, denn genau das ist der Fehler, den die Aufgabe prüft.
  */
 
+import { useEffect } from "react";
 import type { TransformTilesExercise } from "@/content/schema";
 import type { TransformTilesResult } from "@/engine/grade";
 
@@ -34,6 +35,29 @@ export function TransformTilesView({
     if (disabled) return;
     onOrderChange([...order, index]);
   };
+
+  // Ziffern legen die n-te Kachel aus dem Vorrat, Rücktaste nimmt die letzte
+  // zurück. Ohne das ließe sich der Satzbau nur mit der Maus bedienen.
+  useEffect(() => {
+    if (disabled) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Backspace") {
+        if (order.length > 0) {
+          event.preventDefault();
+          onOrderChange(order.slice(0, -1));
+        }
+        return;
+      }
+      const stelle = Number.parseInt(event.key, 10) - 1;
+      const kachel = vorrat[stelle];
+      if (kachel) {
+        event.preventDefault();
+        onOrderChange([...order, kachel.index]);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [disabled, onOrderChange, order, vorrat]);
 
   const zuruecknehmen = (stelle: number) => {
     if (disabled) return;
@@ -90,12 +114,14 @@ export function TransformTilesView({
 
       {!disabled && (
         <div>
-          <p className="font-display mb-2 text-xs tracking-[0.18em] text-pergament-matt">VORRAT</p>
+          <p className="font-display mb-2 text-xs tracking-[0.18em] text-pergament-matt">
+            VORRAT · ZIFFERN LEGEN, RÜCKTASTE NIMMT ZURÜCK
+          </p>
           <div className="flex flex-wrap gap-2">
             {vorrat.length === 0 ? (
               <span className="text-sm text-pergament-matt/70">Alle Wörter sind gelegt.</span>
             ) : (
-              vorrat.map((kachel) => (
+              vorrat.map((kachel, stelle) => (
                 <button
                   key={kachel.index}
                   type="button"
@@ -103,6 +129,14 @@ export function TransformTilesView({
                   className="platte-klein border-b-4 border-b-nacht-tief bg-stein-hell/70 px-3 py-1.5 font-semibold transition hover:-translate-y-0.5 hover:bg-stein-hell"
                 >
                   {kachel.text}
+                  {stelle < 9 && (
+                    <span
+                      className="ml-2 inline-grid h-5 w-5 place-items-center rounded-full bg-nacht-tief/70 align-middle text-[11px] text-pergament-matt"
+                      aria-hidden="true"
+                    >
+                      {stelle + 1}
+                    </span>
+                  )}
                 </button>
               ))
             )}

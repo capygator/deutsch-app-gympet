@@ -44,7 +44,7 @@ describe("ClozeTilesView", () => {
       />
     );
 
-    await userEvent.click(screen.getByRole("button", { name: "ihn" }));
+    await userEvent.click(screen.getByRole("button", { name: /^ihn/ }));
 
     expect(onFilledChange).toHaveBeenCalledWith([1]);
   });
@@ -76,8 +76,8 @@ describe("ClozeTilesView", () => {
         disabled={false}
       />
     );
-    expect(screen.getByRole("button", { name: "ihn" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "er" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /^ihn/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /^er/ })).toBeEnabled();
   });
 
   it("nennt nach einem Fehler das richtige Wort", () => {
@@ -120,6 +120,59 @@ describe("ClozeTilesView", () => {
     );
 
     await userEvent.click(screen.getByLabelText("Lücke 1: ihn"));
+
+    expect(onFilledChange).not.toHaveBeenCalled();
+  });
+});
+
+describe("ClozeTilesView mit Tastatur", () => {
+  it("wählt die Kachel per Ziffer", async () => {
+    const onFilledChange = vi.fn();
+    render(
+      <ClozeTilesView
+        exercise={aufgabe}
+        filled={[null]}
+        onFilledChange={onFilledChange}
+        result={null}
+        disabled={false}
+      />
+    );
+
+    await userEvent.keyboard("2");
+
+    expect(onFilledChange).toHaveBeenCalledWith([1]);
+  });
+
+  it("leert die Lücke mit der Rücktaste", async () => {
+    const onFilledChange = vi.fn();
+    render(
+      <ClozeTilesView
+        exercise={aufgabe}
+        filled={[1]}
+        onFilledChange={onFilledChange}
+        result={null}
+        disabled={false}
+      />
+    );
+
+    await userEvent.keyboard("{Backspace}");
+
+    expect(onFilledChange).toHaveBeenCalledWith([null]);
+  });
+
+  it("reagiert nach der Prüfung nicht mehr auf Tasten", async () => {
+    const onFilledChange = vi.fn();
+    render(
+      <ClozeTilesView
+        exercise={aufgabe}
+        filled={[1]}
+        onFilledChange={onFilledChange}
+        result={{ type: "cloze-tiles", correct: true, wrongGaps: [], solutionTexts: ["ihn"] }}
+        disabled
+      />
+    );
+
+    await userEvent.keyboard("1{Backspace}");
 
     expect(onFilledChange).not.toHaveBeenCalled();
   });

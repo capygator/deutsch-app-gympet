@@ -30,6 +30,8 @@ export type GameContextValue = {
   equip(slot: Slot, itemId: string | null): void;
   choosePalette(paletteId: PaletteId): void;
   renameHero(name: string): void;
+  /** Klänge an- oder abschalten. Die Einstellung steht im Spielstand. */
+  toggleSound(): void;
   resetProgress(): void;
   /** PIN der Elternansicht setzen oder ändern. */
   setPin(pin: string): void;

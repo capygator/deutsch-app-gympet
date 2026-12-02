@@ -277,3 +277,28 @@ describe("Spielstand ohne runs", () => {
     expect(result.save.runs[0]?.points).toBe(6);
   });
 });
+
+describe("Ton-Einstellung", () => {
+  it("ist bei einem neuen Spielstand an", () => {
+    expect(createNewSave().settings.sound).toBe(true);
+  });
+
+  it("lädt einen Spielstand ohne settings unbeanstandet, mit Ton an", () => {
+    const alt: Record<string, unknown> = { ...createNewSave({ heroName: "Finn" }) };
+    delete alt.settings;
+
+    const result = migrateSave(alt);
+
+    // "ok", nicht "repaired": So ein Spielstand ist nicht beschädigt, er ist
+    // nur älter als die Einstellung. Eine Reparaturmeldung wäre eine Lüge.
+    expect(result.outcome).toBe("ok");
+    expect(result.save.settings.sound).toBe(true);
+    expect(result.save.hero.name).toBe("Finn");
+  });
+
+  it("behält einen abgeschalteten Ton über das Laden hinweg", () => {
+    const aus = { ...createNewSave(), settings: { sound: false } };
+
+    expect(migrateSave(aus).save.settings.sound).toBe(false);
+  });
+});

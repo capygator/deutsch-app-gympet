@@ -172,6 +172,17 @@ export function checkParentPin(save: Save, pin: string): boolean {
   return save.parentPin !== null && save.parentPin === pin;
 }
 
+/**
+ * Schaltet die Klänge um.
+ *
+ * Eine eigene Aktion statt eines Flags in der Oberfläche: Die Einstellung
+ * gehört in den Spielstand, sonst ist sie beim nächsten Laden wieder an - und
+ * ein Kind, das den Ton abschaltet, meint das in der Regel dauerhaft.
+ */
+export function toggleSound(save: Save): Save {
+  return { ...save, settings: { ...save.settings, sound: !save.settings.sound } };
+}
+
 export function setPalette(save: Save, paletteId: string): Save {
   if (!isPaletteId(paletteId)) return save;
   return { ...save, hero: { ...save.hero, palette: paletteId as PaletteId } };

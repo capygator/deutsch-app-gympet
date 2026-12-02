@@ -19,6 +19,7 @@ import {
   setHeroName,
   setPalette,
   setParentPin,
+  toggleSound,
 } from "./actions";
 import type { AnswerInput, RoundResult } from "./actions";
 import { completeBoss } from "./boss";
@@ -101,6 +102,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       equip: (slot, itemId) => commit(equipItem(current.current, slot, itemId)),
       choosePalette: (paletteId) => commit(setPalette(current.current, paletteId)),
       renameHero: (name) => commit(setHeroName(current.current, name)),
+      toggleSound: () => commit(toggleSound(current.current)),
       setPin: (pin) => commit(setParentPin(current.current, pin)),
       resetProgress: () => {
         clearSave();

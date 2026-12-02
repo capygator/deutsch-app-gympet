@@ -82,6 +82,15 @@ export const saveSchema = z.object({
   parentPin: z.string().regex(/^\d{4}$/).nullable(),
   /** Tag, an dem die Tagesquest zuletzt abgeholt wurde. */
   questClaimedDay: z.string().regex(ISO_DAY).nullable(),
+  /**
+   * Einstellungen des Kindes.
+   *
+   * Mit Standardwert statt pflichtig: Ein Spielstand aus einer Version vor
+   * dieser Einstellung lädt dadurch direkt durch und gilt als "ok". Pflichtig
+   * würde er den Reparaturpfad nehmen und der Oberfläche eine Beschädigung
+   * melden, die es nicht gibt.
+   */
+  settings: z.object({ sound: z.boolean() }).default({ sound: true }),
 });
 
 export type Save = z.infer<typeof saveSchema>;
@@ -121,6 +130,7 @@ export function createNewSave(options: { heroName?: string } = {}): Save {
     streak: { current: 0, lastPlayedDay: null },
     parentPin: null,
     questClaimedDay: null,
+    settings: { sound: true },
   };
 }
 
@@ -226,6 +236,7 @@ function repair(raw: Record<string, unknown>): Save {
   const streakParsed = saveSchema.shape.streak.safeParse(raw.streak);
   const pinParsed = saveSchema.shape.parentPin.safeParse(raw.parentPin);
   const questTag = saveSchema.shape.questClaimedDay.safeParse(raw.questClaimedDay);
+  const settings = saveSchema.shape.settings.safeParse(raw.settings);
 
   return {
     version: SAVE_VERSION,
@@ -238,6 +249,7 @@ function repair(raw: Record<string, unknown>): Save {
     streak: streakParsed.success ? streakParsed.data : fresh.streak,
     parentPin: pinParsed.success ? pinParsed.data : null,
     questClaimedDay: questTag.success ? questTag.data : null,
+    settings: settings.success ? settings.data : fresh.settings,
   };
 }
 

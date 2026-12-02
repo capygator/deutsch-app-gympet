@@ -29,6 +29,7 @@ import { TapClassifyView } from "@/ui/exercises/TapClassifyView";
 import { BucketSortView } from "@/ui/exercises/BucketSortView";
 import { ClozeTilesView } from "@/ui/exercises/ClozeTilesView";
 import { TransformTilesView } from "@/ui/exercises/TransformTilesView";
+import { useKlang } from "@/ui/useKlang";
 
 /** Aufgaben pro Runde. Drei Runden ergeben die angepeilten 15 Minuten am Tag. */
 export const ROUND_SIZE = 8;
@@ -90,6 +91,7 @@ export function QuestScreen() {
 
 function Runde({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
   const { save, answer, finishRound } = useGame();
+  const klang = useKlang();
 
   const [round] = useState<Exercise[]>(() =>
     selectExercises({
@@ -169,6 +171,11 @@ function Runde({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
     if (effect.levelsGained > 0) {
       setLevelUp({ level: effect.newLevel, unlocked: effect.unlocked });
     }
+
+    // Der Levelaufstieg verdrängt den Richtig-Ton, statt über ihm zu liegen:
+    // XP gibt es nur für richtige Antworten, das Urteil geht also nicht
+    // verloren - und zwei Klänge gleichzeitig sind nur Lärm.
+    klang(effect.levelsGained > 0 ? "levelup" : graded.correct ? "richtig" : "falsch");
   };
 
   const next = () => {
@@ -176,15 +183,33 @@ function Runde({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
     // einem Effekt: React führt Effekte in der Entwicklung doppelt aus, das
     // ergäbe zwei Einträge in der Bestenliste.
     if (index + 1 >= round.length) {
-      setRoundEffect(
-        finishRound({ topicId: topic.id, correct: tally.correct, total: round.length })
-      );
+      const effect = finishRound({
+        topicId: topic.id,
+        correct: tally.correct,
+        total: round.length,
+      });
+      setRoundEffect(effect);
+      if (effect.loot) klang("truhe");
     }
 
     setIndex((previous) => previous + 1);
     setDraft(null);
     setResult(null);
   };
+  // Enter statt Mausklick: prüfen, danach weiter. Ohne das braucht jede
+  // einzelne Antwort einen Griff zur Maus.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Enter") return;
+      // Liegt ein Overlay obenauf, gehört Enter dessen Knopf.
+      if (document.querySelector('[role="dialog"]')) return;
+      event.preventDefault();
+      if (result) next();
+      else if (ready) check();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
 
   return (
     <main className="min-w-0 flex-1">

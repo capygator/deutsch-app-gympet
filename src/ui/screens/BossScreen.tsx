@@ -26,6 +26,7 @@ import { TapClassifyView } from "@/ui/exercises/TapClassifyView";
 import { BucketSortView } from "@/ui/exercises/BucketSortView";
 import { ClozeTilesView } from "@/ui/exercises/ClozeTilesView";
 import { TransformTilesView } from "@/ui/exercises/TransformTilesView";
+import { useKlang } from "@/ui/useKlang";
 
 type Draft =
   | { type: "tap-classify"; assignments: TokenAssignment[] }
@@ -79,6 +80,7 @@ export function BossScreen() {
 
 function Kampf({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
   const { answer, finishBoss } = useGame();
+  const klang = useKlang();
 
   const [kampf] = useState<Exercise[]>(() =>
     selectBossExercises({
@@ -146,6 +148,7 @@ function Kampf({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
 
     setCombo(nextCombo);
     if (!graded.correct) setMistakes((m) => m + 1);
+    klang(graded.correct ? "richtig" : "falsch");
   };
 
   const next = () => {
@@ -154,8 +157,10 @@ function Kampf({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
 
     if (ende) {
       // Genau einmal pro Kampf, im Klick-Handler - nie in einem Effekt.
-      setEffect(finishBoss({ topicId: topic.id, mistakes, answered: beantwortet }));
+      const ergebnis = finishBoss({ topicId: topic.id, mistakes, answered: beantwortet });
+      setEffect(ergebnis);
       setVorbei(true);
+      if (ergebnis.passed) klang(ergebnis.loot ? "truhe" : "levelup");
       return;
     }
 
@@ -163,6 +168,20 @@ function Kampf({ topic, onNochmal }: { topic: Topic; onNochmal: () => void }) {
     setDraft(null);
     setResult(null);
   };
+  // Enter statt Mausklick: prüfen, danach weiter. Ohne das braucht jede
+  // einzelne Antwort einen Griff zur Maus.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Enter") return;
+      // Liegt ein Overlay obenauf, gehört Enter dessen Knopf.
+      if (document.querySelector('[role="dialog"]')) return;
+      event.preventDefault();
+      if (result) next();
+      else if (ready) check();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
 
   const leben = Math.max(0, BOSS_LIVES - mistakes);
 
