@@ -85,7 +85,7 @@ export const TOPICS: Readonly<Record<TopicId, Topic>> = {
   pronomen: {
     id: "pronomen",
     title: "Pronomen-Pfad",
-    subtitle: "Personal-, Possessiv-, Demonstrativ-, Relativ-, Reflexiv-, Interrogativ-, Indefinitpronomen",
+    subtitle: "Personal-, Possessiv-, Demonstrativ- und Relativpronomen",
     order: 4,
     openFromStart: false,
     skillTags: [
@@ -93,9 +93,6 @@ export const TOPICS: Readonly<Record<TopicId, Topic>> = {
       "pronomen.possessiv",
       "pronomen.demonstrativ",
       "pronomen.relativ",
-      "pronomen.reflexiv",
-      "pronomen.interrogativ",
-      "pronomen.indefinit",
     ],
   },
   satzglieder: {
@@ -182,9 +179,6 @@ export const SKILL_TAG_LABELS: Readonly<Record<string, string>> = {
   "pronomen.possessiv": "Possessivpronomen",
   "pronomen.demonstrativ": "Demonstrativpronomen",
   "pronomen.relativ": "Relativpronomen",
-  "pronomen.reflexiv": "Reflexivpronomen",
-  "pronomen.interrogativ": "Interrogativpronomen",
-  "pronomen.indefinit": "Indefinitpronomen",
 
   "satzglied.subjekt": "Subjekt",
   "satzglied.akkusativobjekt": "Akkusativobjekt",

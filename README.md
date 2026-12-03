@@ -33,7 +33,7 @@ Erklärung – dort passiert das eigentliche Lernen, nicht beim Anklicken.
 | 1 | Wortarten-Wald | Nomen, Verb, Artikel, Adjektiv, Präposition, Konjunktion, Adverb | 30 Aufgaben |
 | 2 | Kasus-Katakomben | Nominativ, Genitiv, Dativ, Akkusativ, Wechselpräpositionen | 30 Aufgaben |
 | 3 | Zeitformen-Zitadelle | Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I | 30 Aufgaben + 176 erzeugte |
-| 4 | Pronomen-Pfad | Personal-, Possessiv-, Demonstrativ-, Relativ-, Reflexiv-, Interrogativ-, Indefinitpronomen | 30 Aufgaben |
+| 4 | Pronomen-Pfad | Personal-, Possessiv-, Demonstrativ- und Relativpronomen | 30 Aufgaben |
 | 5 | Satzglied-Steppe | Subjekt, Objekte, adverbiale Bestimmungen | 30 Aufgaben |
 | 6 | Adverbien-Abgrund | Adverbarten, Abgrenzung zum Adjektiv | 30 Aufgaben |
 | 7 | Passiv-Palast | Vorgangspassiv, Umformung Aktiv ↔ Passiv | 30 Aufgaben |
